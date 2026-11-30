@@ -33,4 +33,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://finstruct.vercel.app/sitemap.xml
+Sitemap: https://landingfinstruct.vercel.app/sitemap.xml

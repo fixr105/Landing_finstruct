@@ -6,9 +6,9 @@ Finstruct is operated by Noxven Ventures OPC Pvt Ltd (CIN U62011KA2026OPC217489)
 
 ## Pages
 
-- [Landing page](https://finstruct.vercel.app/): what Finstruct is, how it works, the four products, the own-money model, comparison with building in-house, FAQ and booking a 30-minute drafting session.
-- [Programme builder](https://finstruct.vercel.app/builder): configure a programme's nine steps and run a test borrower.
-- [Full detail](https://finstruct.vercel.app/llms-full.txt): all product facts and FAQs in plain text.
+- [Landing page](https://landingfinstruct.vercel.app/): what Finstruct is, how it works, the four products, the own-money model, comparison with building in-house, FAQ and booking a 30-minute drafting session.
+- [Programme builder](https://landingfinstruct.vercel.app/builder): configure a programme's nine steps and run a test borrower.
+- [Full detail](https://landingfinstruct.vercel.app/llms-full.txt): all product facts and FAQs in plain text.
 
 ## Key facts
 
@@ -21,4 +21,4 @@ Finstruct is operated by Noxven Ventures OPC Pvt Ltd (CIN U62011KA2026OPC217489)
 
 ## Contact
 
-- Book a 30-minute drafting session on the landing page: https://finstruct.vercel.app/#start
+- Book a 30-minute drafting session on the landing page: https://landingfinstruct.vercel.app/#start

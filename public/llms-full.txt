@@ -48,4 +48,4 @@ Finstruct is a lending programme platform for fintech founders in India. You bri
 - How long until my first loan? About one week from a signed agreement.
 
 ## Get started
-Book a free 30-minute drafting session: https://finstruct.vercel.app/#start
+Book a free 30-minute drafting session: https://landingfinstruct.vercel.app/#start

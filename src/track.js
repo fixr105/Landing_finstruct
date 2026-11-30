@@ -93,7 +93,7 @@ export function initTracker(page) {
           events: j.events
         }
       };
-      const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const res = await fetch(import.meta.env.BASE_URL + 'api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!res.ok) {
         let msg = 'Couldn’t book that slot. Please try again.';
         try { const b = await res.json(); if (b && b.error) msg = b.error; } catch (e) { /* keep default */ }

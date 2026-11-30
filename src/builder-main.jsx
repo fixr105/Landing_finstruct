@@ -4,7 +4,8 @@ import Builder from './Builder.jsx';
 import './builder.css';
 import { initTracker } from './track.js';
 
-window.__fsBuilderBase = '/builder';
-window.__fsHome = '/';
+const BASE = import.meta.env.BASE_URL;
+window.__fsBuilderBase = BASE + 'builder';
+window.__fsHome = BASE;
 initTracker('builder');
 createRoot(document.getElementById('root')).render(<Builder />);

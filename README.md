@@ -19,7 +19,7 @@ Landing page (`/`) and programme builder (`/builder`) for Finstruct. Vite + Reac
 1. Push this repo to GitHub.
 2. Vercel → Add New Project → import the repo. Framework: Vite (auto-detected). Build `npm run build`, output `dist`.
 3. Vercel → Settings → Environment Variables → add `LEAD_WEBHOOK_URL` = your webhook URL (Production + Preview). Redeploy.
-4. When the domain is final, replace `https://finstruct.vercel.app` in `index.html`, `builder.html` and `public/*` with it.
+4. Live at https://landingfinstruct.vercel.app. If you add a custom domain, replace that URL in `index.html`, `builder.html` and `public/*`.
 
 ## Booking flow
 
