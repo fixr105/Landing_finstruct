@@ -1,0 +1,144 @@
+{
+  "schema": "finstruct.cta.v1",
+  "submitted_at": "2026-11-30T19:17:00.060Z",
+  "lead": {
+    "name": "Test Founder",
+    "company": "Acme",
+    "brief": "₹50,000 loans to riders",
+    "email": "t@acme.in",
+    "phone": "9999999999"
+  },
+  "meeting": {
+    "date": "2026-12-02",
+    "time": "10:00",
+    "timezone": "Asia/Kolkata",
+    "start_iso": "2026-12-02T10:00:00+05:30",
+    "duration_min": 30,
+    "label": "Wed 2 Dec · 10:00 IST · 30 min"
+  },
+  "interest": {
+    "product_selected": "Salary advance",
+    "products_seen": [
+      "Rider & gig loans",
+      "Salary advance"
+    ],
+    "own_money": {
+      "cap": "₹25L",
+      "tkt": "₹50K",
+      "ten": "6 months",
+      "rate": "24%",
+      "appr": "Rules + you"
+    },
+    "workbench_brief": "Rider loans",
+    "pieces_drafted": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "…"
+    ],
+    "faq_opened_last": null
+  },
+  "journey": {
+    "session_id": "e6bc56df-87f7-46a1-a4b0-d4cdef9e9cc9",
+    "started_at": "2026-11-30T19:16:39.819Z",
+    "duration_s": 20,
+    "landing_url": "http://127.0.0.1:4173/",
+    "referrer": null,
+    "utm": {},
+    "pages": [
+      {
+        "page": "landing",
+        "at": "2026-11-30T19:16:39.823Z",
+        "url": "http://127.0.0.1:4173/"
+      }
+    ],
+    "max_scroll_pct": {
+      "landing": 93
+    },
+    "device": {
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "language": "en-US",
+      "timezone": "Asia/Calcutta",
+      "viewport": "1440x900",
+      "screen": "1440x900"
+    },
+    "tap_count": 12,
+    "taps": [
+      {
+        "n": 1,
+        "at": "2026-11-30T19:16:44.511Z",
+        "t_ms": 4692,
+        "page": "landing",
+        "section": "problem",
+        "el": "button",
+        "act": "point",
+        "label": "the lender hunt",
+        "pressed": null,
+        "href": null,
+        "x": 909,
+        "y": 663
+      },
+      {
+        "n": 2,
+        "at": "2026-11-30T19:16:45.294Z",
+        "t_ms": 5475,
+        "page": "landing",
+        "section": "problem",
+        "el": "button",
+        "act": "point",
+        "label": "the spreadsheet",
+        "pressed": null,
+        "href": null,
+        "x": 909,
+        "y": 775
+      },
+      {
+        "n": 3,
+        "at": "2026-11-30T19:16:49.485Z",
+        "t_ms": 9666,
+        "page": "landing",
+        "section": "own",
+        "el": "button",
+        "act": "select",
+        "label": "₹25L",
+        "pressed": "false",
+        "href": null,
+        "x": 220,
+        "y": 3554
+      }
+    ],
+    "events": [
+      {
+        "type": "auto_flip",
+        "at": "2026-11-30T19:16:54.936Z",
+        "t_ms": 15117,
+        "page": "landing",
+        "data": {
+          "key": "c5"
+        }
+      },
+      {
+        "type": "form_filled",
+        "at": "2026-11-30T19:16:57.965Z",
+        "t_ms": 18146,
+        "page": "landing",
+        "data": {
+          "fields": [
+            "name",
+            "company",
+            "brief",
+            "email",
+            "phone"
+          ]
+        }
+      }
+    ]
+  },
+  "server": {
+    "received_at": "2026-12-01T05:00:00.000Z",
+    "ip": "203.0.113.10",
+    "country": "IN",
+    "city": "Bengaluru"
+  }
+}

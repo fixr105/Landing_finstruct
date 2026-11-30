@@ -1,0 +1,51 @@
+# Finstruct — full detail
+
+## What it is
+Finstruct is a lending programme platform for fintech founders in India. You bring capital; a partner NBFC books each loan as the regulated lender of record; you decide who qualifies; Finstruct runs the journey, rules, security, ledger and approvals. Operated by Noxven Ventures OPC Pvt Ltd, a Lending Service Provider, Bengaluru (CIN U62011KA2026OPC217489).
+
+## Why loan products stall (and the fix)
+1. You chase lenders for months. Fix: a partner NBFC is already plugged in, and the money is yours.
+2. Credit rules live in a spreadsheet. Fix: rules live in one Simulator; change a band once and every new application follows it.
+3. Compliance shows up as a rewrite. Fix: audit trail, data isolation and the key fact statement are built in from day one.
+4. Collections run on WhatsApp. Fix: autopay, payout or payroll deduction is set up when the borrower signs.
+5. Your users borrow elsewhere. Fix: lend to them yourself, priced on the history you already have.
+
+## How it works
+1. Pick a product (ready templates pre-wired with KYC, agreement and repayment).
+2. Set your rules (auto-approve, send for review, or decline).
+3. Bring your capital (lent through the partner NBFC, only to borrowers who pass your rules or review).
+4. Ship it live (users apply under your brand; the NBFC is named in the agreement, as RBI requires).
+5. Collect and relend (repayments return to your pool).
+
+## The six tools
+- Running App: the borrower journey that plugs into your product.
+- Control Tower: registry and ledger; your capital, loans and repayments on one screen.
+- Security: one gateway with login, data isolation, role checks and audit trail.
+- Launch Wizard: configure a template and deploy without code.
+- Simulator: decision engine (score, band, limit, action); test rules on sample borrowers.
+- Approval Desk: review the cases your rules send you.
+
+## Products
+- Gig rider loans: for delivery, mobility and gig platforms; 3–12 months; repaid from weekly payouts.
+- Earned wage access: for staffing, HR and payroll platforms; draws against salary already earned; recovered on the next payroll.
+- Merchant credit line: for marketplaces, POS and B2B platforms; revolving; repaid from settlements.
+- Personal loans: for apps with trusted, repeat users; 1–6 months; UPI autopay.
+
+## Build in-house vs Finstruct
+- Time to first loan: 6 months vs 1 week.
+- Whose money: raise debt or get a licence vs your own, via a partner NBFC.
+- Credit rules: custom code or spreadsheets vs settings in the Simulator.
+- Who decides: a credit team you hire vs you, by hand or by rule.
+- Compliance and audit: retrofitted after launch vs built in from day one.
+- Team you need: engineers plus a credit team vs you and your product.
+
+## FAQ
+- Whose money gets lent? Yours. You bring the capital, a partner NBFC books every loan, and you decide who qualifies. Finstruct runs the programme for ₹5,000 a month.
+- Do I need an NBFC licence? No. The partner NBFC is the regulated lender of record. Finstruct runs the programme as a Lending Service Provider.
+- Who decides who gets a loan? You do. Rules approve the clear cases automatically; you review the rest on the Approval Desk.
+- Whose brand do my users see? Yours, with the lender disclosed as the law requires.
+- How do I make money? You earn the interest on the money you lend, less defaults, partner charges and the ₹5,000 monthly fee.
+- How long until my first loan? About one week from a signed agreement.
+
+## Get started
+Book a free 30-minute drafting session: https://finstruct.vercel.app/#start
