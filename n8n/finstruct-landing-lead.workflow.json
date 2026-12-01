@@ -1,0 +1,607 @@
+{
+  "name": "Finstruct · Landing lead",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Finstruct · Landing lead\n\n### Webhook\nPOST https://<your-n8n>/webhook/finstruct-lead\nCalled only by the site backend (Vercel function /api/lead), never by the browser. Set this URL as LEAD_WEBHOOK_URL in Vercel.\n\n### Request Payload\nJSON, schema \"finstruct.cta.v1\":\n{ schema, submitted_at,\n  lead: { name, company, brief, email, phone },\n  meeting: { date, time, timezone: \"Asia/Kolkata\", start_iso: \"2026-12-02T10:00:00+05:30\", duration_min, label },\n  interest: { product_selected, products_seen[], own_money: { cap, tkt, ten, rate, appr }, workbench_brief, pieces_drafted[], faq_opened_last },\n  journey: { session_id, started_at, duration_s, landing_url, referrer, utm{}, pages[], max_scroll_pct{}, device{}, tap_count, taps[], events[] },\n  server: { received_at, ip, country, city } }\nFull example: docs/cta-payload.example.json in fixr105/landing_finstruct.\n\n### Response Payload\nSuccess: 200 { \"ok\": true, \"lead_id\": \"rec…\" }\nError: 500 (n8n default) when the payload has no email/start_iso or Airtable fails; the site then shows \"Couldn't book that slot\".\n\nSettings: Airtable base Finstruct Landing → Config (notify_to, meeting_subject, meeting_body, meeting_minutes, online_meeting, alert_subject). Leads: Finstruct Landing → Leads.",
+        "height": 780,
+        "width": 560,
+        "color": 5
+      },
+      "id": "200a923d-449d-44d3-b646-bfdf3f551f33",
+      "name": "About this flow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "finstruct-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "9fd672d6-2921-45e8-b373-bc6f8ddd7939",
+      "name": "Lead webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5b0829a9-33bf-4219-a7fd-4ae9650de6c5"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appn6H5m6xBHns4yZ",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbllS2tu7jov4q5j3",
+          "mode": "id"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "id": "2b64be20-039e-45d9-a81f-9acbe9754cae",
+      "name": "Get config",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        220,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Logic only. Every setting comes from the Airtable Config table (\"Get config\").\nconst body = $('Lead webhook').first().json.body || {};\nconst cfg = {};\nfor (const it of $('Get config').all()) {\n  const f = it.json.fields || it.json;\n  if (f.Key) cfg[String(f.Key).trim()] = String(f.Value ?? '').trim();\n}\nconst lead = body.lead || {}, m = body.meeting || {}, i = body.interest || {}, j = body.journey || {}, s = body.server || {};\nif (!lead.email || !m.start_iso) throw new Error('Booking is missing an email or a meeting time');\nconst own = i.own_money || {};\nconst start = new Date(m.start_iso);\nconst end = new Date(start.getTime() + Number(cfg.meeting_minutes) * 60000);\nconst ship = (j.events || []).filter(e => e.type === 'builder_ship').pop();\nconst raw = JSON.stringify(body);\nreturn [{ json: {\n  lead_label: `${lead.name || 'Unknown'} · ${lead.company || '—'}`,\n  name: lead.name || '', company: lead.company || '', email: lead.email, phone: lead.phone || '', brief: lead.brief || '',\n  meeting_iso: m.start_iso, meeting_label: m.label || '',\n  graph_start: start.toISOString().slice(0, 19), graph_end: end.toISOString().slice(0, 19),\n  product_selected: i.product_selected || '', products_seen: (i.products_seen || []).join(', '),\n  own_capital: own.cap || '', loan_size: own.tkt || '', tenure: own.ten || '', rate: own.rate || '', who_decides: own.appr || '',\n  pieces_drafted: (i.pieces_drafted || []).length, taps: j.tap_count || 0, time_on_site_s: j.duration_s || 0,\n  max_scroll_landing: (j.max_scroll_pct || {}).landing || 0,\n  builder_config: ship ? JSON.stringify(ship.data, null, 2) : '',\n  utm_source: (j.utm || {}).utm_source || '', utm_campaign: (j.utm || {}).utm_campaign || '',\n  referrer: j.referrer || '', country: s.country || '', city: s.city || '', session_id: j.session_id || '',\n  submitted_at: body.submitted_at || new Date().toISOString(),\n  raw_json: raw.length > 95000 ? raw.slice(0, 95000) + ' …[truncated]' : raw,\n  cfg\n} }];"
+      },
+      "id": "74219696-ce96-41a6-ae34-2d6a6e71ba8f",
+      "name": "Shape lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appn6H5m6xBHns4yZ",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblzSHnhh8BRc7m7w",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead": "={{ $json.lead_label }}",
+            "Name": "={{ $json.name }}",
+            "Company": "={{ $json.company }}",
+            "Email": "={{ $json.email }}",
+            "Phone": "={{ $json.phone }}",
+            "Brief": "={{ $json.brief }}",
+            "Meeting": "={{ $json.meeting_iso }}",
+            "Meeting label": "={{ $json.meeting_label }}",
+            "Product selected": "={{ $json.product_selected }}",
+            "Products seen": "={{ $json.products_seen }}",
+            "Own capital": "={{ $json.own_capital }}",
+            "Loan size": "={{ $json.loan_size }}",
+            "Tenure": "={{ $json.tenure }}",
+            "Rate": "={{ $json.rate }}",
+            "Who decides": "={{ $json.who_decides }}",
+            "Pieces drafted": "={{ $json.pieces_drafted }}",
+            "Taps": "={{ $json.taps }}",
+            "Time on site (s)": "={{ $json.time_on_site_s }}",
+            "Max scroll landing (%)": "={{ $json.max_scroll_landing }}",
+            "Builder config": "={{ $json.builder_config }}",
+            "UTM source": "={{ $json.utm_source }}",
+            "UTM campaign": "={{ $json.utm_campaign }}",
+            "Referrer": "={{ $json.referrer }}",
+            "Country": "={{ $json.country }}",
+            "City": "={{ $json.city }}",
+            "Session ID": "={{ $json.session_id }}",
+            "Submitted at": "={{ $json.submitted_at }}",
+            "Raw JSON": "={{ $json.raw_json }}",
+            "Status": "New"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead",
+              "displayName": "Lead",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Brief",
+              "displayName": "Brief",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Meeting",
+              "displayName": "Meeting",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Meeting label",
+              "displayName": "Meeting label",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product selected",
+              "displayName": "Product selected",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Products seen",
+              "displayName": "Products seen",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Own capital",
+              "displayName": "Own capital",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Loan size",
+              "displayName": "Loan size",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tenure",
+              "displayName": "Tenure",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Rate",
+              "displayName": "Rate",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Who decides",
+              "displayName": "Who decides",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Pieces drafted",
+              "displayName": "Pieces drafted",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Taps",
+              "displayName": "Taps",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Time on site (s)",
+              "displayName": "Time on site (s)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Max scroll landing (%)",
+              "displayName": "Max scroll landing (%)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Builder config",
+              "displayName": "Builder config",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "UTM source",
+              "displayName": "UTM source",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "UTM campaign",
+              "displayName": "UTM campaign",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Referrer",
+              "displayName": "Referrer",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Country",
+              "displayName": "Country",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Session ID",
+              "displayName": "Session ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Submitted at",
+              "displayName": "Submitted at",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Raw JSON",
+              "displayName": "Raw JSON",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "ca1473e0-da4b-4d1a-9cdc-d85e97bbdfe9",
+      "name": "Create lead",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        0
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, lead_id: $json.id } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "7b7f4aef-05a0-4770-861a-7bd7f66d215d",
+      "name": "Reply to site",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.microsoft.com/v1.0/me/events",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftOutlookOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ subject: $('Shape lead').first().json.cfg.meeting_subject + ' · ' + ($('Shape lead').first().json.company || $('Shape lead').first().json.name), body: { contentType: 'Text', content: $('Shape lead').first().json.cfg.meeting_body + '\\n\\nYour brief: ' + ($('Shape lead').first().json.brief || '—') }, start: { dateTime: $('Shape lead').first().json.graph_start, timeZone: 'UTC' }, end: { dateTime: $('Shape lead').first().json.graph_end, timeZone: 'UTC' }, attendees: [ { emailAddress: { address: $('Shape lead').first().json.email, name: $('Shape lead').first().json.name }, type: 'required' } ], isOnlineMeeting: $('Shape lead').first().json.cfg.online_meeting === 'true', onlineMeetingProvider: 'teamsForBusiness', allowNewTimeProposals: true }) }}",
+        "options": {}
+      },
+      "id": "2615dd35-6303-4428-8d54-69c829dc05a4",
+      "name": "Send calendar invite",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        -120
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "",
+          "name": "Hello@sevenfincorp.email"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "toRecipients": "={{ $('Shape lead').first().json.cfg.notify_to }}",
+        "subject": "={{ $('Shape lead').first().json.cfg.alert_subject }} · {{ $('Shape lead').first().json.lead_label }} · {{ $('Shape lead').first().json.meeting_label }}",
+        "bodyContent": "=<h2 style=\"font-family:Arial\">{{ $('Shape lead').first().json.lead_label }}</h2><p style=\"font-family:Arial\"><b>Meeting:</b> {{ $('Shape lead').first().json.meeting_label }}<br><b>Email:</b> {{ $('Shape lead').first().json.email }}<br><b>Phone:</b> {{ $('Shape lead').first().json.phone }}<br><b>Brief:</b> {{ $('Shape lead').first().json.brief }}</p><p style=\"font-family:Arial\"><b>Product:</b> {{ $('Shape lead').first().json.product_selected }} (seen: {{ $('Shape lead').first().json.products_seen }})<br><b>Own money:</b> {{ $('Shape lead').first().json.own_capital }} · {{ $('Shape lead').first().json.loan_size }} · {{ $('Shape lead').first().json.tenure }} · {{ $('Shape lead').first().json.rate }} · {{ $('Shape lead').first().json.who_decides }}</p><p style=\"font-family:Arial\"><b>Engagement:</b> {{ $('Shape lead').first().json.taps }} taps · {{ $('Shape lead').first().json.pieces_drafted }} pieces drafted · {{ $('Shape lead').first().json.time_on_site_s }}s on site · {{ $('Shape lead').first().json.max_scroll_landing }}% scrolled<br><b>Source:</b> {{ $('Shape lead').first().json.utm_source || 'direct' }} {{ $('Shape lead').first().json.utm_campaign }} · {{ $('Shape lead').first().json.city }} {{ $('Shape lead').first().json.country }}</p><p style=\"font-family:Arial\"><a href=\"https://airtable.com/appn6H5m6xBHns4yZ/tblzSHnhh8BRc7m7w/{{ $('Create lead').first().json.id }}\">Open the lead in Airtable</a></p>",
+        "additionalFields": {
+          "bodyContentType": "html"
+        }
+      },
+      "id": "a4a54aca-66c9-487c-9e4e-8a05803ec661",
+      "name": "Alert the team",
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        120
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "",
+          "name": "Hello@sevenfincorp.email"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Lead webhook": {
+      "main": [
+        [
+          {
+            "node": "Get config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get config": {
+      "main": [
+        [
+          {
+            "node": "Shape lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shape lead": {
+      "main": [
+        [
+          {
+            "node": "Create lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create lead": {
+      "main": [
+        [
+          {
+            "node": "Reply to site",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply to site": {
+      "main": [
+        [
+          {
+            "node": "Send calendar invite",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert the team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  },
+  "pinData": {}
+}

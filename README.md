@@ -28,3 +28,11 @@ Form → **Pick a time** → calendar modal (next 10 working days, Mon–Sat, 10
 Webhook receives `schema: "finstruct.cta.v1"` with `lead`, `meeting` (`start_iso` in +05:30), `interest` (product, products seen, own-money picks, pieces drafted), `journey` (every tap with section/label/time, events such as `auto_flip`, `form_filled`, `builder_ship` with the full builder config, UTM, referrer, pages, scroll depth, device) and `server` (received time, IP, country, city).
 
 Local dev: `npm install && npm run dev`. The `/api/lead` route only runs on Vercel (`vercel dev` to test it locally).
+
+## n8n lead flow
+
+`n8n/finstruct-landing-lead.workflow.json` → import into n8n.
+
+Webhook → Airtable *Get config* (Finstruct Landing → Config) → Code *Shape lead* (logic only) → Airtable *Create lead* (Finstruct Landing → Leads) → *Reply to site* `{ok, lead_id}` → in parallel: Outlook calendar invite to the founder (Graph `/me/events`, Teams link) and an alert email to `notify_to`.
+
+All text, recipients and meeting length live in the Airtable Config table. Production webhook URL goes into Vercel as `LEAD_WEBHOOK_URL`.
