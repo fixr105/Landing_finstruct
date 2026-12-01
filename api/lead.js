@@ -1,5 +1,6 @@
 // Vercel serverless function: receives the master CTA JSON and forwards it to the webhook.
-// Set LEAD_WEBHOOK_URL in Vercel → Settings → Environment Variables.
+// LEAD_WEBHOOK_URL in Vercel → Settings → Environment Variables overrides the fallback below.
+const FALLBACK_WEBHOOK_URL = 'https://fixrrahul.app.n8n.cloud/webhook/finstruct-lead';
 const MAX_BYTES = 512 * 1024;
 
 export default async function handler(req, res) {
@@ -7,7 +8,7 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
   }
-  const url = process.env.LEAD_WEBHOOK_URL;
+  const url = process.env.LEAD_WEBHOOK_URL || FALLBACK_WEBHOOK_URL;
   if (!url) return res.status(500).json({ error: 'Booking isn’t switched on yet. Please email us instead.' });
 
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
