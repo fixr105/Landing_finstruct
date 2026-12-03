@@ -4,25 +4,33 @@
 **valent** (adj., chemistry): *able to form bonds.*
 A valent atom has open slots. It doesn't work alone; it bonds, and something new exists that didn't before.
 
-## The story (long form)
-Every lending product in India needs three things to exist: **capital** to lend, a **licence** to lend it, and the **rails** to run it — KYC, credit rules, disbursal, collections, compliance.
+## The story
 
-Founders usually have one of the three. Some have the capital. NBFCs have the licence. Nobody has the rails ready. So most lending ideas sit on the drawing board for six months, waiting for the other two to show up.
+### Every founder is sitting on a loan book they can't touch.
 
-valent is the bond.
+You run the app 2 lakh riders open every morning. You know who works the late shift, who never misses a payout, and who needs ₹8,000 before Diwali. You know them better than any bank ever will.
 
-Your capital, a partner NBFC's licence and our rails snap together into one working loan product — your brand, your borrowers, your call on every approval. You draw it on the mat. The bonds form. A week later, the first loan goes out.
+And when they need money, they leave you. They go to a loan app that knows nothing about them, charges them more, and walks off with the trust you built.
 
-We don't lend. We don't take your users. We hold the three atoms together so the product can exist.
+It isn't that you can't lend. Lending was locked: a licence you can't get, a lender who won't call back, a credit stack that takes six months and a team you can't afford.
 
-## The story (short)
-> Capital. Licence. Rails. Three atoms that never meet on their own. valent bonds them into your loan product, in a week.
+**valent unlocks it.**
+
+You bring the two things only you have: the money and the users. We bond in the rest: an NBFC that lends under its licence, and the rails that run it (KYC, credit rules, agreements, autopay, audit). You decide who qualifies. You keep the brand. You keep the interest.
+
+Drag. Set. Bond. First loan in a week.
+
+Lending used to happen *to* your users. Now it's something you ship.
+
+### valent. Lend like a lender. Ship like a founder.
 
 ## One-liners
-- **Primary:** Lend your own money. Ship your own loan product.
-- **Brand line:** Capital, licence, rails — bonded.
-- **Short:** Your loan product, bonded in a week.
-- **Positioning:** The n8n of lending for India. Snap blocks together; a lending programme comes out.
+- Sign-off: Lend like a lender. Ship like a founder.
+- Hero: Lend your own money. Ship your own loan product.
+- Ads: Stop sending your users to someone else's loan app.
+- Positioning: The n8n of lending. Drag, set, bond, lend.
+- Proof: Six months of building, or one week on valent.
+- Trust: You already have the hardest part: the trust.
 
 ## Who it's for
 Indian fintech and platform founders who already have users, data or capital, and no lending licence. Young, fast, technical-enough. They'd rather configure than code, and draft than wait.
