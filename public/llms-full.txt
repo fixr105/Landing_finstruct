@@ -45,7 +45,12 @@ Finstruct is a lending programme platform for fintech founders in India. You bri
 - Who decides who gets a loan? You do. Rules approve the clear cases automatically; you review the rest on the Approval Desk.
 - Whose brand do my users see? Yours, with the lender disclosed as the law requires.
 - How do I make money? You earn the interest on the money you lend, less defaults, partner charges and the ₹5,000 monthly fee.
+- What if a borrower doesn't repay? Losses come out of your capital, so test rules in the Simulator first, start small and scale once repayments look right.
+- What does it cost? ₹5,000 a month for the programme; partner NBFC charges and KYC/bureau costs are agreed per programme before signing.
 - How long until my first loan? About one week from a signed agreement.
+
+## Who builds it
+Founder Rahul Gonsalves brought six NBFCs into EV finance and saw about ₹35 Cr disbursed in two years (EVZEE).
 
 ## Get started
 Book a free 30-minute drafting session: https://landingfinstruct.vercel.app/#start
