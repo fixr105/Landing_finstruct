@@ -16,6 +16,22 @@ function label(el) {
   return s.replace(/\s+/g, ' ').trim().slice(0, 80);
 }
 
+// Turns raw taps into an interest map: { counts: {tag: n}, order: [tags by first tap], by_group: {group: {value: n}} }
+function interestSummary(taps) {
+  const counts = {}, order = [], by_group = {};
+  taps.forEach((t) => {
+    if (!t.interest) return;
+    if (!(t.interest in counts)) { counts[t.interest] = 0; order.push(t.interest); }
+    counts[t.interest]++;
+    const parts = t.interest.split(':');
+    const g = parts[0], v = parts.slice(1).join(':') || g;
+    by_group[g] = by_group[g] || {};
+    by_group[g][v] = (by_group[g][v] || 0) + 1;
+  });
+  const top = (g) => { const o = by_group[g]; if (!o) return null; return Object.keys(o).sort((a, b) => o[b] - o[a])[0]; };
+  return { interest_counts: counts, interest_order: order, interest_by_group: by_group, top_product: top('product'), top_problem: top('problem'), interest_tap_count: taps.filter((t) => t.interest).length };
+}
+
 export function initTracker(page) {
   let j = load();
   if (!j || j.submitted_at) {
@@ -28,19 +44,22 @@ export function initTracker(page) {
   const t0 = Date.parse(j.started_at);
 
   document.addEventListener('click', (e) => {
-    const el = e.target.closest('button, a, input, select, textarea, label, [role="tab"], [data-act]');
-    if (!el) return;
-    const sec = el.closest('section, header, footer, aside, main, [role="dialog"]');
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
+    const el = target.closest('button, a, input, select, textarea, label, [role="tab"], [role="radio"], [data-act], [data-interest]') || target;
+    const tagEl = target.closest('[data-interest]');
+    const sec = target.closest('section, header, footer, aside, main, [role="dialog"]');
     j.taps.push({
       n: j.taps.length + 1,
       at: new Date().toISOString(),
       t_ms: Date.now() - t0,
       page,
-      section: sec ? (sec.id || sec.getAttribute('role') || sec.tagName.toLowerCase()) : null,
+      interest: tagEl ? tagEl.getAttribute('data-interest') : null,
+      section: sec ? (sec.id || sec.getAttribute('aria-label') || sec.getAttribute('role') || sec.tagName.toLowerCase()) : null,
       el: el.tagName.toLowerCase(),
       act: el.getAttribute('data-act'),
       label: label(el),
-      pressed: el.getAttribute('aria-pressed') || el.getAttribute('aria-selected') || null,
+      pressed: el.getAttribute('aria-pressed') || el.getAttribute('aria-selected') || el.getAttribute('aria-checked') || null,
       href: el.getAttribute('href') || null,
       x: Math.round(e.pageX), y: Math.round(e.pageY)
     });
@@ -73,7 +92,7 @@ export function initTracker(page) {
           email: lead.email || '', phone: lead.phone || ''
         },
         meeting,
-        interest,
+        interest: Object.assign({}, interest, interestSummary(j.taps)),
         journey: {
           session_id: j.session_id,
           started_at: j.started_at,

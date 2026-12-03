@@ -35,4 +35,8 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 .cell{transition:transform .35s cubic-bezier(.2,1.6,.4,1),background-color .25s}
 .chip{transition:transform .15s,background-color .15s,color .15s}.chip:hover{transform:translateY(-2px)}.chip:active{transform:scale(.95)}
 :focus-visible{outline:2px solid #F08A4B;outline-offset:3px}
+[data-interest]{position:relative}
+[data-interest]::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(45deg,#FFFFFF 0 3px,#2146B4 3px 6px);box-shadow:0 0 0 1px rgba(31,35,40,.35);pointer-events:none;z-index:3;transition:width .2s,background .2s}
+[data-interest]:hover::before{width:9px}
+[data-interest][data-tapped="1"]::before{background:#F08A4B;width:9px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

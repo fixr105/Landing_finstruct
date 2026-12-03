@@ -8,7 +8,7 @@
         "width": 560,
         "color": 5
       },
-      "id": "200a923d-449d-44d3-b646-bfdf3f551f33",
+      "id": "7d32854d-741e-41a7-b818-dcaf82be8030",
       "name": "About this flow",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -24,7 +24,7 @@
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "9fd672d6-2921-45e8-b373-bc6f8ddd7939",
+      "id": "18c88eea-fbaf-4f29-8125-d5c2f9a760ed",
       "name": "Lead webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -32,7 +32,7 @@
         0,
         0
       ],
-      "webhookId": "5b0829a9-33bf-4219-a7fd-4ae9650de6c5"
+      "webhookId": "b35b8810-4857-457c-8c69-aceec5c2c88b"
     },
     {
       "parameters": {
@@ -50,7 +50,7 @@
         "returnAll": true,
         "options": {}
       },
-      "id": "2b64be20-039e-45d9-a81f-9acbe9754cae",
+      "id": "19ffe327-545c-4bf6-bb63-f34321c6b9f5",
       "name": "Get config",
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
@@ -67,9 +67,9 @@
     },
     {
       "parameters": {
-        "jsCode": "// Logic only. Every setting comes from the Airtable Config table (\"Get config\").\nconst body = $('Lead webhook').first().json.body || {};\nconst cfg = {};\nfor (const it of $('Get config').all()) {\n  const f = it.json.fields || it.json;\n  if (f.Key) cfg[String(f.Key).trim()] = String(f.Value ?? '').trim();\n}\nconst lead = body.lead || {}, m = body.meeting || {}, i = body.interest || {}, j = body.journey || {}, s = body.server || {};\nif (!lead.email || !m.start_iso) throw new Error('Booking is missing an email or a meeting time');\nconst own = i.own_money || {};\nconst start = new Date(m.start_iso);\nconst end = new Date(start.getTime() + Number(cfg.meeting_minutes) * 60000);\nconst ship = (j.events || []).filter(e => e.type === 'builder_ship').pop();\nconst raw = JSON.stringify(body);\nreturn [{ json: {\n  lead_label: `${lead.name || 'Unknown'} · ${lead.company || '—'}`,\n  name: lead.name || '', company: lead.company || '', email: lead.email, phone: lead.phone || '', brief: lead.brief || '',\n  meeting_iso: m.start_iso, meeting_label: m.label || '',\n  graph_start: start.toISOString().slice(0, 19), graph_end: end.toISOString().slice(0, 19),\n  product_selected: i.product_selected || '', products_seen: (i.products_seen || []).join(', '),\n  own_capital: own.cap || '', loan_size: own.tkt || '', tenure: own.ten || '', rate: own.rate || '', who_decides: own.appr || '',\n  pieces_drafted: (i.pieces_drafted || []).length, taps: j.tap_count || 0, time_on_site_s: j.duration_s || 0,\n  max_scroll_landing: (j.max_scroll_pct || {}).landing || 0,\n  builder_config: ship ? JSON.stringify(ship.data, null, 2) : '',\n  utm_source: (j.utm || {}).utm_source || '', utm_campaign: (j.utm || {}).utm_campaign || '',\n  referrer: j.referrer || '', country: s.country || '', city: s.city || '', session_id: j.session_id || '',\n  submitted_at: body.submitted_at || new Date().toISOString(),\n  raw_json: raw.length > 95000 ? raw.slice(0, 95000) + ' …[truncated]' : raw,\n  cfg\n} }];"
+        "jsCode": "// Logic only. Every setting comes from the Airtable Config table (\"Get config\").\nconst body = $('Lead webhook').first().json.body || {};\nconst cfg = {};\nfor (const it of $('Get config').all()) {\n  const f = it.json.fields || it.json;\n  if (f.Key) cfg[String(f.Key).trim()] = String(f.Value ?? '').trim();\n}\nconst lead = body.lead || {}, m = body.meeting || {}, i = body.interest || {}, j = body.journey || {}, s = body.server || {};\nif (!lead.email || !m.start_iso) throw new Error('Booking is missing an email or a meeting time');\nconst own = i.own_money || {};\nconst start = new Date(m.start_iso);\nconst end = new Date(start.getTime() + Number(cfg.meeting_minutes) * 60000);\nconst ship = (j.events || []).filter(e => e.type === 'builder_ship').pop();\nconst raw = JSON.stringify(body);\nreturn [{ json: {\n  lead_label: `${lead.name || 'Unknown'} · ${lead.company || '—'}`,\n  name: lead.name || '', company: lead.company || '', email: lead.email, phone: lead.phone || '', brief: lead.brief || '',\n  meeting_iso: m.start_iso, meeting_label: m.label || '',\n  graph_start: start.toISOString().slice(0, 19), graph_end: end.toISOString().slice(0, 19),\n  product_selected: i.product_selected || '', products_seen: (i.products_seen || []).join(', '),\n  own_capital: own.cap || '', loan_size: own.tkt || '', tenure: own.ten || '', rate: own.rate || '', who_decides: own.appr || '',\n  pieces_drafted: (i.pieces_drafted || []).length, taps: j.tap_count || 0, time_on_site_s: j.duration_s || 0,\n  max_scroll_landing: (j.max_scroll_pct || {}).landing || 0,\n  top_product: i.top_product || '', top_problem: i.top_problem || '',\n  interest_map: (i.interest_order || []).map(t => `${t} ×${(i.interest_counts || {})[t] || 1}`).join('\\n'),\n  builder_config: ship ? JSON.stringify(ship.data, null, 2) : '',\n  utm_source: (j.utm || {}).utm_source || '', utm_campaign: (j.utm || {}).utm_campaign || '',\n  referrer: j.referrer || '', country: s.country || '', city: s.city || '', session_id: j.session_id || '',\n  submitted_at: body.submitted_at || new Date().toISOString(),\n  raw_json: raw.length > 95000 ? raw.slice(0, 95000) + ' …[truncated]' : raw,\n  cfg\n} }];"
       },
-      "id": "74219696-ce96-41a6-ae34-2d6a6e71ba8f",
+      "id": "2a5a461c-bcd2-40b9-ac1e-bcb9103c54a8",
       "name": "Shape lead",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -113,6 +113,9 @@
             "Taps": "={{ $json.taps }}",
             "Time on site (s)": "={{ $json.time_on_site_s }}",
             "Max scroll landing (%)": "={{ $json.max_scroll_landing }}",
+            "Top product interest": "={{ $json.top_product }}",
+            "Top problem": "={{ $json.top_problem }}",
+            "Interest map": "={{ $json.interest_map }}",
             "Builder config": "={{ $json.builder_config }}",
             "UTM source": "={{ $json.utm_source }}",
             "UTM campaign": "={{ $json.utm_campaign }}",
@@ -336,6 +339,39 @@
               "removed": false
             },
             {
+              "id": "Top product interest",
+              "displayName": "Top product interest",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Top problem",
+              "displayName": "Top problem",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Interest map",
+              "displayName": "Interest map",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
               "id": "Builder config",
               "displayName": "Builder config",
               "required": false,
@@ -451,7 +487,7 @@
           "typecast": true
         }
       },
-      "id": "ca1473e0-da4b-4d1a-9cdc-d85e97bbdfe9",
+      "id": "077b0730-178c-4833-9034-434cb37c4dca",
       "name": "Create lead",
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
@@ -474,7 +510,7 @@
           "responseCode": 200
         }
       },
-      "id": "7b7f4aef-05a0-4770-861a-7bd7f66d215d",
+      "id": "b9bfb137-4e0b-44fe-b146-0cea19db4711",
       "name": "Reply to site",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -494,7 +530,7 @@
         "jsonBody": "={{ JSON.stringify({ subject: $('Shape lead').first().json.cfg.meeting_subject + ' · ' + ($('Shape lead').first().json.company || $('Shape lead').first().json.name), body: { contentType: 'Text', content: $('Shape lead').first().json.cfg.meeting_body + '\\n\\nYour brief: ' + ($('Shape lead').first().json.brief || '—') }, start: { dateTime: $('Shape lead').first().json.graph_start, timeZone: 'UTC' }, end: { dateTime: $('Shape lead').first().json.graph_end, timeZone: 'UTC' }, attendees: [ { emailAddress: { address: $('Shape lead').first().json.email, name: $('Shape lead').first().json.name }, type: 'required' } ], isOnlineMeeting: $('Shape lead').first().json.cfg.online_meeting === 'true', onlineMeetingProvider: 'teamsForBusiness', allowNewTimeProposals: true }) }}",
         "options": {}
       },
-      "id": "2615dd35-6303-4428-8d54-69c829dc05a4",
+      "id": "16e90bd1-1d99-4eb3-ae63-fd4066c9eace",
       "name": "Send calendar invite",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -515,12 +551,12 @@
         "operation": "send",
         "toRecipients": "={{ $('Shape lead').first().json.cfg.notify_to }}",
         "subject": "={{ $('Shape lead').first().json.cfg.alert_subject }} · {{ $('Shape lead').first().json.lead_label }} · {{ $('Shape lead').first().json.meeting_label }}",
-        "bodyContent": "=<h2 style=\"font-family:Arial\">{{ $('Shape lead').first().json.lead_label }}</h2><p style=\"font-family:Arial\"><b>Meeting:</b> {{ $('Shape lead').first().json.meeting_label }}<br><b>Email:</b> {{ $('Shape lead').first().json.email }}<br><b>Phone:</b> {{ $('Shape lead').first().json.phone }}<br><b>Brief:</b> {{ $('Shape lead').first().json.brief }}</p><p style=\"font-family:Arial\"><b>Product:</b> {{ $('Shape lead').first().json.product_selected }} (seen: {{ $('Shape lead').first().json.products_seen }})<br><b>Own money:</b> {{ $('Shape lead').first().json.own_capital }} · {{ $('Shape lead').first().json.loan_size }} · {{ $('Shape lead').first().json.tenure }} · {{ $('Shape lead').first().json.rate }} · {{ $('Shape lead').first().json.who_decides }}</p><p style=\"font-family:Arial\"><b>Engagement:</b> {{ $('Shape lead').first().json.taps }} taps · {{ $('Shape lead').first().json.pieces_drafted }} pieces drafted · {{ $('Shape lead').first().json.time_on_site_s }}s on site · {{ $('Shape lead').first().json.max_scroll_landing }}% scrolled<br><b>Source:</b> {{ $('Shape lead').first().json.utm_source || 'direct' }} {{ $('Shape lead').first().json.utm_campaign }} · {{ $('Shape lead').first().json.city }} {{ $('Shape lead').first().json.country }}</p><p style=\"font-family:Arial\"><a href=\"https://airtable.com/appn6H5m6xBHns4yZ/tblzSHnhh8BRc7m7w/{{ $('Create lead').first().json.id }}\">Open the lead in Airtable</a></p>",
+        "bodyContent": "=<h2 style=\"font-family:Arial\">{{ $('Shape lead').first().json.lead_label }}</h2><p style=\"font-family:Arial\"><b>Meeting:</b> {{ $('Shape lead').first().json.meeting_label }}<br><b>Email:</b> {{ $('Shape lead').first().json.email }}<br><b>Phone:</b> {{ $('Shape lead').first().json.phone }}<br><b>Brief:</b> {{ $('Shape lead').first().json.brief }}</p><p style=\"font-family:Arial\"><b>Product:</b> {{ $('Shape lead').first().json.product_selected }} (seen: {{ $('Shape lead').first().json.products_seen }}) · <b>most clicked:</b> {{ $('Shape lead').first().json.top_product }} · <b>top problem:</b> {{ $('Shape lead').first().json.top_problem }}<br><b>Own money:</b> {{ $('Shape lead').first().json.own_capital }} · {{ $('Shape lead').first().json.loan_size }} · {{ $('Shape lead').first().json.tenure }} · {{ $('Shape lead').first().json.rate }} · {{ $('Shape lead').first().json.who_decides }}</p><p style=\"font-family:Arial\"><b>Engagement:</b> {{ $('Shape lead').first().json.taps }} taps · {{ $('Shape lead').first().json.pieces_drafted }} pieces drafted · {{ $('Shape lead').first().json.time_on_site_s }}s on site · {{ $('Shape lead').first().json.max_scroll_landing }}% scrolled<br><b>Source:</b> {{ $('Shape lead').first().json.utm_source || 'direct' }} {{ $('Shape lead').first().json.utm_campaign }} · {{ $('Shape lead').first().json.city }} {{ $('Shape lead').first().json.country }}</p><p style=\"font-family:Arial\"><a href=\"https://airtable.com/appn6H5m6xBHns4yZ/tblzSHnhh8BRc7m7w/{{ $('Create lead').first().json.id }}\">Open the lead in Airtable</a></p>",
         "additionalFields": {
           "bodyContentType": "html"
         }
       },
-      "id": "a4a54aca-66c9-487c-9e4e-8a05803ec661",
+      "id": "e7440630-ffa4-4ee5-abae-cc5a74e2bedb",
       "name": "Alert the team",
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,

@@ -46,6 +46,10 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 .cell{transition:transform .35s cubic-bezier(.2,1.6,.4,1),background-color .25s}
 .chip{transition:transform .15s,background-color .15s,color .15s}.chip:hover{transform:translateY(-2px)}.chip:active{transform:scale(.95)}
 :focus-visible{outline:2px solid #F08A4B;outline-offset:3px}
+[data-interest]{position:relative}
+[data-interest]::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(45deg,#FFFFFF 0 3px,#2146B4 3px 6px);box-shadow:0 0 0 1px rgba(31,35,40,.35);pointer-events:none;z-index:3;transition:width .2s,background .2s}
+[data-interest]:hover::before{width:9px}
+[data-interest][data-tapped="1"]::before{background:#F08A4B;width:9px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
@@ -80,7 +84,7 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 </a>
 <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font: 400 13px 'JetBrains Mono', monospace">
 <a href="#problem">[01] Problem</a><a href="#process">[02] Process</a><a href="#toolkit">[03] Toolkit</a><a href="#own">[04] Own money</a><a href="#products">[05] Products</a><a href="#faq">[06] FAQ</a>
-<a href="#start" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: #F6F4EE; color: #2146B4; font: 700 15px 'Space Grotesk', sans-serif; box-shadow: 4px 4px 0 #17338F">Book a session →</a>
+<a href="#start" data-interest="cta:nav" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px 0 24px; background: #F6F4EE; color: #2146B4; font: 700 15px 'Space Grotesk', sans-serif; box-shadow: 4px 4px 0 #17338F">Book a session →</a>
 </nav>
 </header>
 
@@ -91,8 +95,8 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; margin-top: 26px">
 <p style="font-size: 19px; line-height: 1.6; margin: 0; max-width: 620px; color: rgba(255,255,255,0.92)">Launch a loan product for your users in about a week. Your capital, your rules, your brand. A partner NBFC books every loan and Finstruct runs the rest, for ₹5,000 a month. No licence, no credit team, no code.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-<a href="#start" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 24px; background: #F6F4EE; color: #2146B4; font: 700 17px 'Space Grotesk', sans-serif; box-shadow: 5px 5px 0 #17338F">Book a free drafting session →</a>
-<a href="#bench" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 24px; border: 1.5px solid #FFFFFF; font: 700 17px 'Space Grotesk', sans-serif">Try the workbench ↓</a>
+<a href="#start" data-interest="cta:hero" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 24px 0 30px; background: #F6F4EE; color: #2146B4; font: 700 17px 'Space Grotesk', sans-serif; box-shadow: 5px 5px 0 #17338F">Book a free drafting session →</a>
+
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; font: 600 12px 'JetBrains Mono', monospace; color: rgba(255,255,255,0.92)"><span>✓ Partner NBFC books every loan</span><span>✓ You decide who qualifies</span><span>✓ First loan in about a week</span><span>✓ ₹5,000 / month platform fee</span></div>
@@ -116,11 +120,11 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 600 11px 'JetBrains Mono', monospace; color: #2146B4">[NEW_PROGRAMME] · PICK ONE</span><span style="font: 600 11px 'JetBrains Mono', monospace; padding: 4px 8px; background: {{statusBg}}">{{status}}</span></div>
 <div role="radiogroup" aria-label="Programme brief" data-act="read" data-say="briefs" data-tip="Three ready briefs. Pick the one closest to your users, then press Build to watch the agents assemble it." style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{briefs}}" as="b" hint-placeholder-count="3">
-<button type="button" role="radio" aria-checked="{{b.pressed}}" onClick="{{b.pick}}" style="position: relative; display: flex; align-items: stretch; min-height: 64px; padding: 0; border: 0; background: {{b.cover}}; color: {{b.fg}}; text-align: left; cursor: pointer; transform: {{b.tf}}; box-shadow: {{b.shadow}}; transition: transform .35s cubic-bezier(.2,1.4,.4,1), box-shadow .25s"><span aria-hidden="true" style="flex: none; width: 18px; background-color: rgba(0,0,0,0.08); background-image: radial-gradient(circle at 9px 6px, #F6F4EE 3px, #1F2328 3.5px, #1F2328 4.5px, transparent 5px); background-size: 18px 12px"></span><span style="flex: 1; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 3px"><span style="font: 700 15px 'Space Grotesk', sans-serif; letter-spacing: 0.04em">{{b.label}}</span><span style="font: 400 11px 'JetBrains Mono', monospace; opacity: 0.85">{{b.meta}}</span></span><span style="flex: none; align-self: flex-start; margin: 8px 8px 0 0; padding: 3px 6px; background: {{b.tagBg}}; color: {{b.tagFg}}; font: 600 10px 'JetBrains Mono', monospace">{{b.tag}}</span></button>
+<button type="button" role="radio" data-interest="{{b.in}}" aria-checked="{{b.pressed}}" onClick="{{b.pick}}" style="position: relative; display: flex; align-items: stretch; min-height: 64px; padding: 0; border: 0; background: {{b.cover}}; color: {{b.fg}}; text-align: left; cursor: pointer; transform: {{b.tf}}; box-shadow: {{b.shadow}}; transition: transform .35s cubic-bezier(.2,1.4,.4,1), box-shadow .25s"><span aria-hidden="true" style="flex: none; width: 18px; background-color: rgba(0,0,0,0.08); background-image: radial-gradient(circle at 9px 6px, #F6F4EE 3px, #1F2328 3.5px, #1F2328 4.5px, transparent 5px); background-size: 18px 12px"></span><span style="flex: 1; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 3px"><span style="font: 700 15px 'Space Grotesk', sans-serif; letter-spacing: 0.04em">{{b.label}}</span><span style="font: 400 11px 'JetBrains Mono', monospace; opacity: 0.85">{{b.meta}}</span></span><span style="flex: none; align-self: flex-start; margin: 8px 8px 0 0; padding: 3px 6px; background: {{b.tagBg}}; color: {{b.tagFg}}; font: 600 10px 'JetBrains Mono', monospace">{{b.tag}}</span></button>
 </sc-for>
 </div>
 <div style="margin-top: 14px; padding: 0 10px; border: 1px solid #d8d4c8; background-color: #FFFFFF; background-image: repeating-linear-gradient(#FFFFFF 0 23px, #d5def0 23px 24px); font: 400 12.5px/24px 'JetBrains Mono', monospace; min-height: 72px">{{typed}}<span class="blk" style="color: #2146B4; font-weight: 700; opacity: {{caret}}">|</span></div>
-<div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font: 600 18px/1.1 Caveat, cursive; color: #2146B4">{{benchHint}}</span><button type="button" class="chip" onClick="{{build}}" style="flex: none; min-height: 46px; padding: 0 16px; border: 0; background: #F08A4B; color: #1F2328; font: 700 14px 'Space Grotesk', sans-serif; cursor: pointer; box-shadow: 3px 3px 0 #1F2328">{{buildLabel}}</button></div>
+<div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font: 600 18px/1.1 Caveat, cursive; color: #2146B4">{{benchHint}}</span><button type="button" class="chip" data-interest="bench:build" onClick="{{build}}" style="flex: none; min-height: 46px; padding: 0 16px; border: 0; background: #F08A4B; color: #1F2328; font: 700 14px 'Space Grotesk', sans-serif; cursor: pointer; box-shadow: 3px 3px 0 #1F2328">{{buildLabel}}</button></div>
 </div>
 
 <div style="position: absolute; left: 0; top: 448px; width: 340px; border: 1px solid #FFFFFF; padding: 12px 16px; box-sizing: border-box">
@@ -204,8 +208,8 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{problems}}" as="p" hint-placeholder-count="5">
 <div class="fx" style="opacity: {{p.op}}; transform: {{p.tf}}">
-<sc-if value="{{p.on}}" hint-placeholder-val="{{false}}"><div class="dr"><span class="ol t"></span><span class="ol r"></span><span class="ol b"></span><span class="ol l"></span><span class="hatch"></span><div class="inner" data-act="check" data-say="{{p.title}}" data-tip="{{p.tip}}" data-key="{{p.key}}" style="display: flex; gap: 20px; padding: 16px; background: rgba(23,51,143,0.55); border-left: 3px solid #F08A4B"><span class="w" style="font: 600 13px 'JetBrains Mono', monospace; flex: none; width: 40px">{{p.no}}</span><div><div class="w w2" style="font: 700 21px 'Space Grotesk', sans-serif">{{p.title}}</div><p class="w w3" style="font-size: 16px; line-height: 1.6; margin: 6px 0 0; color: rgba(255,255,255,0.9)">{{p.text}}</p></div></div><span class="tag">scout</span></div></sc-if>
-<sc-if value="{{p.off}}" hint-placeholder-val="{{true}}"><button type="button" class="ph" data-flip="{{p.key}}" data-act="point" data-say="{{p.tease}}" data-tip="Click “{{p.tease}}” to see why it stalls launches, and how it gets fixed." onClick="{{p.hit}}" style="width: 100%; min-height: 76px; display: flex; align-items: center; gap: 20px; padding: 0 16px; text-align: left"><span style="font: 600 13px 'JetBrains Mono', monospace; width: 40px">{{p.no}}</span><span class="blk" style="font: 600 13px 'JetBrains Mono', monospace">+ CLICK TO DRAFT</span><span style="margin-left: auto; font: 600 20px Caveat, cursive; color: #F6F4EE">{{p.tease}}</span></button></sc-if>
+<sc-if value="{{p.on}}" hint-placeholder-val="{{false}}"><div class="dr"><span class="ol t"></span><span class="ol r"></span><span class="ol b"></span><span class="ol l"></span><span class="hatch"></span><div class="inner" data-interest="{{p.in}}" data-act="check" data-say="{{p.title}}" data-tip="{{p.tip}}" data-key="{{p.key}}" style="display: flex; gap: 20px; padding: 16px; background: rgba(23,51,143,0.55); border-left: 3px solid #F08A4B"><span class="w" style="font: 600 13px 'JetBrains Mono', monospace; flex: none; width: 40px">{{p.no}}</span><div><div class="w w2" style="font: 700 21px 'Space Grotesk', sans-serif">{{p.title}}</div><p class="w w3" style="font-size: 16px; line-height: 1.6; margin: 6px 0 0; color: rgba(255,255,255,0.9)">{{p.text}}</p></div></div><span class="tag">scout</span></div></sc-if>
+<sc-if value="{{p.off}}" hint-placeholder-val="{{true}}"><button type="button" class="ph" data-interest="{{p.in}}" data-flip="{{p.key}}" data-act="point" data-say="{{p.tease}}" data-tip="Click “{{p.tease}}” to see why it stalls launches, and how it gets fixed." onClick="{{p.hit}}" style="width: 100%; min-height: 76px; display: flex; align-items: center; gap: 20px; padding: 0 16px; text-align: left"><span style="font: 600 13px 'JetBrains Mono', monospace; width: 40px">{{p.no}}</span><span class="blk" style="font: 600 13px 'JetBrains Mono', monospace">+ CLICK TO DRAFT</span><span style="margin-left: auto; font: 600 20px Caveat, cursive; color: #F6F4EE">{{p.tease}}</span></button></sc-if>
 </div>
 </sc-for>
 </div>
@@ -222,8 +226,8 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px">
 <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
 <div class="fx" style="opacity: {{s.op}}; transform: {{s.tf}}; min-height: 300px">
-<sc-if value="{{s.on}}" hint-placeholder-val="{{false}}"><div class="dr" style="height: 100%"><span class="ol t"></span><span class="ol r"></span><span class="ol b"></span><span class="ol l"></span><span class="hatch"></span><div class="inner" data-act="check" data-say="{{s.title}}" data-tip="{{s.tip}}" data-key="{{s.key}}" style="background: #F6F4EE; color: #1F2328; padding: 22px; min-height: 300px; box-sizing: border-box; box-shadow: 0 14px 30px rgba(10,20,70,0.4)"><div class="w" style="font: 600 12px 'JetBrains Mono', monospace; color: #2146B4">{{s.no}}</div><div class="w w2" style="font: 700 21px 'Space Grotesk', sans-serif; margin-top: 10px">{{s.title}}</div><p class="w w3" style="font-size: 15px; line-height: 1.6; margin: 8px 0 0">{{s.text}}</p><div class="w w4" style="font: 600 22px Caveat, cursive; color: #2146B4; margin-top: 12px">{{s.note}}</div></div><span class="tag">wizard</span></div></sc-if>
-<sc-if value="{{s.off}}" hint-placeholder-val="{{true}}"><button type="button" class="ph pp" data-flip="{{s.key}}" data-act="point" data-say="{{s.no}}" data-tip="Flip {{s.no}} to see what you do at this step." onClick="{{s.hit}}" style="width: 100%; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 22px; text-align: left"><span style="font: 600 12px 'JetBrains Mono', monospace">{{s.no}}</span><span style="font: 700 64px/1 'Space Grotesk', sans-serif; color: transparent; -webkit-text-stroke: 1.5px #FFFFFF">?</span><span class="blk" style="font: 600 13px 'JetBrains Mono', monospace">+ FLIP SHEET</span></button></sc-if>
+<sc-if value="{{s.on}}" hint-placeholder-val="{{false}}"><div class="dr" style="height: 100%"><span class="ol t"></span><span class="ol r"></span><span class="ol b"></span><span class="ol l"></span><span class="hatch"></span><div class="inner" data-interest="{{s.in}}" data-act="check" data-say="{{s.title}}" data-tip="{{s.tip}}" data-key="{{s.key}}" style="background: #F6F4EE; color: #1F2328; padding: 22px; min-height: 300px; box-sizing: border-box; box-shadow: 0 14px 30px rgba(10,20,70,0.4)"><div class="w" style="font: 600 12px 'JetBrains Mono', monospace; color: #2146B4">{{s.no}}</div><div class="w w2" style="font: 700 21px 'Space Grotesk', sans-serif; margin-top: 10px">{{s.title}}</div><p class="w w3" style="font-size: 15px; line-height: 1.6; margin: 8px 0 0">{{s.text}}</p><div class="w w4" style="font: 600 22px Caveat, cursive; color: #2146B4; margin-top: 12px">{{s.note}}</div></div><span class="tag">wizard</span></div></sc-if>
+<sc-if value="{{s.off}}" hint-placeholder-val="{{true}}"><button type="button" class="ph pp" data-interest="{{s.in}}" data-flip="{{s.key}}" data-act="point" data-say="{{s.no}}" data-tip="Flip {{s.no}} to see what you do at this step." onClick="{{s.hit}}" style="width: 100%; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 22px; text-align: left"><span style="font: 600 12px 'JetBrains Mono', monospace">{{s.no}}</span><span style="font: 700 64px/1 'Space Grotesk', sans-serif; color: transparent; -webkit-text-stroke: 1.5px #FFFFFF">?</span><span class="blk" style="font: 600 13px 'JetBrains Mono', monospace">+ FLIP SHEET</span></button></sc-if>
 </div>
 </sc-for>
 </div>
@@ -239,8 +243,8 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
 <sc-for list="{{tools}}" as="s" hint-placeholder-count="6">
 <div class="fx" style="min-height: 190px; opacity: {{s.op}}; transform: {{s.tf}}">
-<sc-if value="{{s.on}}" hint-placeholder-val="{{false}}"><div class="dr"><span class="ol t"></span><span class="ol r"></span><span class="ol b"></span><span class="ol l"></span><span class="hatch"></span><div class="inner" data-act="check" data-say="{{s.name}}" data-tip="{{s.tip}}" data-key="{{s.key}}" style="border: 1.5px solid #FFFFFF; background: rgba(23,51,143,0.5); padding: 26px; min-height: 190px; box-sizing: border-box"><div class="w" style="font: 400 12px 'JetBrains Mono', monospace">{{s.no}}</div><div class="w w2" style="font: 700 23px 'Space Grotesk', sans-serif; margin-top: 10px">{{s.name}}</div><p class="w w3" style="font-size: 15px; line-height: 1.6; margin: 8px 0 0; color: rgba(255,255,255,0.9)">{{s.text}}</p></div><span class="tag">builder</span></div></sc-if>
-<sc-if value="{{s.off}}" hint-placeholder-val="{{true}}"><button type="button" class="ph" data-flip="{{s.key}}" data-act="point" data-say="{{s.no}}" data-tip="Snap in {{s.no}} to see what it handles for you." onClick="{{s.hit}}" style="width: 100%; min-height: 190px; padding: 26px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start"><span style="font: 400 12px 'JetBrains Mono', monospace">{{s.no}}</span><span class="blk" style="font: 600 13px 'JetBrains Mono', monospace">+ SNAP IN</span></button></sc-if>
+<sc-if value="{{s.on}}" hint-placeholder-val="{{false}}"><div class="dr"><span class="ol t"></span><span class="ol r"></span><span class="ol b"></span><span class="ol l"></span><span class="hatch"></span><div class="inner" data-interest="{{s.in}}" data-act="check" data-say="{{s.name}}" data-tip="{{s.tip}}" data-key="{{s.key}}" style="border: 1.5px solid #FFFFFF; background: rgba(23,51,143,0.5); padding: 26px; min-height: 190px; box-sizing: border-box"><div class="w" style="font: 400 12px 'JetBrains Mono', monospace">{{s.no}}</div><div class="w w2" style="font: 700 23px 'Space Grotesk', sans-serif; margin-top: 10px">{{s.name}}</div><p class="w w3" style="font-size: 15px; line-height: 1.6; margin: 8px 0 0; color: rgba(255,255,255,0.9)">{{s.text}}</p></div><span class="tag">builder</span></div></sc-if>
+<sc-if value="{{s.off}}" hint-placeholder-val="{{true}}"><button type="button" class="ph" data-interest="{{s.in}}" data-flip="{{s.key}}" data-act="point" data-say="{{s.no}}" data-tip="Snap in {{s.no}} to see what it handles for you." onClick="{{s.hit}}" style="width: 100%; min-height: 190px; padding: 26px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start"><span style="font: 400 12px 'JetBrains Mono', monospace">{{s.no}}</span><span class="blk" style="font: 600 13px 'JetBrains Mono', monospace">+ SNAP IN</span></button></sc-if>
 </div>
 </sc-for>
 </div>
@@ -259,7 +263,7 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <sc-for list="{{groups}}" as="gr" hint-placeholder-count="5">
 <div style="padding: 12px 0; border-bottom: 1px dashed #b9b4a6">
 <div style="display: flex; justify-content: space-between; font: 600 12px 'JetBrains Mono', monospace; color: #2146B4"><span>{{gr.label}}</span><span style="color: {{gr.doneColor}}">{{gr.done}}</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px"><sc-for list="{{gr.opts}}" as="o" hint-placeholder-count="4"><button type="button" class="chip" data-act="select" data-say="{{o.label}}" data-tip="{{o.tip}}" data-key="{{o.gkey}}" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #1F2328; background: {{o.bg}}; color: {{o.fg}}; font: 700 14px 'Space Grotesk', sans-serif; cursor: pointer; box-shadow: {{o.sh}}">{{o.label}}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px"><sc-for list="{{gr.opts}}" as="o" hint-placeholder-count="4"><button type="button" class="chip" data-interest="{{o.in}}" data-act="select" data-say="{{o.label}}" data-tip="{{o.tip}}" data-key="{{o.gkey}}" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #1F2328; background: {{o.bg}}; color: {{o.fg}}; font: 700 14px 'Space Grotesk', sans-serif; cursor: pointer; box-shadow: {{o.sh}}">{{o.label}}</button></sc-for></div>
 </div>
 </sc-for>
 </div>
@@ -275,7 +279,7 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <div><div style="font: 400 11px 'JetBrains Mono', monospace">YOU EARN / MONTH</div><div style="font: 700 40px/1.05 'Space Grotesk', sans-serif; margin-top: 6px; color: #F08A4B">{{ownB3}}</div></div>
 </div>
 <p style="font: 400 12px/1.6 'JetBrains Mono', monospace; margin: 14px 0 0; color: rgba(255,255,255,0.82)">{{ownNote}}</p>
-<sc-if value="{{ownReady}}" hint-placeholder-val="{{false}}"><a href="#start" class="fade" style="display: inline-flex; align-items: center; min-height: 48px; margin-top: 16px; padding: 0 20px; background: #F08A4B; color: #1F2328; font: 700 16px 'Space Grotesk', sans-serif; box-shadow: 4px 4px 0 #1F2328">Get these numbers for your users →</a></sc-if>
+<sc-if value="{{ownReady}}" hint-placeholder-val="{{false}}"><a href="#start" class="fade" data-interest="cta:own-money" style="display: inline-flex; align-items: center; min-height: 48px; margin-top: 16px; padding: 0 20px 0 26px; background: #F08A4B; color: #1F2328; font: 700 16px 'Space Grotesk', sans-serif; box-shadow: 4px 4px 0 #1F2328">Get these numbers for your users →</a></sc-if>
 </div>
 </div>
 <sc-if value="{{dn3}}" hint-placeholder-val="{{false}}"><div style="margin-top: 28px"><a href="#compare" class="fade" data-act="point" data-prio="1" data-say="next" data-tip="That's your book on paper. Next: how this compares with building it all yourself." style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #F6F4EE; color: #2146B4; font: 600 12px 'JetBrains Mono', monospace; box-shadow: 3px 3px 0 #17338F">✓ YOUR BOOK IS SET · NEXT: BUILD VS DRAFT ↓</a></div></sc-if>
@@ -287,7 +291,7 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <div style="margin-top: 32px; overflow-x: auto"><div style="min-width: 680px">
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); font: 600 12px 'JetBrains Mono', monospace; border-bottom: 1.5px solid #FFFFFF"><span style="padding: 12px 0"></span><span style="padding: 12px 16px; color: rgba(255,255,255,0.75)">IN-HOUSE</span><span style="padding: 12px 16px; background: #F6F4EE; color: #2146B4">ON FINSTRUCT</span></div>
 <sc-for list="{{compare}}" as="r" hint-placeholder-count="6">
-<button type="button" class="fx" data-flip="{{r.flip}}" data-act="{{r.act}}" data-say="{{r.k}}" data-tip="{{r.tip}}" data-key="{{r.key}}" onClick="{{r.hit}}" aria-expanded="{{r.exp}}" style="opacity: {{r.op}}; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; border: 0; border-bottom: 1px solid rgba(255,255,255,0.55); background: transparent; color: #FFFFFF; text-align: left; cursor: {{r.cur}}; font: inherit; min-height: 60px">
+<button type="button" class="fx" data-interest="{{r.in}}" data-flip="{{r.flip}}" data-act="{{r.act}}" data-say="{{r.k}}" data-tip="{{r.tip}}" data-key="{{r.key}}" onClick="{{r.hit}}" aria-expanded="{{r.exp}}" style="opacity: {{r.op}}; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; border: 0; border-bottom: 1px solid rgba(255,255,255,0.55); background: transparent; color: #FFFFFF; text-align: left; cursor: {{r.cur}}; font: inherit; min-height: 60px">
 <span style="padding: 16px 16px 16px 0; font: 700 17px 'Space Grotesk', sans-serif">{{r.k}}</span>
 <sc-if value="{{r.on}}" hint-placeholder-val="{{false}}"><span class="w" style="padding: 16px; color: rgba(255,255,255,0.75); font-size: 16px; text-decoration: line-through">{{r.a}}</span></sc-if>
 <sc-if value="{{r.on}}" hint-placeholder-val="{{false}}"><span class="w w3" style="padding: 16px; background: #F6F4EE; color: #1F2328; font-size: 16px; font-weight: 600">{{r.b}}</span></sc-if>
@@ -303,11 +307,11 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <div aria-hidden="true" class="mv2" style="position: absolute; left: {{k5.left}}; top: {{k5.top}}; opacity: {{k5.op}}; z-index: 5; pointer-events: none"><svg width="22" height="22" viewBox="0 0 24 24" style="display: block"><path d="M4 2l16 9-7 2-3 7z" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5" stroke-linejoin="round"></path></svg><span style="display: inline-block; margin: 2px 0 0 14px; padding: 4px 9px; background: #1F2328; color: #FFFFFF; font: 600 11px 'JetBrains Mono', monospace; white-space: nowrap">{{k5.label}}</span></div>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px">
 <svg aria-hidden="true" width="220" height="160" viewBox="0 0 220 160"><text x="0" y="150" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="190" letter-spacing="-8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="1200" stroke-dashoffset="{{d5}}" class="dsh">05</text></svg>
-<div class="fx" style="flex: 1 1 420px; min-width: 0; opacity: {{h5.op}}; transform: {{h5.tf}}"><div style="font: 600 12px 'JetBrains Mono', monospace">[PRODUCTS] · try all four, then customize</div><h2 data-act="read" data-tip="Pick the product closest to your users. Every setting can be changed in the builder, so this is a starting point." style="font: 700 48px/1.08 'Space Grotesk', sans-serif; letter-spacing: -0.02em; margin: 12px 0 0">Pick your product. Customize it in minutes.</h2></div>
+<div class="fx" style="flex: 1 1 420px; min-width: 0; opacity: {{h5.op}}; transform: {{h5.tf}}"><div style="font: 600 12px 'JetBrains Mono', monospace">[PRODUCTS] · try all four, then book</div><h2 data-act="read" data-tip="Pick the product closest to your users. We tailor every setting with you on the call, so this is a starting point." style="font: 700 48px/1.08 'Space Grotesk', sans-serif; letter-spacing: -0.02em; margin: 12px 0 0">Pick your product. We’ll draft it with you.</h2></div>
 </div>
 <div role="tablist" aria-label="Loan products" class="fx" style="opacity: {{prA.op}}; transform: {{prA.tf}}; margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border: 1.5px solid #FFFFFF">
 <sc-for list="{{products}}" as="pd" hint-placeholder-count="4">
-<button type="button" role="tab" class="chip" data-act="select" data-say="{{pd.name}}" data-tip="{{pd.tip}}" aria-selected="{{pd.sel}}" onClick="{{pd.pick}}" style="min-height: 92px; padding: 16px 20px; border: 0; border-right: 1px solid rgba(255,255,255,0.6); background: {{pd.bg}}; color: {{pd.fg}}; text-align: left; cursor: pointer"><div style="display: flex; justify-content: space-between; font: 600 11px 'JetBrains Mono', monospace"><span>{{pd.code}}</span><span>{{pd.seen}}</span></div><div style="font: 700 20px 'Space Grotesk', sans-serif; margin-top: 6px">{{pd.name}}</div></button>
+<button type="button" role="tab" class="chip" data-interest="{{pd.in}}" data-act="select" data-say="{{pd.name}}" data-tip="{{pd.tip}}" aria-selected="{{pd.sel}}" onClick="{{pd.pick}}" style="min-height: 92px; padding: 16px 20px; border: 0; border-right: 1px solid rgba(255,255,255,0.6); background: {{pd.bg}}; color: {{pd.fg}}; text-align: left; cursor: pointer"><div style="display: flex; justify-content: space-between; font: 600 11px 'JetBrains Mono', monospace"><span>{{pd.code}}</span><span>{{pd.seen}}</span></div><div style="font: 700 20px 'Space Grotesk', sans-serif; margin-top: 6px">{{pd.name}}</div></button>
 </sc-for>
 </div>
 <div class="fx" style="opacity: {{prB.op}}; transform: {{prB.tf}}; position: relative; border: 1.5px solid #FFFFFF; border-top: 0; background: {{pTint}}; overflow: hidden; transition: background-color .4s">
@@ -323,10 +327,8 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <div style="border-top: 1px solid #FFFFFF; padding-top: 8px"><div style="font: 400 11px 'JetBrains Mono', monospace">REPAID FROM</div><div style="font: 700 16px 'Space Grotesk', sans-serif; margin-top: 4px">{{pRepay}}</div></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 30px">
-<button type="button" class="chip" data-act="point" data-say="customise this one" data-prio="{{custPrio}}" data-tip="{{custTip}}" onClick="{{customize}}" style="display: inline-flex; align-items: center; min-height: 62px; padding: 0 32px; border: 0; background: #F08A4B; color: #1F2328; font: 700 21px 'Space Grotesk', sans-serif; letter-spacing: 0.1em; box-shadow: 6px 6px 0 #1F2328; cursor: pointer">{{custLabel}}</button>
-<a id="to-builder" href="{{builderHref}}" style="font: 600 13px 'JetBrains Mono', monospace; text-decoration: underline; text-underline-offset: 4px; opacity: {{openOp}}">open the builder →</a>
+<a href="#start" data-interest="{{pCtaIn}}" data-act="point" data-say="book this product" data-prio="{{custPrio}}" data-tip="{{custTip}}" style="display: inline-flex; align-items: center; min-height: 62px; padding: 0 32px 0 38px; background: #F08A4B; color: #1F2328; font: 700 19px 'Space Grotesk', sans-serif; letter-spacing: 0.06em; box-shadow: 6px 6px 0 #1F2328">BOOK A SESSION FOR THIS →</a>
 </div>
-<sc-if value="{{prepping}}" hint-placeholder-val="{{false}}"><div class="fade" role="status" style="margin-top: 18px; max-width: 520px; background: #1F2328; color: #FFFFFF; padding: 14px 16px; font: 400 12px/1.7 'JetBrains Mono', monospace"><sc-for list="{{prepLog}}" as="l" hint-placeholder-count="4"><div class="fade"><span style="color: #F08A4B">{{l.mark}}</span> {{l.text}}</div></sc-for></div></sc-if>
 </div>
 <div style="flex: 0 1 360px; min-width: 0; background: #F6F4EE; color: #1F2328; padding: 22px; transform: rotate(1.2deg); box-shadow: 0 16px 34px rgba(10,20,70,0.45)">
 <div style="font: 600 11px 'JetBrains Mono', monospace; color: #2146B4">[FLOW_PREVIEW] · {{pCode}}</div>
@@ -345,7 +347,7 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <h2 style="font: 700 40px/1.1 'Space Grotesk', sans-serif; letter-spacing: -0.02em; margin: 10px 0 22px">What founders ask first.</h2>
 <sc-for list="{{faqs}}" as="f" hint-placeholder-count="6">
 <div style="border-top: 1px solid #1F2328">
-<button type="button" data-act="read" data-say="{{f.q}}" data-tip="{{f.tip}}" onClick="{{f.toggle}}" aria-expanded="{{f.exp}}" style="width: 100%; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; background: transparent; border: 0; font: 700 18px 'Space Grotesk', sans-serif; color: #1F2328; text-align: left; cursor: pointer">{{f.q}}<span style="font: 600 18px 'JetBrains Mono', monospace; color: #2146B4; flex: none; display: inline-block; transform: {{f.rot}}; transition: transform .3s cubic-bezier(.2,1.6,.4,1)">+</span></button>
+<button type="button" data-interest="{{f.in}}" data-act="read" data-say="{{f.q}}" data-tip="{{f.tip}}" onClick="{{f.toggle}}" aria-expanded="{{f.exp}}" style="width: 100%; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; background: transparent; border: 0; font: 700 18px 'Space Grotesk', sans-serif; color: #1F2328; text-align: left; cursor: pointer">{{f.q}}<span style="font: 600 18px 'JetBrains Mono', monospace; color: #2146B4; flex: none; display: inline-block; transform: {{f.rot}}; transition: transform .3s cubic-bezier(.2,1.6,.4,1)">+</span></button>
 <sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p class="fade" style="margin: 0; padding: 0 0 18px; font-size: 16px; line-height: 1.65; color: #33373d; max-width: 720px">{{f.a}}</p></sc-if>
 </div>
 </sc-for>
@@ -378,7 +380,7 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <label style="display: flex; flex-direction: column; gap: 6px; font: 600 11px 'JetBrains Mono', monospace">WORK EMAIL<input required type="email" name="email" style="min-height: 44px; padding: 0 2px; border: 0; border-bottom: 1.5px solid #1F2328; background: transparent; font: 16px Inter, sans-serif"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font: 600 11px 'JetBrains Mono', monospace">PHONE<input required type="tel" name="phone" style="min-height: 44px; padding: 0 2px; border: 0; border-bottom: 1.5px solid #1F2328; background: transparent; font: 16px Inter, sans-serif"></label>
 </div>
-<button type="submit" class="chip" style="min-height: 54px; margin-top: 6px; border: 0; background: #2146B4; color: #FFFFFF; font: 700 17px 'Space Grotesk', sans-serif; cursor: pointer; box-shadow: 4px 4px 0 #17338F">Pick my 30-min slot →</button>
+<button type="submit" class="chip" data-interest="cta:pick-slot" style="min-height: 54px; margin-top: 6px; border: 0; background: #2146B4; color: #FFFFFF; font: 700 17px 'Space Grotesk', sans-serif; cursor: pointer; box-shadow: 4px 4px 0 #17338F">Pick my 30-min slot →</button>
 <div style="font: 400 12px 'JetBrains Mono', monospace; color: #4b5058; text-align: center">free · 30 min · no commitment · invite lands in your inbox right away</div>
 </form>
 </sc-if>
@@ -408,15 +410,15 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 </div>
 <div style="font: 600 11px 'JetBrains Mono', monospace; color: #2146B4; margin-top: 22px">01 · DAY</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; margin-top: 8px">
-<sc-for list="{{calDays}}" as="d" hint-placeholder-count="10"><button type="button" class="chip" onClick="{{d.pick}}" aria-pressed="{{d.pressed}}" style="min-height: 70px; border: 1.5px solid #1F2328; background: {{d.bg}}; color: {{d.fg}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font: 600 10px 'JetBrains Mono', monospace">{{d.wd}}</span><span style="font: 700 22px/1 'Space Grotesk', sans-serif">{{d.day}}</span><span style="font: 400 10px 'JetBrains Mono', monospace">{{d.mon}}</span></button></sc-for>
+<sc-for list="{{calDays}}" as="d" hint-placeholder-count="10"><button type="button" class="chip" data-interest="{{d.in}}" onClick="{{d.pick}}" aria-pressed="{{d.pressed}}" style="min-height: 70px; border: 1.5px solid #1F2328; background: {{d.bg}}; color: {{d.fg}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font: 600 10px 'JetBrains Mono', monospace">{{d.wd}}</span><span style="font: 700 22px/1 'Space Grotesk', sans-serif">{{d.day}}</span><span style="font: 400 10px 'JetBrains Mono', monospace">{{d.mon}}</span></button></sc-for>
 </div>
 <div style="font: 600 11px 'JetBrains Mono', monospace; color: #2146B4; margin-top: 20px">02 · TIME</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin-top: 8px">
-<sc-for list="{{calSlots}}" as="t" hint-placeholder-count="17"><button type="button" class="chip" onClick="{{t.pick}}" disabled="{{t.off}}" aria-pressed="{{t.pressed}}" style="min-height: 44px; border: 1.5px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 13px 'JetBrains Mono', monospace; cursor: pointer">{{t.label}}</button></sc-for>
+<sc-for list="{{calSlots}}" as="t" hint-placeholder-count="17"><button type="button" class="chip" data-interest="{{t.in}}" onClick="{{t.pick}}" disabled="{{t.off}}" aria-pressed="{{t.pressed}}" style="min-height: 44px; border: 1.5px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font: 600 13px 'JetBrains Mono', monospace; cursor: pointer">{{t.label}}</button></sc-for>
 </div>
 <div style="margin-top: 22px; padding-top: 16px; border-top: 1px dashed #b9b4a6; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px">
 <div style="font: 600 15px Inter, sans-serif">{{calSummary}}</div>
-<button type="button" onClick="{{calConfirm}}" disabled="{{calNoConfirm}}" style="min-height: 54px; padding: 0 24px; border: 0; background: {{calConfirmBg}}; color: #1F2328; font: 700 17px 'Space Grotesk', sans-serif; cursor: pointer; box-shadow: 4px 4px 0 #1F2328">{{calConfirmLabel}}</button>
+<button type="button" data-interest="cta:confirm-booking" onClick="{{calConfirm}}" disabled="{{calNoConfirm}}" style="min-height: 54px; padding: 0 24px; border: 0; background: {{calConfirmBg}}; color: #1F2328; font: 700 17px 'Space Grotesk', sans-serif; cursor: pointer; box-shadow: 4px 4px 0 #1F2328">{{calConfirmLabel}}</button>
 </div>
 <sc-if value="{{hasCalErr}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 12px 0 0; font: 600 13px Inter, sans-serif; color: #b42318">{{calErr}}</p></sc-if>
 </div></div></div>
@@ -446,7 +448,7 @@ a{color:#FFFFFF;text-decoration:none}a:hover{color:#F6F4EE}
 <div style="display: flex; justify-content: space-between; align-items: center; font: 600 11px 'JetBrains Mono', monospace; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #b9b4a6"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F08A4B"></span>{{swarmCount}} AGENTS ONLINE</span><span style="display: flex"><sc-for list="{{swarmDots}}" as="d" hint-placeholder-count="12"><span style="width: 14px; height: 14px; margin-left: -4px; border: 1.5px solid #F6F4EE; background: {{d.bg}}; display: inline-block"></span></sc-for></span></div>
 <div style="display: flex; justify-content: space-between; font: 600 11px 'JetBrains Mono', monospace"><span style="color: #2146B4">[PAGE_BUILD]</span><span>{{hudCount}}</span></div>
 <div aria-hidden="true" style="margin-top: 8px; display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); gap: 2px"><sc-for list="{{hudSegs}}" as="h" hint-placeholder-count="28"><span class="cell" style="height: 10px; background-color: {{h.bg}}; transform: {{h.tf}}"></span></sc-for></div>
-<div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font: 400 12px 'JetBrains Mono', monospace">{{hudText}}</span><a href="#start" style="flex: none; min-height: 30px; display: inline-flex; align-items: center; padding: 0 8px; background: #F08A4B; color: #1F2328; font: 600 11px 'JetBrains Mono', monospace">BOOK →</a><button type="button" onClick="{{draftAll}}" style="flex: none; min-height: 30px; padding: 0 8px; border: 1px solid #1F2328; background: transparent; font: 600 11px 'JetBrains Mono', monospace; color: #1F2328; cursor: pointer">[DRAFT ALL]</button></div>
+<div style="margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font: 400 12px 'JetBrains Mono', monospace">{{hudText}}</span><a href="#start" data-interest="cta:hud" style="flex: none; min-height: 30px; display: inline-flex; align-items: center; padding: 0 8px 0 14px; background: #F08A4B; color: #1F2328; font: 600 11px 'JetBrains Mono', monospace">BOOK →</a><button type="button" onClick="{{draftAll}}" style="flex: none; min-height: 30px; padding: 0 8px; border: 1px solid #1F2328; background: transparent; font: 600 11px 'JetBrains Mono', monospace; color: #1F2328; cursor: pointer">[DRAFT ALL]</button></div>
 </div>
 
 </div>
@@ -460,6 +462,14 @@ class Component extends DCLogic {
   componentDidMount() {
     var self = this;
     this.CYCLE = 9800;
+    this.tapped = {};
+    this.paint = function () {
+      var els = document.querySelectorAll('[data-interest]');
+      for (var i = 0; i < els.length; i++) { var t = els[i].getAttribute('data-interest'); if (self.tapped[t]) { if (els[i].getAttribute('data-tapped') !== '1') els[i].setAttribute('data-tapped', '1'); } else if (els[i].hasAttribute('data-tapped')) els[i].removeAttribute('data-tapped'); }
+    };
+    this.onTap = function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-interest]') : null; if (!el) return; self.tapped[el.getAttribute('data-interest')] = true; setTimeout(self.paint, 0); };
+    document.addEventListener('click', this.onTap, true);
+    try { this.mo = new MutationObserver(function () { if (self.pr) return; self.pr = requestAnimationFrame(function () { self.pr = 0; self.paint(); }); }); this.mo.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
     this.bt = setTimeout(function () { if (!self.state.started) self.runBench(); }, 700);
     var reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -482,6 +492,8 @@ class Component extends DCLogic {
   componentWillUnmount() {
     ['iv', 'pt', 'tw', 'si'].forEach(function (k) { if (this[k]) clearInterval(this[k]); }, this);
     ['gt', 'bt', 'rt'].forEach(function (k) { if (this[k]) clearTimeout(this[k]); }, this);
+    if (this.onTap) document.removeEventListener('click', this.onTap, true);
+    if (this.mo) this.mo.disconnect();
     if (this.onScroll) { window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); }
   }
   measure() {
@@ -563,7 +575,7 @@ class Component extends DCLogic {
     var msg = {
       measure: '↔ ' + Math.round(bw) + 'px, ' + words + ' words. Reads in one breath.',
       read: 'Reading “' + short(say, 34) + '” · clear, keep it.',
-      point: best.el.getAttribute('data-say') === 'customise this one' ? 'This opens your builder. Ready when you are.' : '“' + short(say, 26) + '” is still blank. Click it →',
+      point: best.el.getAttribute('data-say') === 'book this product' ? 'One click books your session. Ready when you are.' : '“' + short(say, 26) + '” is still blank. Click it →',
       check: 'Checked “' + short(say, 30) + '” · reads right ✓',
       select: best.el.getAttribute('aria-pressed') === 'true' || best.el.getAttribute('aria-selected') === 'true' ? '“' + short(say, 24) + '” is picked. Good choice.' : 'Weighing “' + short(say, 24) + '” against the others',
       type: 'Try: ' + short(say, 34)
@@ -683,14 +695,14 @@ class Component extends DCLogic {
       var hh = Math.floor(m / 60), mm = m % 60, label = pad(hh) + ':' + pad(mm);
       var off = !dayObj || (dayObj.today && m < minToday);
       var sel = selTime === label && !off;
-      slots.push({ label: label, off: off, pressed: sel ? 'true' : 'false', bg: sel ? '#2146B4' : 'transparent', fg: off ? '#b9b4a6' : (sel ? '#FFFFFF' : '#1F2328'), bd: off ? '#d8d4c8' : '#1F2328',
+      slots.push({ in: 'cal:time:' + label, label: label, off: off, pressed: sel ? 'true' : 'false', bg: sel ? '#2146B4' : 'transparent', fg: off ? '#b9b4a6' : (sel ? '#FFFFFF' : '#1F2328'), bd: off ? '#d8d4c8' : '#1F2328',
         pick: function (lab) { return function () { self.setState({ calTime: lab, calErr: '' }); }; }(label) });
     }
     var ready = !!dayObj && slots.some(function (x) { return x.label === selTime && !x.off; });
     return {
       ready: ready, day: dayObj, time: selTime,
       summary: ready ? dayObj.wd + ' ' + dayObj.day + ' ' + dayObj.mon + ' · ' + selTime + ' IST · 30 min' : (dayObj ? 'Now pick a time' : 'Pick a day, then a time'),
-      days: days.map(function (x) { var sel = x.iso === selDay; return { wd: x.today ? 'Today' : x.wd, day: x.day, mon: x.mon, pressed: sel ? 'true' : 'false', bg: sel ? '#2146B4' : 'transparent', fg: sel ? '#FFFFFF' : '#1F2328', pick: function () { self.setState({ calDay: x.iso, calTime: '', calErr: '' }); } }; }),
+      days: days.map(function (x) { var sel = x.iso === selDay; return { in: 'cal:day:' + x.iso, wd: x.today ? 'Today' : x.wd, day: x.day, mon: x.mon, pressed: sel ? 'true' : 'false', bg: sel ? '#2146B4' : 'transparent', fg: sel ? '#FFFFFF' : '#1F2328', pick: function () { self.setState({ calDay: x.iso, calTime: '', calErr: '' }); } }; }),
       slots: slots
     };
   }
@@ -764,8 +776,10 @@ class Component extends DCLogic {
     for (i = 1; i <= 175; i++) leftIn.push({ y: (i * 48 - 8) + 'px', label: String(i) });
     for (i = 1; i <= 220; i++) rightCm.push({ y: (i * 37.8 + 32) + 'px', label: String(i * 2) });
 
+    var slug = function (t) { return String(t || '').toLowerCase().replace(/[^a-z0-9₹%]+/g, '-').replace(/^-|-$/g, ''); };
+    var CAT = { p: 'problem', s: 'step', t: 'tool' };
     var mk = function (list, prefix, label, sec) {
-      return list.map(function (x, k) { var key = prefix + k; var o = Object.assign({}, x); var r = rv(PP[sec], 0.22 + k * 0.06, 30, x.r || 0); o.op = r.op; o.tf = r.tf; o.key = key; o.on = !!R[key]; o.off = !R[key]; o.hit = self.reveal(key, label); return o; });
+      return list.map(function (x, k) { var key = prefix + k; var o = Object.assign({}, x); var r = rv(PP[sec], 0.22 + k * 0.06, 30, x.r || 0); o.op = r.op; o.tf = r.tf; o.key = key; o.in = CAT[prefix] + ':' + slug(x.title || x.name); o.on = !!R[key]; o.off = !R[key]; o.hit = self.reveal(key, label); return o; });
     };
     var problems = mk([
       { no: '/01', tease: 'the lender hunt', title: 'You chase lenders for months', text: 'Every NBFC wants a track record, a cover and an integration before a yes.', tip: 'Fixed here: a partner NBFC is already plugged in. The money is yours, so there’s no lender to convince.' },
@@ -785,7 +799,7 @@ class Component extends DCLogic {
       { no: '[T_01] RUNNING APP', name: 'Borrower journey', text: 'Your users apply, sign and repay in a journey built from your programme.', tip: 'This is the part your users see. No app to build: it plugs into your product.' },
       { no: '[T_02] CONTROL TOWER', name: 'Registry and ledger', text: 'Every programme, document and rupee in one place. Your capital, live.', tip: 'Your capital, every loan out and every rupee back, on one screen. This is where you watch your money work.' },
       { no: '[T_03] SECURITY', name: 'One gateway', text: 'Login, data isolation, role checks and an audit trail on every connection.', tip: 'Your borrowers’ data is only ever visible to you. Every action is logged, so audits are a search, not a scramble.' },
-      { no: '[T_04] LAUNCH WIZARD', name: 'Template to live', text: 'Configure a ready template and deploy a live programme without code.', tip: 'This is what CUSTOMIZE opens further down: pick a template, change a few fields, deploy.' },
+      { no: '[T_04] LAUNCH WIZARD', name: 'Template to live', text: 'Configure a ready template and deploy a live programme without code.', tip: 'This is what we set up with you in the session: pick a template, change a few fields, deploy.' },
       { no: '[T_05] SIMULATOR', name: 'Decision engine', text: 'Score, band, limit, action. Test your rules before a rupee moves.', tip: 'Run sample borrowers through your rules first. You see who’d be approved before anyone real applies.' },
       { no: '[T_06] APPROVAL DESK', name: 'Your call, every loan', text: 'Review the cases your rules send you. The partner NBFC books and disburses.', tip: 'Where you say yes or no on the cases your rules flag. It’s your money, so the call is yours.' }
     ], 't', 'builder · snapping tool', 2);
@@ -802,7 +816,7 @@ class Component extends DCLogic {
     var groups = GROUPS.map(function (g) {
       var cur = OWN[g.key];
       return { label: g.label, done: cur >= 0 ? '✓ set' : '○', doneColor: cur >= 0 ? '#2146B4' : '#8a8579',
-        opts: g.vals.map(function (v, k) { var s = cur === k; return { label: v, tip: g.tips[k], gkey: 'own_' + g.key, pressed: s ? 'true' : 'false', bg: s ? '#2146B4' : 'transparent', fg: s ? '#FFFFFF' : '#1F2328', sh: s ? '3px 3px 0 #F08A4B' : 'none',
+        opts: g.vals.map(function (v, k) { var s = cur === k; return { label: v, in: 'own:' + g.key + ':' + slug(v), tip: g.tips[k], gkey: 'own_' + g.key, pressed: s ? 'true' : 'false', bg: s ? '#2146B4' : 'transparent', fg: s ? '#FFFFFF' : '#1F2328', sh: s ? '3px 3px 0 #F08A4B' : 'none',
           pick: function (e) { self.agentTo(e, 'capital · setting', function () { if (self.revT) self.revT['own_' + g.key] = Date.now(); var o = Object.assign({}, self.state.own); o[g.key] = k; self.setState({ own: o }); self.tweenTo(self.ownTargets(o)); }); } }; }) };
     });
     var ready = picked === 5;
@@ -823,7 +837,7 @@ class Component extends DCLogic {
       { k: 'Team you need', a: 'Engineers plus a credit team', b: 'You and your product' }
     ];
     var CTIP = ['Six months in-house is mostly finding a lender and building the stack. Here both are already in place.', 'No debt to raise, no licence to apply for. Your own capital, booked by a partner NBFC.', 'Rules are settings, not code. You can change them without a release.', 'You set who qualifies, and review any case yourself, without hiring a credit team.', 'Audit, data isolation and disclosures are part of the base, not a later project.', 'You bring the product and the users. The lending stack comes with it.'];
-    var compare = CMP.map(function (r, k) { var key = 'c' + k, v = !!R[key]; return { tip: v ? CTIP[k] : 'Click to see what changes on “' + r.k.toLowerCase() + '”.', key: key, flip: v ? '' : key, act: v ? 'check' : 'point', op: PP[4] >= 0.22 + k * 0.06 ? 1 : 0, k: r.k, a: r.a, b: r.b, on: v, off: !v, cur: v ? 'default' : 'crosshair', exp: v ? 'true' : 'false', hit: self.reveal(key, 'simulator · pricing') }; });
+    var compare = CMP.map(function (r, k) { var key = 'c' + k, v = !!R[key]; return { tip: v ? CTIP[k] : 'Click to see what changes on “' + r.k.toLowerCase() + '”.', in: 'compare:' + slug(r.k), key: key, flip: v ? '' : key, act: v ? 'check' : 'point', op: PP[4] >= 0.22 + k * 0.06 ? 1 : 0, k: r.k, a: r.a, b: r.b, on: v, off: !v, cur: v ? 'default' : 'crosshair', exp: v ? 'true' : 'false', hit: self.reveal(key, 'simulator · pricing') }; });
 
     var PRODS = [
       { code: 'P_01 · GIG', name: 'Gig rider loans', glyph: 'GIG', tint: 'rgba(23,51,143,0.45)', note: 'for delivery, mobility and gig platforms', head: 'Lend to the people who keep your platform moving.', text: 'Loans for riders and gig workers, sized on their earnings with you and repaid straight from weekly payouts.', who: 'Riders, drivers, partners', tenure: '3–12 months', repay: 'Weekly payouts', flow: [['Apply', 'rider'], ['KYC', 'auto'], ['Payout check', 'auto'], ['Approve', 'you'], ['Disburse', 'NBFC'], ['Weekly repay', 'auto']] },
@@ -851,7 +865,7 @@ class Component extends DCLogic {
     var total = KEYS.length + 6;
     var hudSegs = []; for (i = 0; i < total; i++) hudSegs.push({ bg: i < done ? (done >= total ? '#F08A4B' : '#2146B4') : 'rgba(31,35,40,0.12)', tf: i < done ? 'scaleY(1)' : 'scaleY(0.4)' });
     var curSec = -1; for (i = 0; i < 8; i++) { if (PP[i] > 0.02 && PP[i] < 0.62) { curSec = i; break; } }
-    var hudText = curSec >= 0 ? AGN[curSec] + ' · ' + ACT[curSec] + '…' : (!built ? 'agents building the workbench…' : (done < total ? 'your turn · click the dashed pieces' : '● all drafted · now customize →'));
+    var hudText = curSec >= 0 ? AGN[curSec] + ' · ' + ACT[curSec] + '…' : (!built ? 'agents building the workbench…' : (done < total ? 'your turn · click the dashed pieces' : '● all drafted · now book your session →'));
     var cal = this.calModel();
     var PREP = ['loading ' + P.name.toLowerCase() + ' template', 'laying out 9 flow steps', 'setting your-money defaults', 'handing you the builder'];
     var prep = S.prep;
@@ -874,7 +888,7 @@ class Component extends DCLogic {
         if (!self.state.started) self.runBench();
       },
       benchTop: built ? 'your turn: pick another brief ↓' : '5 agents at work ↓',
-      briefs: BRIEFS.map(function (b, k) { var sel = (S.brief || 0) === k; return { label: b.label, meta: b.meta, cover: b.cover, fg: b.fg, pressed: sel ? 'true' : 'false', tf: sel ? 'translateX(10px) rotate(-0.8deg)' : 'none', shadow: sel ? '4px 4px 0 #F08A4B, 0 8px 18px rgba(10,20,70,0.28)' : '0 1px 0 rgba(0,0,0,0.12)', tag: sel ? '✓ PICKED' : '0' + (k + 1), tagBg: sel ? '#F08A4B' : 'transparent', tagFg: sel ? '#1F2328' : b.fg, pick: function () { if (self.iv) clearInterval(self.iv); self.setState({ brief: k, started: false, t: 0 }); } }; }),
+      briefs: BRIEFS.map(function (b, k) { var sel = (S.brief || 0) === k; return { in: 'brief:' + slug(b.label), label: b.label, meta: b.meta, cover: b.cover, fg: b.fg, pressed: sel ? 'true' : 'false', tf: sel ? 'translateX(10px) rotate(-0.8deg)' : 'none', shadow: sel ? '4px 4px 0 #F08A4B, 0 8px 18px rgba(10,20,70,0.28)' : '0 1px 0 rgba(0,0,0,0.12)', tag: sel ? '✓ PICKED' : '0' + (k + 1), tagBg: sel ? '#F08A4B' : 'transparent', tagFg: sel ? '#1F2328' : b.fg, pick: function () { if (self.iv) clearInterval(self.iv); self.setState({ brief: k, started: false, t: 0 }); } }; }),
       build: function () { self.runBench(); },
       buildLabel: built ? 'Rebuild →' : 'Build programme →',
       benchHint: started ? (built ? 'drafted. now it’s yours' : 'agents at work…') : 'brief loaded. press build',
@@ -904,8 +918,9 @@ class Component extends DCLogic {
       dn0: ['p0', 'p1', 'p2', 'p3', 'p4'].every(function (k) { return R[k]; }), dn1: ['s0', 's1', 's2', 's3', 's4'].every(function (k) { return R[k]; }),
       dn2: ['t0', 't1', 't2', 't3', 't4', 't5'].every(function (k) { return R[k]; }), dn3: ready, dn4: ['c0', 'c1', 'c2', 'c3', 'c4', 'c5'].every(function (k) { return R[k]; }),
       custPrio: seenAll ? '1' : '0',
-      custTip: seenAll ? 'You’ve seen all four. Customize ' + P.name + ' to open its 9-step flow in the builder.' : 'This opens the builder with the ' + P.name + ' flow, ready to edit.',
-      products: PRODS.map(function (p, k) { var sel = (S.prod || 0) === k; return { tip: sel ? 'Showing ' + p.name + ': ' + p.note + '.' : p.name + ' is ' + p.note + '. Click to compare.', code: p.code, name: p.name, seen: sel ? '●' : (seen[k] ? '✓' : '○'), sel: sel ? 'true' : 'false', bg: sel ? '#F6F4EE' : 'transparent', fg: sel ? '#2146B4' : '#FFFFFF',
+      pCtaIn: 'cta:product:' + slug(P.name),
+      custTip: seenAll ? 'You’ve seen all four. Book a session and we’ll draft ' + P.name + ' with you, live.' : 'Book a session and we’ll draft ' + P.name + ' for your users, live on the call.',
+      products: PRODS.map(function (p, k) { var sel = (S.prod || 0) === k; return { in: 'product:' + slug(p.name), tip: sel ? 'Showing ' + p.name + ': ' + p.note + '.' : p.name + ' is ' + p.note + '. Click to compare.', code: p.code, name: p.name, seen: sel ? '●' : (seen[k] ? '✓' : '○'), sel: sel ? 'true' : 'false', bg: sel ? '#F6F4EE' : 'transparent', fg: sel ? '#2146B4' : '#FFFFFF',
         pick: function (e) { if (sel) return; if (self.pt) clearInterval(self.pt); self.agentTo(e, 'launcher · loading', function () { var sn = Object.assign({}, self.state.seen); sn[k] = true; self.setState({ prod: k, prep: -1, seen: sn, swap: self.state.swap + 1 }); }); } }; }),
       pAnim: S.swap % 2 ? 'swB' : 'swA',
       pCode: P.code, pGlyph: P.glyph, pTint: P.tint, pNote: P.note, pHead: P.head, pText: P.text, pWho: P.who, pTenure: P.tenure, pRepay: P.repay,
@@ -914,7 +929,7 @@ class Component extends DCLogic {
       prepLog: PREP.filter(function (x, k) { return k < Math.max(1, prep); }).map(function (x, k) { return { mark: k < prep - 1 || prep >= 5 ? '✓' : '▶', text: 'launcher · ' + x }; }),
       customize: function (e) { self.customize(e); },
       builderHref: window.__fsBuilderBase ? window.__fsBuilderBase + '?product=' + ['riders', 'payroll', 'merchants', 'micro'][S.prod || 0] : 'Builder.dc.html',
-      faqs: faqData.map(function (f, k) { var open = S.faq === k; return { tip: open ? 'Short version: ' + f.a.split('. ')[0].replace(/\.$/, '') + '.' : 'Founders ask this a lot. Open it for the short answer.', q: f.q, a: f.a, open: open, exp: open ? 'true' : 'false', rot: open ? 'rotate(135deg)' : 'none', toggle: function () { self.setState({ faq: open ? -1 : k }); } }; }),
+      faqs: faqData.map(function (f, k) { var open = S.faq === k; return { in: 'faq:' + slug(f.q), tip: open ? 'Short version: ' + f.a.split('. ')[0].replace(/\.$/, '') + '.' : 'Founders ask this a lot. Open it for the short answer.', q: f.q, a: f.a, open: open, exp: open ? 'true' : 'false', rot: open ? 'rotate(135deg)' : 'none', toggle: function () { self.setState({ faq: open ? -1 : k }); } }; }),
       sent: !!S.sent, notSent: !S.sent, bookedLabel: S.booked || '',
       submit: function (e) {
         if (e && e.preventDefault) e.preventDefault();
