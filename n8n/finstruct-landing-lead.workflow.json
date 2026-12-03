@@ -3,12 +3,12 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Finstruct · Landing lead\n\n### Webhook\nPOST https://<your-n8n>/webhook/finstruct-lead\nCalled only by the site backend (Vercel function /api/lead), never by the browser. Set this URL as LEAD_WEBHOOK_URL in Vercel.\n\n### Request Payload\nJSON, schema \"finstruct.cta.v1\":\n{ schema, submitted_at,\n  lead: { name, company, brief, email, phone },\n  meeting: { date, time, timezone: \"Asia/Kolkata\", start_iso: \"2026-12-02T10:00:00+05:30\", duration_min, label },\n  interest: { product_selected, products_seen[], own_money: { cap, tkt, ten, rate, appr }, workbench_brief, pieces_drafted[], faq_opened_last },\n  journey: { session_id, started_at, duration_s, landing_url, referrer, utm{}, pages[], max_scroll_pct{}, device{}, tap_count, taps[], events[] },\n  server: { received_at, ip, country, city } }\nFull example: docs/cta-payload.example.json in fixr105/landing_finstruct.\n\n### Response Payload\nSuccess: 200 { \"ok\": true, \"lead_id\": \"rec…\" }\nError: 500 (n8n default) when the payload has no email/start_iso or Airtable fails; the site then shows \"Couldn't book that slot\".\n\nSettings: Airtable base Finstruct Landing → Config (notify_to, meeting_subject, meeting_body, meeting_minutes, online_meeting, alert_subject). Leads: Finstruct Landing → Leads.",
+        "content": "## Finstruct · Landing lead\n\n### Webhook\nPOST https://n8n-fvmj.srv1499064.hstgr.cloud/webhook/finstruct-lead-final\nCalled only by the site backend (Vercel function /api/lead), never by the browser. Already set as the fallback in api/lead.js.\n\n### Request Payload\nJSON, schema \"finstruct.cta.v1\":\n{ schema, submitted_at,\n  lead: { name, company, brief, email, phone },\n  meeting: { date, time, timezone: \"Asia/Kolkata\", start_iso: \"2026-12-02T10:00:00+05:30\", duration_min, label },\n  interest: { product_selected, products_seen[], own_money: { cap, tkt, ten, rate, appr }, workbench_brief, pieces_drafted[], faq_opened_last },\n  journey: { session_id, started_at, duration_s, landing_url, referrer, utm{}, pages[], max_scroll_pct{}, device{}, tap_count, taps[], events[] },\n  server: { received_at, ip, country, city } }\nFull example: docs/cta-payload.example.json in fixr105/landing_finstruct.\n\n### Response Payload\nSuccess: 200 { \"ok\": true } sent the moment the booking arrives, before Airtable/Outlook run, so the visitor never waits or sees an error from a later step.\nError: none to the site. Failures in Get config / Create lead / invite / alert show in n8n Executions.\n\nSettings: Airtable base Finstruct Landing → Config (notify_to, meeting_subject, meeting_body, meeting_minutes, online_meeting, alert_subject). Leads: Finstruct Landing → Leads.",
         "height": 780,
         "width": 560,
         "color": 5
       },
-      "id": "7d32854d-741e-41a7-b818-dcaf82be8030",
+      "id": "82264760-d915-4b50-90c7-3a6e21fdbebc",
       "name": "About this flow",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -20,11 +20,11 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "finstruct-lead",
+        "path": "finstruct-lead-final",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "18c88eea-fbaf-4f29-8125-d5c2f9a760ed",
+      "id": "3f8fa82a-6d84-4f5c-93c7-206dcedb6889",
       "name": "Lead webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -32,7 +32,7 @@
         0,
         0
       ],
-      "webhookId": "b35b8810-4857-457c-8c69-aceec5c2c88b"
+      "webhookId": "f7eb6494-d796-42b3-af39-3b1334db037d"
     },
     {
       "parameters": {
@@ -50,14 +50,15 @@
         "returnAll": true,
         "options": {}
       },
-      "id": "19ffe327-545c-4bf6-bb63-f34321c6b9f5",
+      "id": "3407b67e-d1bd-4d06-997a-18baaa25a77c",
       "name": "Get config",
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        220,
+        440,
         0
       ],
+      "alwaysOutputData": true,
       "credentials": {
         "airtableTokenApi": {
           "id": "",
@@ -67,14 +68,14 @@
     },
     {
       "parameters": {
-        "jsCode": "// Logic only. Every setting comes from the Airtable Config table (\"Get config\").\nconst body = $('Lead webhook').first().json.body || {};\nconst cfg = {};\nfor (const it of $('Get config').all()) {\n  const f = it.json.fields || it.json;\n  if (f.Key) cfg[String(f.Key).trim()] = String(f.Value ?? '').trim();\n}\nconst lead = body.lead || {}, m = body.meeting || {}, i = body.interest || {}, j = body.journey || {}, s = body.server || {};\nif (!lead.email || !m.start_iso) throw new Error('Booking is missing an email or a meeting time');\nconst own = i.own_money || {};\nconst start = new Date(m.start_iso);\nconst end = new Date(start.getTime() + Number(cfg.meeting_minutes) * 60000);\nconst ship = (j.events || []).filter(e => e.type === 'builder_ship').pop();\nconst raw = JSON.stringify(body);\nreturn [{ json: {\n  lead_label: `${lead.name || 'Unknown'} · ${lead.company || '—'}`,\n  name: lead.name || '', company: lead.company || '', email: lead.email, phone: lead.phone || '', brief: lead.brief || '',\n  meeting_iso: m.start_iso, meeting_label: m.label || '',\n  graph_start: start.toISOString().slice(0, 19), graph_end: end.toISOString().slice(0, 19),\n  product_selected: i.product_selected || '', products_seen: (i.products_seen || []).join(', '),\n  own_capital: own.cap || '', loan_size: own.tkt || '', tenure: own.ten || '', rate: own.rate || '', who_decides: own.appr || '',\n  pieces_drafted: (i.pieces_drafted || []).length, taps: j.tap_count || 0, time_on_site_s: j.duration_s || 0,\n  max_scroll_landing: (j.max_scroll_pct || {}).landing || 0,\n  top_product: i.top_product || '', top_problem: i.top_problem || '',\n  interest_map: (i.interest_order || []).map(t => `${t} ×${(i.interest_counts || {})[t] || 1}`).join('\\n'),\n  builder_config: ship ? JSON.stringify(ship.data, null, 2) : '',\n  utm_source: (j.utm || {}).utm_source || '', utm_campaign: (j.utm || {}).utm_campaign || '',\n  referrer: j.referrer || '', country: s.country || '', city: s.city || '', session_id: j.session_id || '',\n  submitted_at: body.submitted_at || new Date().toISOString(),\n  raw_json: raw.length > 95000 ? raw.slice(0, 95000) + ' …[truncated]' : raw,\n  cfg\n} }];"
+        "jsCode": "// Logic only. Every setting comes from the Airtable Config table (\"Get config\").\nconst body = $('Lead webhook').first().json.body || $('Lead webhook').first().json || {};\nconst cfg = {};\nfor (const it of $('Get config').all()) {\n  const f = it.json.fields || it.json || {};\n  if (f.Key) cfg[String(f.Key).trim()] = String(f.Value ?? '').trim();\n}\nconst lead = body.lead || {}, m = body.meeting || {}, i = body.interest || {}, j = body.journey || {}, s = body.server || {};\nif (!lead.email || !m.start_iso) throw new Error('Booking is missing an email or a meeting time');\nconst own = i.own_money || {};\nconst start = new Date(m.start_iso);\nconst end = new Date(start.getTime() + Number(cfg.meeting_minutes || m.duration_min || 30) * 60000);\nconst ship = (j.events || []).filter(e => e.type === 'builder_ship').pop();\nconst raw = JSON.stringify(body);\nreturn [{ json: {\n  lead_label: `${lead.name || 'Unknown'} · ${lead.company || '—'}`,\n  name: lead.name || '', company: lead.company || '', email: lead.email, phone: lead.phone || '', brief: lead.brief || '',\n  meeting_iso: m.start_iso, meeting_label: m.label || '',\n  graph_start: start.toISOString().slice(0, 19), graph_end: end.toISOString().slice(0, 19),\n  product_selected: i.product_selected || '', products_seen: (i.products_seen || []).join(', '),\n  own_capital: own.cap || '', loan_size: own.tkt || '', tenure: own.ten || '', rate: own.rate || '', who_decides: own.appr || '',\n  pieces_drafted: (i.pieces_drafted || []).length, taps: j.tap_count || 0, time_on_site_s: j.duration_s || 0,\n  max_scroll_landing: (j.max_scroll_pct || {}).landing || 0,\n  top_product: i.top_product || '', top_problem: i.top_problem || '',\n  interest_map: (i.interest_order || []).map(t => `${t} ×${(i.interest_counts || {})[t] || 1}`).join('\\n'),\n  builder_config: ship ? JSON.stringify(ship.data, null, 2) : '',\n  utm_source: (j.utm || {}).utm_source || '', utm_campaign: (j.utm || {}).utm_campaign || '',\n  referrer: j.referrer || '', country: s.country || '', city: s.city || '', session_id: j.session_id || '',\n  submitted_at: body.submitted_at || new Date().toISOString(),\n  raw_json: raw.length > 95000 ? raw.slice(0, 95000) + ' …[truncated]' : raw,\n  cfg\n} }];"
       },
-      "id": "2a5a461c-bcd2-40b9-ac1e-bcb9103c54a8",
+      "id": "109d0add-875c-4a16-9b71-01142c2bee6a",
       "name": "Shape lead",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        440,
+        660,
         0
       ]
     },
@@ -487,12 +488,12 @@
           "typecast": true
         }
       },
-      "id": "077b0730-178c-4833-9034-434cb37c4dca",
+      "id": "8c835d73-d240-468f-a2e4-a24d5e767dc3",
       "name": "Create lead",
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        660,
+        880,
         0
       ],
       "credentials": {
@@ -505,17 +506,17 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { ok: true, lead_id: $json.id } }}",
+        "responseBody": "={{ { ok: true } }}",
         "options": {
           "responseCode": 200
         }
       },
-      "id": "b9bfb137-4e0b-44fe-b146-0cea19db4711",
+      "id": "d40287d0-b7b8-4fdd-a06c-2c55d7d37954",
       "name": "Reply to site",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        880,
+        220,
         0
       ]
     },
@@ -530,7 +531,7 @@
         "jsonBody": "={{ JSON.stringify({ subject: $('Shape lead').first().json.cfg.meeting_subject + ' · ' + ($('Shape lead').first().json.company || $('Shape lead').first().json.name), body: { contentType: 'Text', content: $('Shape lead').first().json.cfg.meeting_body + '\\n\\nYour brief: ' + ($('Shape lead').first().json.brief || '—') }, start: { dateTime: $('Shape lead').first().json.graph_start, timeZone: 'UTC' }, end: { dateTime: $('Shape lead').first().json.graph_end, timeZone: 'UTC' }, attendees: [ { emailAddress: { address: $('Shape lead').first().json.email, name: $('Shape lead').first().json.name }, type: 'required' } ], isOnlineMeeting: $('Shape lead').first().json.cfg.online_meeting === 'true', onlineMeetingProvider: 'teamsForBusiness', allowNewTimeProposals: true }) }}",
         "options": {}
       },
-      "id": "16e90bd1-1d99-4eb3-ae63-fd4066c9eace",
+      "id": "e2bd7e4e-26c0-45d2-967c-165a8ec1f94d",
       "name": "Send calendar invite",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -556,7 +557,7 @@
           "bodyContentType": "html"
         }
       },
-      "id": "e7440630-ffa4-4ee5-abae-cc5a74e2bedb",
+      "id": "5db1f210-44da-4db1-b73f-4bbf2110cefb",
       "name": "Alert the team",
       "type": "n8n-nodes-base.microsoftOutlook",
       "typeVersion": 2,
@@ -575,6 +576,17 @@
   ],
   "connections": {
     "Lead webhook": {
+      "main": [
+        [
+          {
+            "node": "Reply to site",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply to site": {
       "main": [
         [
           {
@@ -608,17 +620,6 @@
       ]
     },
     "Create lead": {
-      "main": [
-        [
-          {
-            "node": "Reply to site",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Reply to site": {
       "main": [
         [
           {

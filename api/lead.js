@@ -1,6 +1,6 @@
 // Vercel serverless function: receives the master CTA JSON and forwards it to the webhook.
 // LEAD_WEBHOOK_URL in Vercel → Settings → Environment Variables overrides the fallback below.
-const FALLBACK_WEBHOOK_URL = 'https://fixrrahul.app.n8n.cloud/webhook/finstruct-lead';
+const FALLBACK_WEBHOOK_URL = 'https://n8n-fvmj.srv1499064.hstgr.cloud/webhook/finstruct-lead-final';
 const MAX_BYTES = 512 * 1024;
 
 export default async function handler(req, res) {
