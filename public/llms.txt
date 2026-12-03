@@ -1,12 +1,14 @@
-# Finstruct
+# valent
 
-> Finstruct lets fintech and platform founders in India launch their own loan product with their own capital. A partner NBFC books every loan, the founder decides who qualifies (by hand or by rule), and Finstruct runs the programme for ₹5,000 a month. No NBFC licence, no credit team, no code.
+valent (adjective, chemistry: able to form bonds) is the n8n of lending for India: it bonds four atoms every loan product needs — the founder's capital, the founder's users, a partner NBFC's licence and valent's rails (KYC, credit rules, agreements, autopay, audit).
 
-Finstruct is operated by Noxven Ventures OPC Pvt Ltd (CIN U62011KA2026OPC217489), a Lending Service Provider based in Bengaluru. Loans are sanctioned and disbursed by partner regulated entities.
+> valent lets fintech and platform founders in India launch their own loan product with their own capital. A partner NBFC books every loan, the founder decides who qualifies (by hand or by rule), and valent runs the programme for ₹5,000 a month. No NBFC licence, no credit team, no code.
+
+valent is operated by Noxven Ventures OPC Pvt Ltd (CIN U62011KA2026OPC217489), a Lending Service Provider based in Bengaluru. Loans are sanctioned and disbursed by partner regulated entities.
 
 ## Pages
 
-- [Landing page](https://landingfinstruct.vercel.app/): what Finstruct is, how it works, the four products, the own-money model, comparison with building in-house, FAQ and the one action: booking a free 30-minute drafting session.
+- [Landing page](https://landingfinstruct.vercel.app/): what valent is, how it works, the four products, the own-money model, comparison with building in-house, FAQ and the one action: booking a free 30-minute drafting session.
 - [Full detail](https://landingfinstruct.vercel.app/llms-full.txt): all product facts and FAQs in plain text.
 
 ## Key facts

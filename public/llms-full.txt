@@ -1,7 +1,7 @@
-# Finstruct — full detail
+# valent — full detail
 
 ## What it is
-Finstruct is a lending programme platform for fintech founders in India. You bring capital; a partner NBFC books each loan as the regulated lender of record; you decide who qualifies; Finstruct runs the journey, rules, security, ledger and approvals. Operated by Noxven Ventures OPC Pvt Ltd, a Lending Service Provider, Bengaluru (CIN U62011KA2026OPC217489).
+valent is a lending programme platform for fintech founders in India. You bring capital; a partner NBFC books each loan as the regulated lender of record; you decide who qualifies; valent runs the journey, rules, security, ledger and approvals. Operated by Noxven Ventures OPC Pvt Ltd, a Lending Service Provider, Bengaluru (CIN U62011KA2026OPC217489).
 
 ## Why loan products stall (and the fix)
 1. You chase lenders for months. Fix: a partner NBFC is already plugged in, and the money is yours.
@@ -31,7 +31,7 @@ Finstruct is a lending programme platform for fintech founders in India. You bri
 - Merchant credit line: for marketplaces, POS and B2B platforms; revolving; repaid from settlements.
 - Personal loans: for apps with trusted, repeat users; 1–6 months; UPI autopay.
 
-## Build in-house vs Finstruct
+## Build in-house vs valent
 - Time to first loan: 6 months vs 1 week.
 - Whose money: raise debt or get a licence vs your own, via a partner NBFC.
 - Credit rules: custom code or spreadsheets vs settings in the Simulator.
@@ -40,8 +40,8 @@ Finstruct is a lending programme platform for fintech founders in India. You bri
 - Team you need: engineers plus a credit team vs you and your product.
 
 ## FAQ
-- Whose money gets lent? Yours. You bring the capital, a partner NBFC books every loan, and you decide who qualifies. Finstruct runs the programme for ₹5,000 a month.
-- Do I need an NBFC licence? No. The partner NBFC is the regulated lender of record. Finstruct runs the programme as a Lending Service Provider.
+- Whose money gets lent? Yours. You bring the capital, a partner NBFC books every loan, and you decide who qualifies. valent runs the programme for ₹5,000 a month.
+- Do I need an NBFC licence? No. The partner NBFC is the regulated lender of record. valent runs the programme as a Lending Service Provider.
 - Who decides who gets a loan? You do. Rules approve the clear cases automatically; you review the rest on the Approval Desk.
 - Whose brand do my users see? Yours, with the lender disclosed as the law requires.
 - How do I make money? You earn the interest on the money you lend, less defaults, partner charges and the ₹5,000 monthly fee.

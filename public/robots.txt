@@ -1,4 +1,4 @@
-# Finstruct — crawlers and AI assistants are welcome.
+# valent — crawlers and AI assistants are welcome.
 User-agent: *
 Allow: /
 Disallow: /api/

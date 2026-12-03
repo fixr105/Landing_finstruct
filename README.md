@@ -1,6 +1,6 @@
-# Finstruct landing page
+# valent landing page
 
-Landing page (`/`) and programme builder (`/builder`) for Finstruct. Vite + React, deployed on Vercel.
+Landing page (`/`) and programme builder (`/builder`) for valent. Vite + React, deployed on Vercel.
 
 ## How it's put together
 
@@ -33,6 +33,6 @@ Local dev: `npm install && npm run dev`. The `/api/lead` route only runs on Verc
 
 `n8n/finstruct-landing-lead.workflow.json` → import into n8n.
 
-Webhook → Airtable *Get config* (Finstruct Landing → Config) → Code *Shape lead* (logic only) → Airtable *Create lead* (Finstruct Landing → Leads) → *Reply to site* `{ok, lead_id}` → in parallel: Outlook calendar invite to the founder (Graph `/me/events`, Teams link) and an alert email to `notify_to`.
+Webhook → Airtable *Get config* (valent Landing → Config) → Code *Shape lead* (logic only) → Airtable *Create lead* (valent Landing → Leads) → *Reply to site* `{ok, lead_id}` → in parallel: Outlook calendar invite to the founder (Graph `/me/events`, Teams link) and an alert email to `notify_to`.
 
 All text, recipients and meeting length live in the Airtable Config table. Production webhook URL goes into Vercel as `LEAD_WEBHOOK_URL`.
