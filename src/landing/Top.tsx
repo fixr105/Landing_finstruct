@@ -23,7 +23,7 @@ export function Nav() {
     return () => io.disconnect();
   }, []);
   return (
-    <header className="sticky top-0 z-40 bg-[color-mix(in_srgb,var(--cb-bg)_62%,transparent)] py-2.5 backdrop-blur-xl">
+    <header className="cb-head pointer-events-none sticky top-0 z-40 py-2.5 [&_a]:pointer-events-auto [&_nav]:pointer-events-auto">
       <div className="cb-wrap flex items-center gap-3">
         <a href="#top" aria-label="valent, home" className="flex min-h-11 items-center gap-2 rounded-full bg-[var(--cb-glass-2)] py-1 pl-2.5 pr-4 text-[19px] font-bold tracking-[-0.03em] text-[var(--cb-primary-ink)] shadow-[inset_0_0_0_1px_var(--cb-rim),var(--cb-shadow)] backdrop-blur-md">
           <Mark size={26} /> <span className="text-[var(--cb-text)]">valent</span>
