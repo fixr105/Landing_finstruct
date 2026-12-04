@@ -81,7 +81,7 @@ export function Facts() {
           </Land>
           <Land i={1} className="cb-tile cb-paper grid min-h-[150px] content-between gap-3 p-5">
             <span className="flex items-start justify-between gap-2"><span className="cb-muted text-sm font-semibold">First loan</span><span className="hidden sm:block"><Equaliser values={Array.from({ length: 13 }, (_, i) => (i === 0 ? 1 : 0.5))} hot={0} delay={0.3} /></span></span>
-            <span><b className="block text-[clamp(28px,3.4vw,40px)] font-semibold leading-none tracking-[-0.035em]">about 1 week</b><small className="cb-muted text-sm">about 26 if you build it in-house</small></span>
+            <span><b className="block text-[clamp(28px,3.4vw,40px)] font-semibold leading-none tracking-[-0.035em]">about 1 week</b><small className="cb-muted text-sm">about 26 weeks if you build it in-house</small></span>
           </Land>
           <Land i={2} className="cb-tile cb-mint grid min-h-[150px] content-between gap-3 p-5">
             <span className="flex items-start justify-between"><span className="cb-muted text-sm font-semibold">Licence</span><ShieldCheck size={22} aria-hidden="true" /></span>
