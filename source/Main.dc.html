@@ -49,9 +49,36 @@ a.bk:hover{color:#fff}
 .ban{position:fixed;left:16px;bottom:16px;z-index:44;max-width:min(440px,calc(100vw - 32px));display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:#15171C;color:#fff;font:500 14px/1.35 Geist,sans-serif;box-shadow:0 18px 40px rgba(20,25,45,.3);animation:abin .3s ease-out both}
 .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(247,246,242,.95);border-top:1px solid #E3E1D9}
 section[id]{scroll-margin-top:60px}
-.sec.silk,.g.silk{background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px),linear-gradient(115deg,#17338F,#2146B4 55%,#2F52C4);background-size:6px 6px,auto}
+.silk:not(header){background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px),linear-gradient(115deg,#17338F,#2146B4 55%,#2F52C4);background-size:6px 6px,auto}
 @keyframes abin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:720px){.mbar.on{display:block}.sm-only{display:inline}.ban{bottom:80px}}
+.lead{margin:20px 0 0;max-width:36em;font-size:1.08rem}
+.alt{background:#EFEDE6}
+.lk{display:block;width:100%;min-height:214px;padding:20px;text-align:left;border:0;cursor:pointer}
+.wall{display:flex;gap:18px;padding:46px 24px 70px;overflow-x:auto;scroll-snap-type:x proximity}
+.wall>:first-child{margin-left:auto}.wall>:last-child{margin-right:auto}
+.pcard{flex:0 0 232px;min-height:306px;padding:16px;text-align:left;border:0;cursor:pointer;scroll-snap-align:center}
+.pcard i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.6)}
+.pcard .row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #E8E6DE;font-size:12.5px}
+.pcard .row b{font-weight:600;text-align:right}
+.idea{display:block;background:#fff;border:1.5px dashed #8E8B80;border-radius:18px;color:#15171C;text-decoration:none;transform:rotate(3.5deg) translateY(34px)}
+.snav{flex:1 1 220px;max-width:280px;display:grid;gap:4px;position:sticky;top:84px}
+.snav button{display:flex;gap:12px;align-items:baseline;min-height:46px;padding:8px 14px;background:transparent;border:0;border-left:2px solid;text-align:left;font:500 16px Geist,sans-serif;cursor:pointer}
+.stp{display:flex;flex-wrap:wrap;gap:18px 28px;padding:24px;background:#fff;border:1px solid #E3E1D9;border-radius:18px;box-shadow:0 14px 34px rgba(20,25,45,.06)}
+.stx{flex:1 1 260px;min-width:0}.stx h3{font:600 1.5rem/1.1 Geist,sans-serif;letter-spacing:-.03em;margin:10px 0 8px}.stx p{margin:0;font-size:15.5px}
+.snip{flex:1 1 260px;min-width:0;align-self:center;display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-radius:14px;background:#F7F6F2;border:1px solid #E8E6DE}
+.chip{padding:5px 11px;border-radius:999px;border:1px solid #C9C6BB;background:#fff;font:500 13px Geist,sans-serif}
+.tline{display:flex;justify-content:space-between;gap:6px;padding-top:10px;border-top:2px solid #0F5C63;font:500 12.5px Geist,sans-serif}
+.tl3{display:inline-flex;gap:6px}.tl3 i{width:11px;height:11px;border-radius:50%;background:#EC6A5E}.tl3 i:nth-child(2){background:#F4BF4F}.tl3 i:nth-child(3){background:#61C554}
+.big{display:block;margin-top:14px;font:600 clamp(2.2rem,4.4vw,3.4rem)/1 Geist,sans-serif;letter-spacing:-.05em}
+.cmp{border:1px solid #E3E1D9;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(20,25,45,.06)}
+.crow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:8px 16px;align-items:baseline;width:100%;padding:16px 20px;border:0;border-top:1px solid #E8E6DE;text-align:left;font:400 15.5px/1.35 Geist,sans-serif;color:#15171C;cursor:pointer}
+.crow.hd{border-top:0;background:#FBFAF7;font-weight:600;cursor:default}
+.ctile{display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 16px;text-align:left;font:inherit;cursor:pointer}
+.arow{width:100%;min-height:60px;padding:14px 0 14px 12px;display:flex;align-items:center;gap:16px;background:transparent;border:0;color:#15171C;text-align:left;font:600 1.1rem/1.25 Geist,sans-serif;cursor:pointer}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#rule-in::placeholder{color:#5E6470;opacity:1}
+@media(max-width:860px){.snav{position:static;max-width:none;grid-template-columns:1fr 1fr}.crow{padding:12px 14px;font-size:14px;gap:6px 10px}}
 @keyframes pu{50%{opacity:.3}}
 @media(max-width:720px){.sm-hide{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -59,7 +86,7 @@ section[id]{scroll-margin-top:60px}
 </helmet>
 <div data-root="" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: #15171C; background-color: #F7F6F2; background-image: radial-gradient(rgba(20,25,45,.11) 1px, transparent 1.4px); background-size: 24px 24px; overflow-x: hidden">
 
-<div class="nav"><div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px">
+<div class="nav" data-noagent=""><div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px">
 <a href="#top" aria-label="valent home" style="display: flex; align-items: center; gap: 9px; text-decoration: none"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 8L7 30M20 8l13 22M9 29.5h22M9 33.5h22" stroke="#15171C" stroke-width="2"></path><rect x="15" y="2" width="10" height="10" fill="#15171C"></rect><rect x="2" y="26" width="10" height="10" fill="#15171C"></rect><rect x="28" y="26" width="10" height="10" fill="#15171C"></rect><circle cx="20" cy="22" r="3.6" fill="#F08A4B"></circle></svg><span style="font: 700 24px/1 Geist, sans-serif; letter-spacing: -.05em">valent</span><span class="m mu sm-hide" style="margin-left: 8px">va·lent, adj. able to form bonds</span></a>
 <a class="cta bk" href="#book" data-interest="cta:nav" style="min-height: 44px; padding: 0 16px; font-size: 14.5px"><span class="sm-hide">Book a free 30-min drafting session</span><span class="sm-only">Book 30 min</span></a>
 </div></div>
@@ -68,7 +95,7 @@ section[id]{scroll-margin-top:60px}
 <div class="m" style="display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55)"><span style="width: 7px; height: 7px; border-radius: 50%; background: #F08A4B"></span>The n8n of lending, for India</div>
 <h1 data-act="read" data-tip="That’s the whole offer: your capital, your users, your brand. We bond in the licence and the rails." style="font: 500 clamp(2.35rem, 6vw, 5.2rem)/1 Geist, sans-serif; letter-spacing: -.05em; margin: 22px 0 0; text-wrap: balance">Lend your own money.<br>Ship your own <span style="color: #FFD3B4">loan product.</span></h1>
 <p style="font-size: clamp(1.05rem, 1.4vw, 1.2rem); margin: 22px auto 0; max-width: 33em">Your capital goes out through a partner RBI-regulated NBFC. You decide who qualifies. valent runs the rails for ₹5,000 a month. First loan in about a week.</p>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 30px">
+<div data-noagent="" style="display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 30px">
 <a class="cta" href="#book" data-interest="cta:hero" data-act="point" data-prio="1" data-say="book this product" data-tip="One click, 30 minutes, free. We draft your loan product with you and you keep the written draft." style="display: inline-flex; align-items: center; min-height: 58px; padding: 8px 30px; background: #fff; color: #15171C; border-radius: 999px; box-shadow: 0 12px 34px rgba(10,20,70,.32); font: 600 17.5px/1.2 Geist, sans-serif; text-decoration: none">Book a free 30-min drafting session →</a>
 <span class="m">free · 30 min · you keep the written draft</span>
 </div>
@@ -120,7 +147,7 @@ section[id]{scroll-margin-top:60px}
 </div>
 <div style="padding: 16px 16px 18px; border-top: 1px solid #E8E6DE">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span class="m mu">RULES</span><sc-for list="{{ rules }}" as="r" hint-placeholder-count="1"><span style="padding: 3px 10px; border-radius: 999px; background: #EFEDE6; font: 500 12.5px Geist, sans-serif">{{ r }}</span></sc-for></div>
-<div data-act="type" data-ghost="1" data-prio="1" data-key="prompt" data-say="Cap tickets at ₹50,000 for first-time borrowers" data-tip="You change the programme by typing plain words. Tap an example below and watch the rules change." style="display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 7px 7px 7px 18px; border-radius: 999px; background: #fff; border: 1px solid #DDDAD0; box-shadow: 0 8px 24px rgba(20,25,45,.1); font: 500 15px/1.3 Geist, sans-serif"><span style="flex: 1; min-width: 0">{{ promptTxt }}</span><button type="button" data-interest="prompt:run" onClick="{{ runNow }}" aria-label="Run the workflow" style="flex: 0 0 44px; height: 44px; border: 0; border-radius: 50%; background: #15171C; color: #fff; font: 700 17px Geist, sans-serif; cursor: pointer">↑</button></div>
+<form onSubmit="{{ ruleSubmit }}" data-act="type" data-ghost="1" data-prio="1" data-key="prompt" data-say="Cap tickets at ₹50,000 for first-time borrowers" data-tip="You change the programme by typing plain words. Type a rule, or tap an example below." style="display: flex; align-items: center; gap: 12px; margin: 12px 0 0; padding: 5px 5px 5px 18px; border-radius: 999px; background: #fff; border: 1px solid #DDDAD0; box-shadow: 0 8px 24px rgba(20,25,45,.1)"><label for="rule-in" class="vh">Type a rule in plain words</label><input id="rule-in" name="rule" type="text" maxlength="200" placeholder="{{ promptTxt }}" style="flex: 1; min-width: 0; min-height: 46px; border: 0; background: transparent; color: #15171C; font: 500 15px Geist, sans-serif"><button type="submit" data-interest="prompt:run" aria-label="Add the rule and run" style="flex: 0 0 44px; height: 44px; border: 0; border-radius: 50%; background: #15171C; color: #fff; font: 700 17px Geist, sans-serif; cursor: pointer">↑</button></form>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
 <sc-for list="{{ prompts }}" as="q" hint-placeholder-count="3"><button type="button" data-interest="{{ q.in }}" onClick="{{ q.pick }}" aria-pressed="{{ q.on }}" style="min-height: 44px; padding: 6px 14px; text-align: left; border-radius: 22px; font: 500 13px/1.3 Geist, sans-serif; cursor: pointer; background: {{ q.bg }}; color: {{ q.fg }}; border: 1px solid {{ q.bc }}">{{ q.t }}</button></sc-for>
 </div>
@@ -149,119 +176,50 @@ section[id]{scroll-margin-top:60px}
 <section id="stall" class="sec">
 <div class="wrap">
 <div class="m mk">02 / Why lending stalls</div>
-<h2 class="h2">Every founder is sitting on a loan book they can't touch.</h2>
-<p class="mu" style="margin: 20px 0 0; max-width: 36em; font-size: 1.08rem">You know your users better than any bank. When they need money, they leave you for a loan app that knows nothing about them. Lending was locked.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-top: 40px">
+<h2 class="h2" data-act="read" data-tip="This is the gap: you have the users and the trust, and no way to lend to them. Tap each lock below.">Every founder is sitting on a loan book they can't <span style="color: {{ lockKw }}">touch.</span></h2>
+<p class="mu lead">You know your users better than any bank. When they need money, they leave you for a loan app that knows nothing about them. Lending was locked, three ways.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; margin-top: 40px">
 <sc-for list="{{ locks }}" as="k" hint-placeholder-count="3">
-<div class="g" data-act="check" data-tip="{{ k.tip }}" data-say="{{ k.t }}" style="display: flex; flex-direction: column; gap: 14px; padding: 22px">
-<div class="m mu">{{ k.n }}</div>
-<div class="mu" style="font: 600 1.45rem/1.1 Geist, sans-serif; letter-spacing: -.03em; text-decoration: line-through; text-decoration-color: #F08A4B; text-decoration-thickness: 2px">{{ k.t }}</div>
-<div style="margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(20,25,45,.12); font-size: 15.5px"><span class="m" style="color: #2146B4; margin-right: 8px">UNLOCKED</span>{{ k.d }}</div>
-</div>
+<button type="button" class="wc lk" data-interest="{{ k.in }}" data-act="select" data-tip="{{ k.tip }}" data-say="{{ k.t }}" onClick="{{ k.toggle }}" aria-expanded="{{ k.open }}" style="background-color: {{ k.col }}">
+<span style="display: flex; justify-content: space-between; align-items: center"><span class="m">{{ k.n }}</span>
+<sc-if value="{{ k.shut }}" hint-placeholder-val="{{ true }}"><svg width="22" height="24" viewBox="0 0 20 22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2" y="10" width="16" height="10" rx="2"></rect><path d="M6 10V6a4 4 0 018 0v4"></path></svg></sc-if>
+<sc-if value="{{ k.open }}" hint-placeholder-val="{{ false }}"><svg width="22" height="24" viewBox="0 0 20 22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2" y="10" width="16" height="10" rx="2"></rect><path d="M6 10V6a4 4 0 017.6-1.8"></path></svg></sc-if>
+</span>
+<span style="display: block; margin-top: 26px; font: 600 1.45rem/1.1 Geist, sans-serif; letter-spacing: -.03em; text-decoration: {{ k.deco }}">{{ k.t }}</span>
+<sc-if value="{{ k.shut }}" hint-placeholder-val="{{ true }}"><span class="m" style="display: block; margin-top: 14px">TAP TO UNLOCK</span></sc-if>
+<sc-if value="{{ k.open }}" hint-placeholder-val="{{ false }}"><span class="ip" style="display: block"><b style="color: {{ k.col }}">Unlocked.</b> {{ k.d }}</span></sc-if>
+</button>
 </sc-for>
 </div>
-<p style="margin: 44px 0 0; font: 600 clamp(1.4rem, 2.8vw, 2.2rem)/1.1 Geist, sans-serif; letter-spacing: -.035em">Stop sending your users to someone else's loan app.</p>
+<p style="margin: 40px 0 0; font: 500 clamp(1.3rem, 2.4vw, 1.9rem)/1.15 Geist, sans-serif; letter-spacing: -.035em">Stop sending your users to someone else's loan app. <span class="mu">{{ lockCount }}</span></p>
 </div>
-<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:stall" data-act="point" data-say="book this product" data-tip="Every lock on this list is already open on valent. Book the session and see your version.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">All three locks, opened in one 30-minute session.</span></div>
+<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:stall" data-act="point" data-say="book this product" data-tip="Every lock here is already open on valent. Book the session and see your version.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">All three locks, opened in one 30-minute session.</span></div>
 </section>
 
-<section id="how" class="sec" style="background-color: #EFEDE6">
+<section id="products" class="sec alt">
 <div class="wrap">
-<div class="m mk">03 / How it works</div>
-<h2 class="h2">Drag. Set. Bond. <span class="mu" style="font: italic 400 1em 'Instrument Serif', serif; letter-spacing: -.02em">First loan in a week.</span></h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; margin-top: 40px">
-<sc-for list="{{ steps }}" as="st" hint-placeholder-count="5">
-<div class="g" data-act="read" data-tip="{{ st.tip }}" data-say="{{ st.t }}" style="display: flex; flex-direction: column; padding: 18px">
-<div class="m" style="display: flex; justify-content: space-between; color: #2146B4"><span>{{ st.n }}</span><span>{{ st.tag }}</span></div>
-<h3 style="font: 600 1.25rem/1.15 Geist, sans-serif; letter-spacing: -.03em; margin: 26px 0 8px">{{ st.t }}</h3>
-<p class="mu" style="margin: 0; font-size: 15px; line-height: 1.5">{{ st.d }}</p>
+<div class="m mk">03 / Products</div>
+<h2 class="h2">Build what your users <span style="color: {{ p.col }}">need.</span></h2>
+<p class="mu lead">Pick one. The workflow window above rewires and the calculator below picks up example defaults.</p>
 </div>
+<div class="wall">
+<sc-for list="{{ wall }}" as="w" hint-placeholder-count="4">
+<button type="button" class="wc pcard" data-interest="{{ w.in }}" data-act="select" data-tip="{{ w.tip }}" data-say="{{ w.name }}" onClick="{{ w.pick }}" aria-pressed="{{ w.sel }}" style="background-color: {{ w.col }}; transform: {{ w.tf }}; box-shadow: {{ w.sh }}">
+<span aria-hidden="true" style="display: flex; gap: 5px"><i></i><i></i><i></i></span>
+<span class="m" style="display: block; margin-top: 14px">{{ w.cond }}</span>
+<span style="display: block; margin-top: 6px; font: 600 1.45rem/1.08 Geist, sans-serif; letter-spacing: -.03em">{{ w.name }}</span>
+<span class="ip" style="display: block; margin-top: 16px"><span class="row"><span class="mu">Trigger</span><b>{{ w.trig }}</b></span><span class="row"><span class="mu">Repaid from</span><b>{{ w.rail }}</b></span><span class="row" style="border: 0"><span class="mu">Example ticket</span><b>{{ w.tkL }}</b></span></span>
+<span class="m" style="display: block; margin-top: 12px">{{ w.state }}</span>
+</button>
 </sc-for>
+<a class="pcard idea" href="#book" data-interest="product:your-idea" data-act="point" data-say="book this product" data-tip="Not on the wall? Bring your own idea to the session and we draft it."><span class="m mu">SOMETHING ELSE</span><span style="display: block; margin-top: 8px; font: 600 1.45rem/1.08 Geist, sans-serif; letter-spacing: -.03em">Your idea</span><span class="mu" style="display: block; margin-top: 12px; font-size: 14.5px; line-height: 1.45">If your users need a loan that isn't here, bring it. We draft it with you in the session.</span><span style="display: block; margin-top: 18px; font: 600 15px Geist, sans-serif">Book the session →</span></a>
 </div>
-</div>
-<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:how" data-act="point" data-say="book this product" data-tip="Five steps, and the first one is a 30-minute call. It’s free.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">Step 1 happens on the call. You keep the written draft.</span></div>
-</section>
-
-<section id="calc" class="sec">
 <div class="wrap">
-<div class="m mk">04 / Own-money calculator</div>
-<h2 class="h2">Run your own numbers.</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: flex-start; margin-top: 36px">
-<div style="flex: 1 1 420px; min-width: 0; display: grid; gap: 24px">
-<sc-for list="{{ groups }}" as="gr" hint-placeholder-count="4">
-<fieldset style="border: 0; padding: 0; margin: 0"><legend class="m mu" style="padding: 0; margin-bottom: 10px; text-transform: uppercase">{{ gr.label }}</legend>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ gr.opts }}" as="o" hint-placeholder-count="3"><button type="button" data-interest="{{ o.in }}" data-act="select" data-tip="{{ o.tip }}" data-say="{{ o.label }}" onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" style="min-height: 46px; min-width: 88px; padding: 0 16px; border-radius: 999px; font: 600 16px Geist, sans-serif; cursor: pointer; border: 1px solid {{ o.bc }}; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.label }}</button></sc-for></div></fieldset>
-</sc-for>
-</div>
-<div style="flex: 1 1 400px; min-width: 0">
-<div class="g silk dk" role="status" data-act="measure" data-key="calc" data-tip="Illustrative maths on your own numbers: interest in, ₹5,000 rails fee out. Bring these to the drafting session." style="padding: 26px">
-<div class="m" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px"><span style="border: 1px solid #FFD3B4; color: #FFD3B4; padding: 1px 8px; border-radius: 999px">ILLUSTRATIVE</span><span class="mu">{{ calcLine }}</span></div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px">
-<div><div style="font: 700 clamp(2.8rem, 5.6vw, 4.6rem)/.9 Geist, sans-serif; letter-spacing: -.055em">{{ loans }}</div><div class="m mu" style="margin-top: 8px">loans funded at once</div></div>
-<div><div style="font: 700 clamp(2.8rem, 5.6vw, 4.6rem)/.9 Geist, sans-serif; letter-spacing: -.055em">{{ perYear }}</div><div class="m mu" style="margin-top: 8px">loans a year, if repaid capital is lent again</div></div>
-</div>
-<div class="m" style="display: grid; gap: 9px; margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(20,25,45,.14); font-size: 14px">
-<div style="display: flex; justify-content: space-between; gap: 12px"><span class="mu">Indicative interest / month</span><span>{{ gross }}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px"><span class="mu">valent rails</span><span>− ₹5,000</span></div>
-<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-top: 12px; border-top: 1px solid rgba(20,25,45,.14); font: 600 1.05rem Geist, sans-serif; letter-spacing: 0"><span>Indicative net / month</span><span style="background: #F08A4B; color: #1A1206; padding: 2px 14px; border-radius: 999px; font-size: clamp(1.4rem, 2.8vw, 2rem); letter-spacing: -.03em">{{ net }}</span></div>
-</div>
-</div>
-<p class="mu" style="margin: 18px 0 0; font-size: 13.5px; line-height: 1.5">Illustrative only. Simple interest on fully deployed capital, before defaults, charges and taxes. Not a projection, a return promise or an offer of credit.</p>
-</div>
-</div>
-</div>
-<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:calc" data-act="point" data-say="book this product" data-tip="These are your numbers. Bring them to the session and we draft around them.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">Bring these numbers. We draft the programme around them.</span></div>
-</section>
-
-<section id="week" class="sec" style="background-color: #EFEDE6">
-<div class="wrap">
-<div class="m mk">05 / Time to first loan</div>
-<h2 class="h2" style="max-width: 15em">Six months of building, or one week on valent.</h2>
-<div style="margin-top: 42px">
-<div class="m mu" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px"><span>BUILD IT IN-HOUSE</span><span>about 6 months · 26 weeks</span></div>
-<div aria-hidden="true" style="height: 56px; margin-top: 10px; border-radius: 10px; border: 1px solid rgba(20,25,45,.25); background-image: linear-gradient(90deg, rgba(20,25,45,.3) 1px, transparent 1px), repeating-linear-gradient(135deg, rgba(20,25,45,.07) 0 6px, transparent 6px 14px); background-size: calc(100% / 26) 100%, auto"></div>
-<p class="mu" style="margin: 12px 0 0; max-width: 46em; font-size: 15.5px">Get a licence, or wait on a lender who won't call back. Hire a credit team. Build KYC, a rule engine, agreements, autopay and audit. Then lend.</p>
-</div>
-<div style="margin-top: 34px">
-<div class="m" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; color: #9A4514"><span>ON VALENT</span><span>about 1 week</span></div>
-<div style="display: flex; align-items: center; gap: 18px; margin-top: 10px">
-<div aria-hidden="true" style="flex: 0 0 max(3.85%, 40px); height: 56px; border-radius: 10px; background: #F08A4B; box-shadow: 0 0 34px rgba(240,138,75,.7)"></div>
-<div style="font: 600 clamp(1.3rem, 2.6vw, 2.1rem)/1.1 Geist, sans-serif; letter-spacing: -.035em">First loan out.</div>
-</div>
-<p class="mu" style="margin: 12px 0 0; max-width: 46em; font-size: 15.5px">The partner NBFC is bonded in. You set the rules. The rails already run. ₹5,000 a month.</p>
-</div>
-</div>
-<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:week" data-act="point" data-say="book this product" data-tip="Six months, or one week. The week starts with this call.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">Start the one week now.</span></div>
-</section>
-
-<section id="products" class="sec">
-<div class="wrap">
-<div class="m mk">06 / Products</div>
-<h2 class="h2">Pick what your users need. The workflow rewires.</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px">
-<sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="4"><button type="button" data-interest="{{ tb.in }}" data-act="select" data-tip="{{ tb.tip }}" data-say="{{ tb.name }}" onClick="{{ tb.pick }}" aria-pressed="{{ tb.sel }}" style="min-height: 46px; padding: 0 18px; border-radius: 999px; font: 600 15.5px Geist, sans-serif; cursor: pointer; border: 1px solid {{ tb.bc }}; background: {{ tb.bg }}; color: {{ tb.fg }}">{{ tb.name }}</button></sc-for>
-</div>
-<div class="g" style="margin-top: 16px; padding: clamp(20px, 3vw, 32px)">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end">
-<div style="flex: 1 1 380px; min-width: 0">
-<div class="m" style="color: #2146B4; text-transform: uppercase">{{ p.cond }}</div>
-<h3 style="font: 700 clamp(1.8rem, 3.4vw, 2.8rem)/1 Geist, sans-serif; letter-spacing: -.045em; margin: 12px 0 0">{{ p.name }}</h3>
-<p class="mu" style="margin: 12px 0 0; max-width: 28em; font-size: 1.08rem">{{ p.line }}</p>
-</div>
-<div class="m" style="flex: 1 1 320px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px">
-<div><div class="mu">WHO QUALIFIES</div><div style="font: 600 1rem Geist, sans-serif; letter-spacing: 0">You decide</div></div>
-<div><div class="mu">REPAID FROM</div><div style="font: 600 1rem Geist, sans-serif; letter-spacing: 0">{{ p.rail }}</div></div>
-<div><div class="mu">LENDER OF RECORD</div><div style="font: 600 1rem Geist, sans-serif; letter-spacing: 0">Partner NBFC</div></div>
-<div><div class="mu">BRAND</div><div style="font: 600 1rem Geist, sans-serif; letter-spacing: 0">Yours</div></div>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 10px; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(20,25,45,.12)">
-<sc-for list="{{ p.wire }}" as="w" hint-placeholder-count="5">
-<div style="padding: 12px 13px; border-radius: 13px; background: #fff; border: 1px solid {{ w.bc }}; box-shadow: {{ w.sh }}">
-<div class="m" style="display: flex; justify-content: space-between; font-size: 10.5px; color: #2146B4"><span>{{ w.k }}</span><span aria-hidden="true">→</span></div>
-<div style="font: 600 14.5px/1.25 Geist, sans-serif; margin-top: 8px">{{ w.t }}</div>
-<div class="m mu" style="font-size: 10.5px; letter-spacing: .02em; margin-top: 3px">{{ w.s }}</div>
-</div>
+<div class="win" style="margin-top: 34px; padding: 16px 18px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; font: 500 13px Geist, sans-serif"><span>Workflow preview · <b style="color: {{ p.col }}">{{ p.name }}</b></span><span class="mu">running in the window above</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 10px; margin-top: 14px">
+<sc-for list="{{ p.wire }}" as="x" hint-placeholder-count="5">
+<div style="padding: 11px 12px; border-radius: 12px; background: #fff; border: 1px solid {{ x.bc }}"><div class="m" style="font-size: 10.5px; color: {{ p.col }}">{{ x.k }}</div><div style="font: 600 14px/1.25 Geist, sans-serif; margin-top: 6px">{{ x.t }}</div><div class="mu" style="font-size: 12.5px; margin-top: 2px">{{ x.s }}</div></div>
 </sc-for>
 </div>
 </div>
@@ -269,18 +227,120 @@ section[id]{scroll-margin-top:60px}
 <div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:products" data-act="point" data-say="book this product" data-tip="Picked your product? Draft it with us in 30 minutes.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">We draft {{ p.name }} with you, live on the call.</span></div>
 </section>
 
-<section id="founder" class="sec" style="background-color: #EFEDE6">
+<section id="how" class="sec">
 <div class="wrap">
-<div class="m mk">07 / From the founder</div>
-<div style="display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: center; margin-top: 6px">
-<h2 class="h2" style="flex: 1 1 420px; min-width: 0">You already have the hardest part: the trust.</h2>
-<div class="g" style="flex: 1 1 440px; min-width: 0; padding: clamp(22px, 3vw, 32px)">
-<p style="margin: 0; font-size: 1.08rem">I brought six NBFCs into EV finance. About ₹35 Cr disbursed in two years. What I took from it: the founder who has the users should own the loan product.</p>
-<p class="mu" style="margin: 14px 0 0; font-size: 1.08rem">So we built valent. You bring the money and the users. We bond in the licence and the rails. First loan in a week.</p>
-<div style="display: flex; align-items: center; gap: 14px; margin-top: 22px">
-<div aria-hidden="true" style="flex: 0 0 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: #15171C; color: #F7F6F2; font: 600 20px Geist, sans-serif; letter-spacing: -.02em">RG</div>
-<div><div style="font: 600 1.05rem/1.2 Geist, sans-serif">Rahul Gonsalves</div><div class="m mu">founder, valent</div></div>
+<div class="m mk">04 / How it works</div>
+<h2 class="h2">Drag. Set. Bond. <span class="mu">First loan in a week.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start; margin-top: 44px">
+<div class="snav">
+<sc-for list="{{ stepNav }}" as="sn" hint-placeholder-count="5"><button type="button" data-interest="{{ sn.in }}" onClick="{{ sn.go }}" aria-pressed="{{ sn.on }}" style="color: {{ sn.fg }}; border-color: {{ sn.bc }}"><span class="m">{{ sn.n }}</span>{{ sn.t }}</button></sc-for>
 </div>
+<div style="flex: 3 1 520px; min-width: 0; display: grid; gap: 22px">
+<article id="st-0" class="stp" data-act="read" data-say="Pick a product" data-tip="Step one happens on the drafting call. Bring your users and a rough ticket size."><div class="stx"><span class="m" style="color: #2146B4">01 · DRAG</span><h3>Pick a product</h3><p class="mu">Gig rider loans, earned wage access, a merchant credit line or personal loans. Start from the one your users already ask for.</p></div>
+<div class="snip"><sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="4"><span class="chip" style="background: {{ tb.bg }}; color: {{ tb.fg }}; border-color: {{ tb.bc }}">{{ tb.name }}</span></sc-for></div></article>
+<article id="st-1" class="stp" data-act="read" data-say="Set your rules" data-tip="Your rules, in plain words. You can approve every loan by hand to begin with."><div class="stx"><span class="m" style="color: #4A3A8C">02 · SET</span><h3>Set your rules</h3><p class="mu">You decide who qualifies. By hand on the approval desk, or by rule in the decision engine.</p></div>
+<div class="snip"><sc-for list="{{ rules }}" as="r" hint-placeholder-count="2"><span class="chip">{{ r }}</span></sc-for><span class="chip" style="border-style: dashed; color: #5E6470">+ type a rule in the window above</span></div></article>
+<article id="st-2" class="stp" data-act="read" data-say="Bring your capital" data-tip="Your capital, the NBFC’s licence. That bond is what makes it a loan product."><div class="stx"><span class="m" style="color: #8A4B2A">03 · BOND</span><h3>Bring your capital</h3><p class="mu">Your money goes out through the partner NBFC, the lender of record. It books and disburses.</p></div>
+<div class="snip" style="display: block"><div style="display: flex; justify-content: space-between; font: 600 14px Geist, sans-serif"><span>Your capital</span><span>{{ capLab }} <span class="mu" style="font-weight: 400">illustrative</span></span></div><div style="height: 10px; margin-top: 10px; border-radius: 5px; background: #E8E6DE"><div style="width: {{ capPct }}; height: 10px; border-radius: 5px; background: #8A4B2A"></div></div><div class="mu" style="margin-top: 8px; font-size: 13px">Change it in the calculator below.</div></div></article>
+<article id="st-3" class="stp" data-act="read" data-say="Ship" data-tip="About a week to the first loan, under your brand. Book 30 minutes and we draft yours."><div class="stx"><span class="m" style="color: #1F4D3A">04 · ABOUT A WEEK</span><h3>Ship</h3><p class="mu">KYC, agreements, autopay and the borrower journey go live under your brand. No code.</p></div>
+<div class="snip" style="display: block"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap"><span style="font: 600 14px Geist, sans-serif">Approval desk · 3 pending <span class="mu" style="font-weight: 400">(example)</span></span><span style="display: flex; gap: 6px"><span class="chip" style="background: #15171C; color: #fff; border-color: #15171C">Approve</span><span class="chip">Review</span></span></div><div class="mu" style="margin-top: 10px; font-size: 13.5px">KYC ✓ · Agreement ✓ · Autopay ✓ · Audit ✓</div></div></article>
+<article id="st-4" class="stp" data-act="read" data-say="Collect and relend" data-tip="Repaid capital goes back to work. The same money funds more loans each year."><div class="stx"><span class="m" style="color: #0F5C63">05 · REPEAT</span><h3>Collect and relend</h3><p class="mu">Repayments come back on the rail. Every step audited. Lend it again.</p></div>
+<div class="snip" style="display: block"><div class="tline"><span>Disbursed</span><span>Collected</span><span>Collected</span><span>Repaid</span><span style="color: #9A4514; font-weight: 600">Lent again</span></div><div class="mu" style="margin-top: 10px; font-size: 13.5px">Repaid from: {{ p.rail }}</div></div></article>
+</div>
+</div>
+</div>
+<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:how" data-act="point" data-say="book this product" data-tip="Five steps, and the first one is a 30-minute call. It’s free.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">Step 1 happens on the call. You keep the written draft.</span></div>
+</section>
+
+<section id="calc" class="sec alt">
+<div class="wrap">
+<div class="m mk">05 / Own money</div>
+<h2 class="h2">Run your own <span style="color: #8A4B2A">numbers.</span></h2>
+<div class="win" style="margin-top: 36px; overflow: hidden">
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 16px; background: #FBFAF7; border-bottom: 1px solid #E8E6DE; font: 500 13px Geist, sans-serif"><span aria-hidden="true" class="tl3"><i></i><i></i><i></i></span><span style="margin-left: 8px">Own money · calculator</span><span style="margin-left: auto; padding: 3px 10px; border-radius: 999px; background: #FBEBDD; color: #7A3A12; font-weight: 600">Illustrative</span><span class="mu">{{ calcLine }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 44px; padding: clamp(18px, 3vw, 30px)">
+<div style="flex: 1 1 380px; min-width: 0; display: grid; gap: 22px; align-content: start">
+<sc-for list="{{ groups }}" as="gr" hint-placeholder-count="4">
+<fieldset style="border: 0; padding: 0; margin: 0"><legend class="m mu" style="padding: 0; margin-bottom: 10px; text-transform: uppercase">{{ gr.label }}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ gr.opts }}" as="o" hint-placeholder-count="3"><button type="button" data-interest="{{ o.in }}" data-act="select" data-tip="{{ o.tip }}" data-say="{{ o.label }}" onClick="{{ o.pick }}" aria-pressed="{{ o.sel }}" style="min-height: 46px; min-width: 84px; padding: 0 16px; border-radius: 999px; font: 600 15.5px Geist, sans-serif; cursor: pointer; border: 1px solid {{ o.bc }}; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.label }}</button></sc-for></div></fieldset>
+</sc-for>
+</div>
+<div role="status" style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start">
+<div class="wc" data-act="measure" data-key="calc" data-tip="How many loans your capital funds at the same time, at this ticket size. Illustrative." style="background-color: #0F5C63"><span class="m">LOANS FUNDED AT ONCE</span><span class="big">{{ loans }}</span></div>
+<div class="wc" style="background-color: #4A3A8C"><span class="m">LOANS A YEAR, IF RELENT</span><span class="big">{{ perYear }}</span></div>
+<div class="wc" style="background-color: #8A4B2A"><span class="m">INDICATIVE INTEREST / MONTH</span><span class="big" style="font-size: clamp(1.6rem, 3vw, 2.3rem)">{{ gross }}</span></div>
+<div class="wc" data-act="measure" data-key="calc" data-tip="Interest in, ₹5,000 rails fee out. Bring these numbers to the drafting session." style="background-color: #1F4D3A"><span class="m">MINUS ₹5,000 RAILS FEE</span><span class="big" style="font-size: clamp(1.6rem, 3vw, 2.3rem)">{{ net }}</span><span class="ip" style="display: block; padding: 6px 10px; font-size: 12.5px">indicative net / month</span></div>
+</div>
+</div>
+</div>
+<p class="mu" style="margin: 16px 0 0; font-size: 13.5px; line-height: 1.5; max-width: 60em">Illustrative only. Simple interest on fully deployed capital, before defaults, charges and taxes. Not a projection, a return promise or an offer of credit.</p>
+</div>
+<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:calc" data-act="point" data-say="book this product" data-tip="These are your numbers. Bring them to the session and we draft around them.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">Bring these numbers. We draft the programme around them.</span></div>
+</section>
+
+<section id="week" class="sec">
+<div class="wrap">
+<div class="m mk">06 / In-house or valent</div>
+<h2 class="h2" style="max-width: 15em">Six months of building, or <span style="color: #9A4514">one week</span> on valent.</h2>
+<div class="cmp" style="margin-top: 40px">
+<div class="crow hd"><span></span><span>Build it in-house</span><span style="color: #9A4514">On valent</span></div>
+<sc-for list="{{ cmps }}" as="c" hint-placeholder-count="7">
+<button type="button" class="crow" data-interest="{{ c.in }}" data-act="check" data-tip="{{ c.note }}" data-say="{{ c.k }}" onClick="{{ c.toggle }}" aria-expanded="{{ c.open }}" style="background: {{ c.bg }}"><span class="m mu" style="text-transform: uppercase">{{ c.k }}</span><span class="mu">{{ c.a }}</span><span style="font-weight: 600">{{ c.b }}</span>
+<sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}"><span class="mu" style="grid-column: 1 / -1; font-size: 14px">{{ c.note }}</span></sc-if></button>
+</sc-for>
+</div>
+</div>
+<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:week" data-act="point" data-say="book this product" data-tip="Six months, or one week. The week starts with this call.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">Start the one week now.</span></div>
+</section>
+
+<section id="connect" class="sec alt">
+<div class="wrap">
+<div class="m mk">07 / Connections</div>
+<h2 class="h2">Connected to what lending <span style="color: #0F5C63">runs on.</span></h2>
+<p class="mu lead">Tap what you already have. We note it for your drafting session. <b style="color: #15171C">{{ connCount }}</b></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; margin-top: 36px">
+<sc-for list="{{ conns }}" as="cn" hint-placeholder-count="7">
+<button type="button" class="g ctile" data-interest="{{ cn.in }}" data-act="select" data-tip="{{ cn.tip }}" data-say="{{ cn.t }}" onClick="{{ cn.toggle }}" aria-pressed="{{ cn.on }}" style="border-color: {{ cn.bc }}; box-shadow: {{ cn.sh }}">
+<span class="m" style="flex: 0 0 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; color: #fff; font-weight: 700; background: {{ cn.col }}">{{ cn.sym }}</span>
+<span style="min-width: 0"><span style="display: block; font: 600 15.5px/1.2 Geist, sans-serif">{{ cn.t }}</span><span class="mu" style="display: block; font-size: 13px; margin-top: 2px">{{ cn.s }}</span></span>
+<span class="m" style="margin-left: auto; color: {{ cn.sc }}">{{ cn.st }}</span>
+</button>
+</sc-for>
+</div>
+<p class="mu" style="margin: 16px 0 0; font-size: 13.5px">Generic connection types. Specific providers are agreed in the drafting session.</p>
+</div>
+<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:connect" data-act="point" data-say="book this product" data-tip="Whatever you already run, we draft around it in the session.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">Tell us what you already have. We plan around it.</span></div>
+</section>
+
+<section id="control" class="sec">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start">
+<div class="silk dk" style="flex: 1 1 340px; min-width: 0; padding: clamp(24px, 3vw, 36px); border-radius: 22px">
+<div class="m mk">08 / Control</div>
+<h2 class="h2" style="font-size: clamp(2rem, 3.6vw, 3rem)">Control, built in.</h2>
+<p style="margin: 16px 0 0">Built around how regulated digital lending has to work: a regulated lender on every loan, and a record of every decision.</p>
+<p class="m" style="margin: 22px 0 0; line-height: 1.6">No compliance certification is claimed here. Ask us anything on the call.</p>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; border-top: 1px solid rgba(20,25,45,.16)">
+<sc-for list="{{ ctrls }}" as="ct" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid rgba(20,25,45,.16)">
+<button type="button" class="arow" data-interest="{{ ct.in }}" data-act="check" data-tip="{{ ct.d }}" data-say="{{ ct.t }}" onClick="{{ ct.toggle }}" aria-expanded="{{ ct.open }}"><span class="m" style="flex: none; color: #2146B4">{{ ct.n }}</span><span style="flex: 1">{{ ct.t }}</span><span class="m" aria-hidden="true" style="flex: 0 0 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(20,25,45,.3); font-size: 15px">{{ ct.sign }}</span></button>
+<sc-if value="{{ ct.open }}" hint-placeholder-val="{{ false }}"><p class="mu" style="margin: 0; padding: 0 44px 20px 44px; max-width: 44em">{{ ct.d }}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:control" data-act="point" data-say="book this product" data-tip="Ask how any of this works for your programme. It’s free.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">Bring your compliance questions to the call.</span></div>
+</section>
+
+<section id="founder" class="sec alt">
+<div class="wrap">
+<div class="m mk">09 / From the founder</div>
+<div class="g" data-act="read" data-tip="The founder has done this with regulated lenders before. That’s who you draft with." style="margin-top: 26px; padding: clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: center">
+<h2 class="h2" style="flex: 1 1 380px; min-width: 0; margin: 0">You already have the hardest part: <span style="color: #2146B4">the trust.</span></h2>
+<div style="flex: 1 1 380px; min-width: 0">
+<p style="margin: 0; font-size: 1.1rem">I brought six NBFCs into EV finance. About ₹35 Cr disbursed in two years. What I took from it: the founder who has the users should own the loan product.</p>
+<p class="mu" style="margin: 14px 0 0; font-size: 1.1rem">So we built valent. You bring the money and the users. We bond in the licence and the rails.</p>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 24px"><div aria-hidden="true" style="flex: 0 0 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: #15171C; color: #F7F6F2; font: 600 19px Geist, sans-serif">RG</div><div><div style="font: 600 1.05rem/1.2 Geist, sans-serif">Rahul Gonsalves</div><div class="m mu">founder, valent</div></div></div>
 </div>
 </div>
 </div>
@@ -289,17 +349,17 @@ section[id]{scroll-margin-top:60px}
 
 <section id="faq" class="sec">
 <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: flex-start">
-<div style="flex: 1 1 300px; min-width: 0"><div class="m mk">08 / Questions</div><h2 class="h2">Straight answers.</h2></div>
+<div style="flex: 1 1 300px; min-width: 0"><div class="m mk">10 / Questions</div><h2 class="h2">Straight answers.</h2></div>
 <div style="flex: 2 1 520px; min-width: 0; border-top: 1px solid rgba(20,25,45,.16)">
-<sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+<sc-for list="{{ faqs }}" as="f" hint-placeholder-count="8">
 <div style="border-bottom: 1px solid rgba(20,25,45,.16)">
-<button type="button" data-interest="{{ f.in }}" data-act="read" data-tip="Founders ask this a lot. Open it for the short answer, or ask it on the call." data-say="{{ f.q }}" onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width: 100%; min-height: 60px; padding: 14px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: transparent; border: 0; color: #15171C; text-align: left; font: 600 1.1rem/1.25 Geist, sans-serif; cursor: pointer"><span>{{ f.q }}</span><span class="m" aria-hidden="true" style="flex: 0 0 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(20,25,45,.3); font-size: 15px; color: {{ f.sc }}">{{ f.sign }}</span></button>
+<button type="button" class="arow" data-interest="{{ f.in }}" data-act="read" data-tip="Founders ask this a lot. Open it for the short answer, or ask it on the call." data-say="{{ f.q }}" onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}"><span style="flex: 1">{{ f.q }}</span><span class="m" aria-hidden="true" style="flex: 0 0 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(20,25,45,.3); font-size: 15px">{{ f.sign }}</span></button>
 <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p class="mu" style="margin: 0; padding: 0 44px 20px 0; max-width: 44em">{{ f.a }}</p></sc-if>
 </div>
 </sc-for>
 </div>
 </div>
-<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:faq" data-act="point" data-say="book this product" data-tip="Any question left is a good reason to book. It’s free and 30 minutes.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">Still unsure? Ask it on the call. It’s free.</span></div>
+<div class="wrap" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><a class="cta bk" href="#book" data-interest="cta:faq" data-act="point" data-say="book this product" data-tip="Any question left is a good reason to book.">Book a free 30-min drafting session →</a><span class="mu" style="font-size: 15px">Still unsure? Ask it on the call. It’s free.</span></div>
 </section>
 
 <section id="book" class="sec silk dk">
@@ -315,7 +375,7 @@ section[id]{scroll-margin-top:60px}
 </ul>
 <p class="m" style="margin: 26px 0 0; line-height: 1.7">Rahul Gonsalves · six NBFCs into EV finance<br>about ₹35 Cr disbursed in two years</p>
 </div>
-<div class="g" style="flex: 1 1 460px; min-width: 0; padding: clamp(20px, 3vw, 30px)">
+<div class="g" data-noagent="" style="flex: 1 1 460px; min-width: 0; padding: clamp(20px, 3vw, 30px)">
 <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
 <form onSubmit="{{ submit }}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px 16px; margin: 0">
 <div style="grid-column: 1 / -1; font: 600 1.35rem/1.2 Geist, sans-serif; letter-spacing: -.03em">Book a free 30-min drafting session</div>
@@ -355,7 +415,7 @@ section[id]{scroll-margin-top:60px}
 </div>
 
 <sc-if value="{{ calOpen }}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-labelledby="cal-title" onClick="{{ calClose }}" style="position: fixed; inset: 0; z-index: 70; background: rgba(15,20,40,.55); display: flex; align-items: center; justify-content: center; padding: 16px">
+<div role="dialog" data-noagent="" aria-modal="true" aria-labelledby="cal-title" onClick="{{ calClose }}" style="position: fixed; inset: 0; z-index: 70; background: rgba(15,20,40,.55); display: flex; align-items: center; justify-content: center; padding: 16px">
 <div class="g" onClick="{{ calStop }}" style="width: 100%; max-width: 760px; max-height: 92vh; overflow: auto; padding: clamp(18px, 3vw, 28px); border-radius: 20px; box-shadow: 0 40px 90px rgba(10,15,40,.4)">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div><div class="m" style="color: #2146B4">PICK A SLOT · 30 MIN · IST</div><h3 id="cal-title" style="font: 600 clamp(1.5rem, 3vw, 1.9rem)/1.1 Geist, sans-serif; letter-spacing: -.035em; margin: 8px 0 0">When should we draft it with you?</h3></div>
@@ -380,19 +440,14 @@ section[id]{scroll-margin-top:60px}
 <sc-for list="{{ swarm }}" as="a" hint-placeholder-count="8">
 <sc-if value="{{ a.box }}" hint-placeholder-val="{{ false }}"><div class="abox" aria-hidden="true" style="position: absolute; left: {{ a.bx }}; top: {{ a.by }}; width: {{ a.bw }}; height: {{ a.bh }}; border: 1.5px {{ a.bstyle }} {{ a.col }}; border-radius: 16px; z-index: 24; pointer-events: none"></div></sc-if>
 <sc-if value="{{ a.dim }}" hint-placeholder-val="{{ false }}"><div class="abox" aria-hidden="true" style="position: absolute; left: {{ a.bx }}; top: {{ a.dy }}; width: {{ a.bw }}; height: 22px; z-index: 24; pointer-events: none"><span style="position: absolute; left: 0; right: 0; top: 10px; height: 1.5px; background: {{ a.col }}"></span><span style="position: absolute; left: 0; top: 4px; width: 1.5px; height: 14px; background: {{ a.col }}"></span><span style="position: absolute; right: 0; top: 4px; width: 1.5px; height: 14px; background: {{ a.col }}"></span><span class="achip" style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); background: {{ a.col }}">{{ a.dimText }}</span></div></sc-if>
-<div class="sw" aria-hidden="true" style="position: absolute; left: {{ a.x }}; top: {{ a.y }}; opacity: {{ a.op }}; transition-duration: {{ a.dur }}, {{ a.dur }}, .3s; z-index: {{ a.z }}; pointer-events: none">
-<svg width="20" height="20" viewBox="0 0 24 24" style="display: block; filter: drop-shadow(0 3px 5px rgba(20,25,45,.3))"><path d="M4 2l16 9-7 2-3 7z" fill="{{ a.col }}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg>
-<div style="margin: 0 0 0 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
-<sc-if value="{{ a.pill }}" hint-placeholder-val="{{ false }}"><span class="achip" style="background: {{ a.col }}">{{ a.name }}</span></sc-if>
-<sc-if value="{{ a.hasBub }}" hint-placeholder-val="{{ false }}"><span class="abub" style="position: {{ a.bp }}; left: {{ a.bl }}; right: {{ a.br }}; bottom: {{ a.bb }}; width: {{ a.bwid }}; margin-left: {{ a.bml }}"><span style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; font: 600 10.5px 'Geist Mono', monospace; letter-spacing: .06em"><span style="color: {{ a.col }}">{{ a.head }}</span><span style="display: inline-flex; align-items: center; gap: 5px; color: #5E6470"><i style="width: 7px; height: 7px; border-radius: 50%; background: {{ a.col }}"></i>{{ a.name }}</span></span>{{ a.bub }}</span></sc-if>
-</div>
-</div>
+<div class="sw" aria-hidden="true" style="position: absolute; left: {{ a.x }}; top: {{ a.y }}; opacity: {{ a.op }}; transition-duration: {{ a.dur }}, {{ a.dur }}, .3s; z-index: {{ a.z }}; pointer-events: none"><svg width="20" height="20" viewBox="0 0 24 24" style="display: block; filter: drop-shadow(0 3px 5px rgba(20,25,45,.3))"><path d="M4 2l16 9-7 2-3 7z" fill="{{ a.col }}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"></path></svg></div>
+<sc-if value="{{ a.hasBub }}" hint-placeholder-val="{{ false }}"><span class="abub" aria-hidden="true" style="position: absolute; left: {{ a.bX }}; top: {{ a.bY }}; width: {{ a.bW }}; z-index: 29; pointer-events: none"><span style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; font: 600 10.5px 'Geist Mono', monospace; letter-spacing: .06em"><span style="color: {{ a.col }}">{{ a.head }}</span><span style="display: inline-flex; align-items: center; gap: 5px; color: #5E6470"><i style="width: 7px; height: 7px; border-radius: 50%; background: {{ a.col }}"></i>{{ a.name }}</span></span>{{ a.bub }}</span></sc-if>
 </sc-for>
 <sc-if value="{{ hasHov }}" hint-placeholder-val="{{ false }}"><span class="abub" aria-hidden="true" style="position: absolute; left: {{ hovX }}; top: {{ hovY }}; width: 280px; z-index: 29; pointer-events: none">{{ hovMsg }}</span></sc-if>
 
-<sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}"><div class="ban" role="status"><span style="width: 8px; height: 8px; flex: none; border-radius: 50%; background: #F08A4B"></span><span>{{ banner }}</span><a href="#book" data-interest="cta:banner" style="flex: none; font-weight: 600; color: #fff">Book 30 min →</a></div></sc-if>
+<sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}"><div class="ban" data-noagent="" role="status"><span style="width: 8px; height: 8px; flex: none; border-radius: 50%; background: #F08A4B"></span><span>{{ banner }}</span><a href="#book" data-interest="cta:banner" style="flex: none; font-weight: 600; color: #fff">Book 30 min →</a></div></sc-if>
 
-<div class="{{ mbarCls }}"><a class="cta" href="#book" data-interest="cta:sticky-mobile" style="display: flex; align-items: center; justify-content: center; min-height: 50px; background: #F08A4B; color: #1A1206; border-radius: 999px; font: 600 16px Geist, sans-serif; text-decoration: none">Book a free 30-min drafting session →</a></div>
+<div class="{{ mbarCls }}" data-noagent=""><a class="cta" href="#book" data-interest="cta:sticky-mobile" style="display: flex; align-items: center; justify-content: center; min-height: 50px; background: #F08A4B; color: #1A1206; border-radius: 999px; font: 600 16px Geist, sans-serif; text-decoration: none">Book a free 30-min drafting session →</a></div>
 
 </div>
 </x-dc>
@@ -477,6 +532,29 @@ class Component extends DCLogic {
     this.setState({ banner: msg });
     this.bt = setTimeout(function () { self.setState({ banner: '' }); }, 6500);
   }
+  hits(x, y, w, h, sel) {
+    var els = document.querySelectorAll(sel), vh = window.innerHeight || 800;
+    for (var i = 0; i < els.length; i++) {
+      var q = els[i].getBoundingClientRect();
+      if (!q.width || !q.height || q.bottom < 0 || q.top > vh) continue;
+      if (x < q.right + 6 && x + w > q.left - 6 && y < q.bottom + 6 && y + h > q.top - 6) return true;
+    }
+    return false;
+  }
+  placeBubble(r, msg, target) {
+    var vw = window.innerWidth || 1200, vh = window.innerHeight || 800;
+    var w = Math.min(290, vw - 24);
+    var h = 56 + Math.ceil(msg.length * 7.6 / (w - 28)) * 22;
+    var g = 14, c = [[r.right + g, r.top], [r.left - g - w, r.top], [r.left, r.bottom + g], [r.left, r.top - g - h], [r.right - w, r.bottom + g], [r.right - w, r.top - g - h]];
+    for (var i = 0; i < c.length; i++) {
+      var x = Math.round(c[i][0]), y = Math.round(c[i][1]);
+      if (x < 10 || x + w > vw - 10 || y < 74 || y + h > vh - 14) continue;
+      if (this.hits(x, y, w, h, '[data-noagent],h1,h2,h3,.lead,.cta,.bk,.abub')) continue;
+      if (x < r.right + 4 && x + w > r.left - 4 && y < r.bottom + 4 && y + h > r.top - 4) continue;
+      return { x: x, y: y, w: w, h: h };
+    }
+    return null;
+  }
   pickTarget(a, now, rr, vh) {
     var busy = this.ag.filter(function (b) { return b !== a && b.el; });
     var claimed = busy.map(function (b) { return b.el; });
@@ -517,9 +595,14 @@ class Component extends DCLogic {
     var dist = Math.sqrt(Math.pow(pos[0] - a.x, 2) + Math.pow(pos[1] - a.y, 2));
     var picked = best.el.getAttribute('aria-pressed') === 'true';
     var heads = { measure: 'WHAT THIS IS', read: 'WHAT THIS IS', point: 'NEXT STEP', check: 'WHY IT MATTERS', select: picked ? 'YOU PICKED' : 'IF YOU PICK THIS', type: 'TRY THIS' };
-    a.el = best.el; a.kind = best.kind; a.last = best.el;
+    var msg0 = best.el.getAttribute('data-tip') || ('“' + short(say, 40) + '”. Bring it to the drafting session.');
+    var spot = this.placeBubble(r2, msg0, best.el);
+    a.last = best.el;
+    if (!spot) { a.until = now + 500; return; }
+    a.spot = { x: spot.x - rr.left, y: spot.y - rr.top, w: spot.w, h: spot.h };
+    a.el = best.el; a.kind = best.kind;
     a.box = { bx: bx, by: by, bw: bw, bh: bh };
-    a.msg = best.el.getAttribute('data-tip') || ('“' + short(say, 40) + '”. Bring it to the drafting session.');
+    a.msg = msg0;
     a.head = heads[best.kind] || '';
     a.ghost = best.el.getAttribute('data-ghost') ? say : '';
     a.dimText = Math.round(bw) + 'px wide';
@@ -539,6 +622,7 @@ class Component extends DCLogic {
     for (var k = 0; k < this.ag.length; k++) {
       var a = this.ag[k];
       if (a.el && a.ph !== 'idle') { var er = a.el.getBoundingClientRect(); if (er.bottom < 40 || er.top > vh) { a.ph = 'idle'; a.el = null; a.until = now + 300; continue; } }
+      if (a.el && a.ph !== 'idle' && a.spot) { var sy = a.spot.y + rr.top, sx = a.spot.x + rr.left; if (sy < 66 || sy + a.spot.h > vh - 6 || this.hits(sx, sy, a.spot.w, a.spot.h, '[data-noagent]')) { a.ph = 'idle'; a.el = null; a.until = now + 300; continue; } }
       if (now < a.until) continue;
       if (a.ph === 'idle') this.pickTarget(a, now, rr, vh);
       else if (a.ph === 'move') { a.ph = 'think'; a.until = now + 420; }
@@ -553,7 +637,7 @@ class Component extends DCLogic {
       var typeMs = Math.min(1400, (a.msg || '').length * 16);
       var bub = act ? a.msg.slice(0, Math.max(1, Math.floor(a.msg.length * Math.min(1, el / typeMs)))) : '';
       if (act && a.ghost) ghost = a.ghost.slice(0, Math.max(1, Math.floor(a.ghost.length * Math.min(1, el / 1600))));
-      return { name: a.name, col: a.col, x: a.x, y: a.y, dur: a.dur, act: act, ph: a.ph, kind: a.kind, box: b, dimText: a.dimText, bub: bub, head: act ? a.head : '', el: el };
+      return { name: a.name, col: a.col, x: a.x, y: a.y, dur: a.dur, act: act, ph: a.ph, kind: a.kind, box: b, spot: a.spot || { x: 0, y: 0, w: 280 }, dimText: a.dimText, bub: bub, head: act ? a.head : '', el: el };
     });
     this.setState({ swarm: snap, ghost: ghost, rootW: Math.round(rr.width) });
   }
@@ -606,16 +690,17 @@ class Component extends DCLogic {
     const BOOK = ' Book 30 minutes and we draft yours.';
     const tab = s.tab || 0;
     const prods = [
-      { name: 'Gig rider loans', cond: 'If you pay riders every week', trig: 'Rider asks for a loan', tool: 'payout history', rail: 'Weekly payouts', line: 'Your riders borrow inside your app. Repaid from their weekly payouts.' },
-      { name: 'Earned wage access', cond: 'If you run payroll', trig: 'Worker draws earned wages', tool: 'payroll data', rail: 'Next payroll', line: 'Your workers draw wages they have already earned. Recovered on the next payroll.' },
-      { name: 'Merchant credit line', cond: 'If you settle money to merchants', trig: 'Merchant draws on the line', tool: 'settlement data', rail: 'Settlements', line: 'Your merchants draw working capital when they need it. Repaid from their settlements.' },
-      { name: 'Personal loans', cond: 'If your users already trust your app', trig: 'User asks for a loan', tool: 'bureau pull', rail: 'UPI autopay', line: 'Your users borrow for what they need. Repaid by UPI autopay.' }
+      { col: '#0F5C63', dtk: 25000, dten: 6, name: 'Gig rider loans', cond: 'If you pay riders every week', trig: 'Rider asks for a loan', tool: 'payout history', rail: 'Weekly payouts', line: 'Your riders borrow inside your app. Repaid from their weekly payouts.' },
+      { col: '#1F4D3A', dtk: 25000, dten: 3, name: 'Earned wage access', cond: 'If you run payroll', trig: 'Worker draws earned wages', tool: 'payroll data', rail: 'Next payroll', line: 'Your workers draw wages they have already earned. Recovered on the next payroll.' },
+      { col: '#8A4B2A', dtk: 100000, dten: 12, name: 'Merchant credit line', cond: 'If you settle money to merchants', trig: 'Merchant draws on the line', tool: 'settlement data', rail: 'Settlements', line: 'Your merchants draw working capital when they need it. Repaid from their settlements.' },
+      { col: '#4A3A8C', dtk: 50000, dten: 12, name: 'Personal loans', cond: 'If your users already trust your app', trig: 'User asks for a loan', tool: 'bureau pull', rail: 'UPI autopay', line: 'Your users borrow for what they need. Repaid by UPI autopay.' }
     ];
     const p = prods[tab];
     const pr = s.pr || {};
     const PR = [['a', 'Only lend to riders with 6+ months on the platform', 'On platform: 6+ months'], ['b', 'Cap tickets at ₹50,000 for first-time borrowers', 'First-time ticket: up to ₹50,000'], ['c', 'Send every approval to me first', 'Approval: by hand, every loan']];
     const act = PR.filter((x) => pr[x[0]]);
-    const rn = (act.length + 1) + (act.length ? ' rules' : ' rule');
+    const xr = s.xr || [];
+    const rn = (act.length + xr.length + 1) + (act.length + xr.length ? ' rules' : ' rule');
     p.wire = [
       { k: 'TRIGGER', t: p.trig, s: 'in your app', bc: '#E3E1D9', sh: 'none' },
       { k: 'AGENT', t: 'KYC + ' + p.tool, s: 'valent agent · example tools', bc: '#E3E1D9', sh: 'none' },
@@ -725,6 +810,62 @@ class Component extends DCLogic {
     }));
 
     const sent = !!s.sent;
+
+    const lk = s.lk || {};
+    const LK = [
+      ['licence', 'LOCK 01', "A licence you can't get.", 'A partner RBI-regulated NBFC is the lender of record. It books and disburses every loan.', '#8C2F39', 'No licence needed on your side. The partner NBFC carries it. Tap to unlock.'],
+      ['lender', 'LOCK 02', "A lender who won't call back.", 'You bring the capital. Nobody has to say yes to funding you.', '#4A3A8C', 'It’s your own money, so there is no lender to convince. Tap to unlock.'],
+      ['stack', 'LOCK 03', 'A stack that takes six months.', 'The rails already run: KYC, credit rules, agreements, autopay, audit. ₹5,000 a month.', '#8A4B2A', 'Six months of building, or one week on valent. Tap to unlock.']
+    ];
+    const locks = LK.map((x) => ({
+      in: 'lock:' + x[0], n: x[1], t: x[2], d: x[3], col: x[4], tip: x[5], open: !!lk[x[0]], shut: !lk[x[0]], deco: lk[x[0]] ? 'line-through' : 'none',
+      toggle: () => { this.revT.lock = Date.now(); this.setState({ lk: Object.assign({}, lk, { [x[0]]: !lk[x[0]] }), lkLast: x[4] }); }
+    }));
+    const lkN = LK.filter((x) => lk[x[0]]).length;
+    const TF = ['rotate(-2.5deg) translateY(16px)', 'rotate(-1deg)', 'rotate(1deg)', 'rotate(2.5deg) translateY(16px)'];
+    const tkLab = { 25000: '₹25K', 50000: '₹50K', 100000: '₹1L' };
+    const wall = prods.map((q, i) => ({
+      in: 'product:' + slug(q.name), name: q.name, cond: q.cond.toUpperCase(), trig: q.trig, rail: q.rail, col: q.col, sel: i === tab,
+      tkL: tkLab[q.dtk] + ' · ' + q.dten + ' mo', state: i === tab ? 'SELECTED · WORKFLOW REWIRED' : 'TAP TO SELECT', tf: TF[i],
+      sh: i === tab ? '0 0 0 3px #F7F6F2, 0 0 0 6px ' + q.col + ', 0 26px 54px rgba(20,25,45,.26)' : '0 22px 50px rgba(20,25,45,.22)',
+      tip: q.line + ' Pick it: the workflow rewires and the calculator takes example defaults.',
+      pick: () => { this.revT.prod = Date.now(); this.revT.calc = Date.now(); this.setState({ tab: i, tk: q.dtk, ten: q.dten, c: 0, seen: Object.assign({}, s.seen || {}, { [i]: true }) }); if (all) this.run(); }
+    }));
+    const stp = s.step || 0;
+    const stepNav = [['01', 'Pick a product'], ['02', 'Set your rules'], ['03', 'Bring your capital'], ['04', 'Ship'], ['05', 'Collect and relend']].map((x, i) => ({
+      n: x[0], t: x[1], in: 'step:' + slug(x[1]), on: stp === i, fg: stp === i ? '#15171C' : '#5E6470', bc: stp === i ? orange : '#DDDAD0',
+      go: () => { this.setState({ step: i }); try { document.getElementById('st-' + i).scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'center' }); } catch (err) {} }
+    }));
+    const cmpS = s.cmp === undefined ? -1 : s.cmp;
+    const cmps = [
+      ['Time to first loan', 'About 6 months', 'About 1 week', 'The week starts with a 30-minute drafting session.'],
+      ['Licence', 'Your own, or a lender who says yes', 'Partner RBI-regulated NBFC, bonded in', 'The partner NBFC is the lender of record on every loan.'],
+      ['Credit rules', 'Built and rebuilt by hand', 'Set in plain words, run by the decision engine', 'Change a rule by typing it. No code.'],
+      ['Who decides', 'Whoever funds you', 'You, by hand or by rule', 'It is your capital, so the call is yours.'],
+      ['Compliance and audit', 'Added after launch', 'Every decision logged from the first loan', 'The audit trail is part of the rails, not a later project.'],
+      ['Team', 'A credit team and engineers', 'No credit team, no code', 'You keep running your business. valent runs the rails.'],
+      ['Cost', 'Six months of a team', '₹5,000 a month', 'One flat fee for the rails.']
+    ].map((x, i) => ({ k: x[0], a: x[1], b: x[2], note: x[3], in: 'compare:' + slug(x[0]), open: cmpS === i, bg: cmpS === i ? '#FBF3EA' : '#fff', toggle: () => this.setState({ cmp: cmpS === i ? -1 : i }) }));
+    const cnS = s.cn || {};
+    const conns = [
+      ['app', 'App', 'Your app or API', 'you bring this', '#15171C'], ['kyc', 'KYC', 'KYC', 'on valent rails', '#0F5C63'], ['bureau', 'Bu', 'Credit bureau', 'on valent rails', '#8A4B2A'],
+      ['nbfc', 'Lc', 'Partner NBFC', 'bonded in · lender of record', '#1F4D3A'], ['autopay', 'UPI', 'UPI autopay / NACH', 'on valent rails', '#2146B4'],
+      ['payouts', '₹', 'Payouts and settlements', 'from your platform', '#4A3A8C'], ['crm', 'CRM', 'Your CRM or sheet', 'you bring this', '#8C2F39']
+    ].map((x) => ({
+      in: 'connector:' + x[0], sym: x[1], t: x[2], s: x[3], col: x[4], on: !!cnS[x[0]], st: cnS[x[0]] ? 'HAVE IT ✓' : 'TAP', sc: cnS[x[0]] ? '#1E6B33' : '#5E6470',
+      bc: cnS[x[0]] ? '#1E6B33' : '#E3E1D9', sh: cnS[x[0]] ? '0 0 0 3px rgba(30,107,51,.14)' : '0 14px 34px rgba(20,25,45,.08)',
+      tip: 'Tap if you already have this. We plan your programme around it in the session.',
+      toggle: () => this.setState({ cn: Object.assign({}, cnS, { [x[0]]: !cnS[x[0]] }) })
+    }));
+    const cnN = Object.keys(cnS).filter((k) => cnS[k]).length;
+    const ctl = s.ctl === undefined ? 0 : s.ctl;
+    const ctrls = [
+      ['The NBFC is the lender of record', 'Loans are sanctioned and disbursed by partner regulated entities. You never lend without one.'],
+      ['Every decision is logged', 'Each approval, decline and rule change lands in the audit trail.'],
+      ['Borrower consent is captured', 'Consent is taken inside the borrower journey, before anything else runs.'],
+      ['Key fact statement and agreement are generated', 'Every loan gets its key fact statement and agreement as part of the journey.'],
+      ['You set every rule', 'Who qualifies is your call: by hand on the approval desk, or by rule in the decision engine.']
+    ].map((x, i) => ({ n: '0' + (i + 1), t: x[0], d: x[1], in: 'control:' + slug(x[0]).slice(0, 36), open: ctl === i, sign: ctl === i ? '−' : '+', toggle: () => this.setState({ ctl: ctl === i ? -1 : i }) }));
     const er = s.er || {};
     const cal = this.calModel();
     const OWN = { cap: lab(capL, cap), tkt: lab(tkL, tk), ten: lab(tenL, ten), rate: rate + '%', appr: pr.c ? 'You, every loan' : 'Rules + you' };
@@ -733,21 +874,20 @@ class Component extends DCLogic {
       products_seen: Object.keys(Object.assign({ 0: true }, s.seen || {})).map((k) => prods[k].name),
       own_money: OWN,
       workbench_brief: p.name,
-      pieces_drafted: defs.filter((d) => b[d[0]]).map((d) => 'atom:' + d[0]).concat(act.map((x) => 'prompt:' + x[0])),
+      pieces_drafted: defs.filter((d) => b[d[0]]).map((d) => 'atom:' + d[0]).concat(act.map((x) => 'prompt:' + x[0])).concat((s.custom || []).length ? ['prompt:custom'] : []).concat(Object.keys(lk).filter((k) => lk[k]).map((k) => 'lock:' + k)).concat(Object.keys(cnS).filter((k) => cnS[k]).map((k) => 'connector:' + k)),
+      rules_typed: (s.typed || []).slice(-6),
       faq_opened_last: fq >= 0 ? fq : null
     };
     const narrow = (s.rootW || 1200) < 700;
     const rootW = s.rootW || 1200;
     const swarm = (s.swarm || []).map((a) => {
       const bx = a.box, on = a.act, k = a.kind;
-      const shift = !narrow && a.x > rootW - 330 ? -(a.x - (rootW - 330)) : 0;
       return {
         name: a.name, col: a.col, x: a.x + 'px', y: a.y + 'px', dur: Math.round(a.dur) + 'ms',
         box: on && k !== 'measure', bx: Math.round(bx.bx - 6) + 'px', by: Math.round(bx.by - 6) + 'px', bw: Math.round(bx.bw + 12) + 'px', bh: Math.round(bx.bh + 12) + 'px',
         bstyle: k === 'check' || k === 'select' ? 'solid' : 'dashed',
         dim: on && k === 'measure', dy: Math.round(bx.by + bx.bh + 6) + 'px', dimText: a.dimText,
-        pill: a.ph !== 'idle' && !on, hasBub: on && !!a.bub, bub: a.bub, head: a.head,
-        bp: narrow ? 'fixed' : 'relative', bl: narrow ? '12px' : 'auto', br: narrow ? '12px' : 'auto', bb: narrow ? '84px' : 'auto', bwid: narrow ? 'auto' : '280px', bml: shift + 'px',
+        hasBub: on && !!a.bub, bub: a.bub, head: a.head, bX: Math.round(a.spot.x) + 'px', bY: Math.round(a.spot.y) + 'px', bW: a.spot.w + 'px',
         op: a.ph === 'idle' ? 0 : 1, z: on ? 29 : 27
       };
     });
@@ -758,8 +898,8 @@ class Component extends DCLogic {
       idle: !all, idleMsg: 'waiting: bond ' + missing + ' to run this loan',
       pill: !all ? 'Waiting for ' + missing : finished ? 'Last run succeeded' : 'Running',
       pillC: !all ? '#5E6470' : '#1E6B33', pillBg: !all ? '#EFEDE6' : '#E4F4E6',
-      rules: ['Who qualifies: your call'].concat(act.map((x) => x[2] + ' (example)')),
-      promptTxt: s.ghost || s.last || 'Type a rule in plain words, or tap an example below',
+      rules: ['Who qualifies: your call'].concat(act.map((x) => x[2] + ' (example)')).concat(xr),
+      promptTxt: s.ghost || 'Type a rule in plain words, e.g. cap tickets at ₹50,000',
       prompts: PR.map((x) => ({
         t: x[1], on: !!pr[x[0]], in: 'prompt:' + x[0],
         pick: () => { this.revT.prompt = Date.now(); this.setState({ pr: Object.assign({}, pr, { [x[0]]: !pr[x[0]] }), last: x[1], c: 0 }); if (all) this.run(); },
@@ -769,18 +909,29 @@ class Component extends DCLogic {
       capLab: lab(capL, cap),
       bondAll: () => setB({ cp: true, us: true, lc: true, rl: true }),
       bondNone: () => setB({}),
-      locks: [
-        { n: 'LOCK 01', t: "A licence you can't get.", d: 'A partner RBI-regulated NBFC is the lender of record. It books and disburses every loan.', tip: 'No licence needed on your side. The partner NBFC carries it.' + BOOK },
-        { n: 'LOCK 02', t: "A lender who won't call back.", d: 'You bring the capital. Nobody has to say yes to funding you.', tip: 'It’s your own money, so there is no lender to convince.' },
-        { n: 'LOCK 03', t: 'A stack that takes six months.', d: 'The rails already run. KYC, credit rules, agreements, autopay, audit. ₹5,000 a month.', tip: 'Six months of building, or one week on valent.' + BOOK }
-      ],
-      steps: [
-        { n: '01', t: 'Pick a product', d: 'Gig rider loans, earned wage access, a merchant credit line or personal loans.', tag: 'DRAG', tip: 'Step one happens on the drafting call. Bring your users and a rough ticket size.' },
-        { n: '02', t: 'Set your rules', d: 'You decide who qualifies. By hand, or by rule in the decision engine.', tag: 'SET', tip: 'Your rules, in plain words. You can approve every loan by hand to begin with.' },
-        { n: '03', t: 'Bring your capital', d: 'Your money goes out through the partner NBFC, the lender of record.', tag: 'BOND', tip: 'Your capital, the NBFC’s licence. That bond is what makes it a loan product.' },
-        { n: '04', t: 'Ship', d: 'KYC, agreements, autopay and the borrower journey go live under your brand.', tag: '~1 WEEK', tip: 'About a week to the first loan, under your brand.' + BOOK },
-        { n: '05', t: 'Collect and relend', d: 'Repayments come back on autopay. Every step audited. Lend it again.', tag: 'REPEAT', tip: 'Repaid capital goes back to work. The same money funds more loans each year.' }
-      ],
+      locks: locks, lockKw: s.lkLast || '#15171C', lockCount: lkN + ' of 3 unlocked.',
+      wall: wall, stepNav: stepNav, cmps: cmps, conns: conns, connCount: cnN ? cnN + ' noted.' : '', ctrls: ctrls,
+      capPct: ({ 1000000: '25%', 2500000: '50%', 5000000: '75%', 10000000: '100%' })[cap],
+      ruleSubmit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const f = e && e.currentTarget; let txt = '';
+        try { txt = String(new FormData(f).get('rule') || '').trim().slice(0, 200); } catch (err) {}
+        if (!txt) { if (all) this.run(); else this.flash('Bond ' + missing + ' first, then run.'); return; }
+        const low = txt.toLowerCase(), chips = [], st = {}; let mm, hand = false;
+        if ((mm = low.match(/(\d+)\s*\+?\s*(?:months?|mos?)\b/))) { if (/tenure|repay|term/.test(low)) { chips.push('Tenure: ' + mm[1] + ' months'); if ([3, 6, 12].indexOf(+mm[1]) >= 0) st.ten = +mm[1]; } else chips.push('On platform: ' + mm[1] + '+ months'); }
+        if ((mm = low.match(/(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d+)?)\s*(k|lakhs?|lacs?|l|crores?|cr)?\b/))) chips.push('Ticket cap: ₹' + mm[1].replace(/,+$/, '') + (mm[2] ? (mm[2][0] === 'k' ? 'K' : mm[2][0] === 'l' ? 'L' : ' Cr') : ''));
+        if (/manual|by hand|myself|to me\b|every approval|approve (each|every|all)/.test(low)) { hand = true; st.pr = Object.assign({}, pr, { c: true }); }
+        else if (/auto.?approv|by rule/.test(low)) chips.push('Approval: by rule');
+        if ((mm = low.match(/(\d+(?:\.\d+)?)\s*%/))) { chips.push('Rate: ' + mm[1] + '% p.a.'); if ([18, 24, 30].indexOf(+mm[1]) >= 0) st.rate = +mm[1]; }
+        if ((mm = txt.match(/\b(Bengaluru|Bangalore|Mumbai|Delhi|Hyderabad|Chennai|Pune|Kolkata|Ahmedabad|Jaipur|Surat|Lucknow|Kochi|Indore|Gurgaon|Gurugram|Noida)\b/i))) chips.push('City: ' + mm[1]);
+        const parsed = chips.length > 0 || hand;
+        if (!parsed) chips.push('Noted for your drafting session');
+        try { if (window.__fsTrack) window.__fsTrack.event(parsed ? 'prompt_rule' : 'prompt_custom', { interest: parsed ? 'prompt:typed' : 'prompt:custom', text: txt, chips: chips }); } catch (err) {}
+        this.revT.prompt = Date.now();
+        this.setState(Object.assign(st, { xr: xr.concat(chips).slice(-6), c: 0, typed: (s.typed || []).concat([txt]).slice(-6), custom: (s.custom || []).concat(parsed ? [] : [txt]).slice(-6) }));
+        try { f.reset(); } catch (err) {}
+        if (all) this.run(); else this.flash('Rule added. Bond ' + missing + ' to run it.');
+      },
       groups: [
         { label: 'Your capital', opts: opts('cap', cap, capL, 'How much of your own money you put to work. Start small if you like.') },
         { label: 'Ticket size', opts: opts('tkt', tk, tkL, 'Smaller tickets spread your capital across more borrowers.').map((o, i) => Object.assign(o, { pick: () => { this.revT.calc = Date.now(); this.setState({ tk: tkL[i][1] }); } })) },

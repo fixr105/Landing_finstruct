@@ -4,7 +4,7 @@ Usage: dc2jsx.py input.dc.html out.jsx out.css ClassName"""
 import re, sys, json, html
 
 VOID = {'input', 'br', 'img', 'meta', 'link', 'hr'}
-ATTR_MAP = {'class': 'className', 'for': 'htmlFor', 'viewbox': 'viewBox', 'tabindex': 'tabIndex'}
+ATTR_MAP = {'class': 'className', 'for': 'htmlFor', 'viewbox': 'viewBox', 'tabindex': 'tabIndex', 'maxlength': 'maxLength'}
 HOLE = re.compile(r'\{\{\s*([^}]+?)\s*\}\}')
 
 def camel(p):
