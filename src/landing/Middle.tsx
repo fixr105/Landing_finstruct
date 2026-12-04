@@ -21,7 +21,7 @@ export function Stall() {
   const tones = ['cb-sand', 'cb-sky', 'cb-mint'];
   const n = LOCKS.filter((x) => v.lk[x.id]).length;
   return (
-    <Section id="stall" label="Why lending stalls">
+    <Section id="stall" label="Why lending stalls" className="vl-band">
       <Head sec="stall" eyebrow="Why it stalls" title="Every founder is sitting on a loan book they can't touch." accent="touch" lead="You know your users better than any bank. When they need money, they leave you for a loan app that knows nothing about them. Lending was locked, three ways." />
       <div className="grid gap-3 md:grid-cols-3">
         {LOCKS.map((k, i) => {
@@ -30,7 +30,7 @@ export function Stall() {
             <Land key={k.id} i={i}>
               <button type="button" data-interest={`lock:${k.id}`} aria-expanded={open} onClick={() => v.setLk({ ...v.lk, [k.id]: !open })} className={`cb-tile ${open ? tones[i] : 'cb-paper'} grid h-full min-h-[190px] w-full content-between gap-5 p-5 text-left transition-colors duration-300`}>
                 <span className="flex items-center justify-between">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-[var(--cb-well)]">{open ? <LockOpen size={18} aria-hidden="true" /> : <Lock size={18} aria-hidden="true" />}</span>
+                  <span className="grid h-11 w-11 place-items-center rounded-[var(--r)] bg-[var(--cb-well)]">{open ? <LockOpen size={18} aria-hidden="true" /> : <Lock size={18} aria-hidden="true" />}</span>
                   <span className="cb-muted text-[13px] font-semibold">{open ? 'unlocked' : 'tap to unlock'}</span>
                 </span>
                 <span className="grid gap-1.5">
@@ -78,7 +78,7 @@ export function Products() {
         </AnimatePresence>
         <div className="cb-pane grid content-start p-[clamp(10px,1.4vw,16px)]">
           {wire.map(([k, t, s], i) => (
-            <div key={k} className="cb-row flex items-center gap-3 rounded-2xl px-3 py-3">
+            <div key={k} className="cb-row flex items-center gap-3 rounded-[var(--r-sheet)] px-3 py-3">
               <span className="cb-faint w-[92px] flex-none text-[13px] font-semibold">{k}</span>
               <span className="grid min-w-0 leading-tight">
                 <AnimatePresence mode="wait" initial={false}>
@@ -86,14 +86,14 @@ export function Products() {
                 </AnimatePresence>
                 <small className="cb-muted text-[13px]">{s}</small>
               </span>
-              {i === wire.length - 1 && <span className="ml-auto h-2.5 w-2.5 flex-none rounded-full bg-[var(--cb-live)]" aria-hidden="true" />}
+              {i === wire.length - 1 && <span className="ml-auto h-2.5 w-2.5 flex-none rounded-[var(--r)] bg-[var(--cb-live)]" aria-hidden="true" />}
             </div>
           ))}
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <Cta id="products" quiet />
-        <a href="#book" data-interest="product:your-idea" className="inline-flex min-h-11 items-center gap-1.5 pl-3.5 font-semibold underline decoration-[var(--cb-line-2)] underline-offset-4">Something else? Bring your idea <ArrowRight size={15} aria-hidden="true" /></a>
+        <a href="#book" data-interest="product:your-idea" className="inline-flex min-h-11 items-center gap-1.5 pl-3.5 font-semibold underline decoration-[var(--cb-line-2)] underline-offset-4">Something else? Bring your idea</a>
       </div>
     </Section>
   );
@@ -109,14 +109,14 @@ export function How() {
     <div key="1" className="flex flex-wrap gap-1.5">{v.rules.map((r, k) => <span key={k} className="cb-chip">{r}</span>)}</div>,
     <div key="2" className="grid gap-2">
       <span className="flex items-baseline justify-between"><span className="cb-muted text-sm font-semibold">Your capital</span><b className="text-[26px] font-semibold tracking-[-0.03em]">{v.capLab}</b></span>
-      <span className="cb-well block h-3 overflow-hidden rounded-full"><motion.span className="block h-full rounded-full bg-[var(--cb-primary)]" initial={false} animate={{ width: pct + '%' }} transition={{ duration: 0.8, ease: EXPO }} /></span>
+      <span className="cb-well block h-3 overflow-hidden rounded-[var(--r)]"><motion.span className="block h-full rounded-[var(--r)] bg-[var(--cb-primary)]" initial={false} animate={{ width: pct + '%' }} transition={{ duration: 0.8, ease: EXPO }} /></span>
       <Note>Illustrative. Change it in the calculator.</Note>
     </div>,
     <ul key="3" className="grid grid-cols-2 gap-2">{['KYC', 'Agreement', 'Autopay', 'Audit'].map((x) => <li key={x} className="flex items-center gap-2 font-semibold"><span className="cb-dot" data-s="done"><Check size={13} strokeWidth={2.6} aria-hidden="true" /></span>{x}</li>)}</ul>,
     <div key="4" className="flex flex-wrap items-center gap-2 font-semibold">{['Disbursed', 'Collected', 'Lent again'].map((x, k) => <span key={x} className="flex items-center gap-2"><span className="cb-chip">{x}</span>{k < 2 ? <ArrowRight size={15} aria-hidden="true" /> : <Repeat size={16} aria-hidden="true" />}</span>)}<span className="cb-muted w-full text-sm font-medium">Repaid from: {v.p.rail}</span></div>,
   ];
   return (
-    <Section id="how" label="How it works">
+    <Section id="how" label="How it works" className="vl-band">
       <Head sec="how" eyebrow="How it works" title="Pick. Set. Bond. First loan in a week." accent="week" />
       <div className="cb-noscroll -mx-1 overflow-x-auto px-1">
         <div className="min-w-[520px]">
@@ -131,7 +131,7 @@ export function How() {
               <h3 className="text-[clamp(24px,2.8vw,34px)] font-semibold leading-[1.08] tracking-[-0.03em]">{s.h}</h3>
               <p className="cb-muted text-[16px]">{s.p}</p>
             </div>
-            <div className="rounded-[18px] bg-[var(--cb-glass-2)] p-5">{visual[i]}</div>
+            <div className="rounded-[var(--r-sheet)] bg-[var(--cb-glass-2)] p-5">{visual[i]}</div>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -184,7 +184,7 @@ export function Calc() {
 export function Compare() {
   const [open, setOpen] = useState(-1);
   return (
-    <Section id="week" label="In-house or valent">
+    <Section id="week" label="In-house or valent" className="vl-band">
       <Head sec="week" eyebrow="In-house or valent" title="Six months of building, or one week on valent." accent="valent" />
       <div className="cb-pane p-[clamp(8px,1.2vw,14px)]" role="table" aria-label="Building in-house compared with valent">
         <div role="row" className="hidden grid-cols-[1fr_1.2fr_1.3fr] gap-3 px-4 pb-2 pt-2.5 text-sm font-semibold md:grid">
@@ -192,7 +192,7 @@ export function Compare() {
         </div>
         {COMPARE.map((c, i) => (
           <div key={c[0]} role="row">
-            <button type="button" data-interest={`compare:${slug(c[0])}`} aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)} className="cb-row grid w-full gap-x-3 gap-y-1 rounded-2xl px-4 py-3.5 text-left md:grid-cols-[1fr_1.2fr_1.3fr] md:items-center">
+            <button type="button" data-interest={`compare:${slug(c[0])}`} aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)} className="cb-row grid w-full gap-x-3 gap-y-1 rounded-[var(--r-sheet)] px-4 py-3.5 text-left md:grid-cols-[1fr_1.2fr_1.3fr] md:items-center">
               <span role="cell" className="font-semibold">{c[0]}</span>
               <span role="cell" className="cb-muted"><span className="cb-faint text-[13px] font-semibold md:hidden">In-house: </span>{c[1]}</span>
               <span role="cell" className="flex items-center gap-2 font-semibold"><span className="cb-dot" data-s="done"><Check size={13} strokeWidth={2.6} aria-hidden="true" /></span>{c[2]}</span>
@@ -237,9 +237,9 @@ function Accordion({ rows, tag, open, setOpen }: { rows: readonly (readonly [str
     <div className="cb-pane p-[clamp(8px,1.2vw,14px)]">
       {rows.map((r, i) => (
         <div key={r[0]}>
-          <button type="button" data-interest={tag(r[0])} aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)} className="cb-row flex min-h-[56px] w-full items-center gap-4 rounded-2xl px-4 py-3 text-left text-[16.5px] font-semibold">
+          <button type="button" data-interest={tag(r[0])} aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)} className="cb-row flex min-h-[56px] w-full items-center gap-4 rounded-[var(--r-sheet)] px-4 py-3 text-left text-[16.5px] font-semibold">
             {r[0]}
-            <span className="ml-auto grid h-8 w-8 flex-none place-items-center rounded-full bg-[var(--cb-well)]">{open === i ? <Minus size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}</span>
+            <span className="ml-auto grid h-8 w-8 flex-none place-items-center rounded-[var(--r)] bg-[var(--cb-well)]">{open === i ? <Minus size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}</span>
           </button>
           <Reveal open={open === i}><p className="cb-muted max-w-[46em] px-4 pb-4 text-[16px]">{r[1]}</p></Reveal>
         </div>
@@ -251,7 +251,7 @@ function Accordion({ rows, tag, open, setOpen }: { rows: readonly (readonly [str
 export function Control() {
   const [open, setOpen] = useState(0);
   return (
-    <Section id="control" label="Control">
+    <Section id="control" label="Control" className="vl-band">
       <div className="grid gap-6 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
         <div className="grid gap-5">
           <Head stack sec="control" eyebrow="Control" title="Control, built in." lead="Built around how regulated digital lending has to work: a regulated lender on every loan, and a record of every decision." />
@@ -267,7 +267,7 @@ export function Control() {
 export function Founder() {
   return (
     <Section id="founder" label="From the founder">
-      <Land className="cb-ocean grid gap-8 !rounded-[28px] p-[clamp(22px,4.4vw,56px)] lg:grid-cols-[1fr_1fr] lg:items-end">
+      <Land className="cb-ocean grid gap-8 !rounded-[var(--r-sheet)] p-[clamp(22px,4.4vw,56px)] lg:grid-cols-[1fr_1fr] lg:items-end">
         <div className="grid gap-4">
           <span className="cb-eyebrow">From the founder</span>
           <h2 className="cb-h2">You already have the hardest part: the trust.</h2>
@@ -276,7 +276,7 @@ export function Founder() {
           <p>I brought six NBFCs into EV finance. About ₹35 Cr disbursed in two years. What I took from it: the founder who has the users should own the loan product.</p>
           <p className="cb-muted">So we built valent. You bring the money and the users. We bond in the licence and the rails.</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-2">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-[#f4f6fc] font-bold text-[#17338f]">RG</span>
+            <span className="grid h-11 w-11 place-items-center rounded-[var(--r)] bg-[#f4f6fc] font-bold text-[#17338f]">RG</span>
             <span className="grid leading-tight"><b className="font-semibold">Rahul Gonsalves</b><small className="cb-muted text-sm">founder, valent</small></span>
             <Cta id="founder" className="sm:ml-auto" />
           </div>
@@ -289,7 +289,7 @@ export function Founder() {
 export function Faq() {
   const v = useV();
   return (
-    <Section id="faq" label="Questions">
+    <Section id="faq" label="Questions" className="vl-band">
       <Head sec="faq" eyebrow="Questions" title="Straight answers." />
       <Accordion rows={FAQS} tag={(q) => 'faq:' + slug(q).slice(0, 40)} open={v.fq} setOpen={v.setFq} />
       <div><Cta id="faq" quiet /></div>

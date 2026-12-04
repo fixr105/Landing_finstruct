@@ -22,68 +22,21 @@ export const BACK: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const fillY = (v: number, max: number) => 100 - Math.max(6, Math.min(100, (v / (max || 1)) * 100));
 
-/** A figure that counts to its value, through a formatter, from where it is. Starts when seen. */
-export function Count({ value, format, duration = 1.2, delay = 0, className }: { value: number; format: (n: number) => string; duration?: number; delay?: number; className?: string }) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLSpanElement>(null);
-  const seen = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const mv = useMotionValue(0);
-  const text = useTransform(mv, (v) => format(v));
-  useEffect(() => {
-    if (reduce) { mv.set(value); return; }
-    if (!seen) return;
-    const c = animate(mv, value, { duration, delay, ease: [0.33, 1, 0.68, 1] });
-    return () => c.stop();
-  }, [value, duration, delay, reduce, mv, seen]);
-  return <motion.span ref={ref} className={className}>{text}</motion.span>;
+/** A figure, formatted. Static on purpose: numbers here are read, not performed. */
+export function Count({ value, format, className }: { value: number; format: (n: number) => string; duration?: number; delay?: number; className?: string }) {
+  return <span className={className}>{format(value)}</span>;
 }
 
-/** Letters ride up out of a per-word mask, once, when the heading scrolls into view. */
-export function RiseTitle({ text, as = "h2", className = "", accent }: { text: string; as?: "h1" | "h2"; className?: string; accent?: string }) {
-  const ref = useRef<HTMLHeadingElement>(null);
-  const seen = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
-  const reduce = useReducedMotion();
-  const words = text.split(" ");
+/** A plain heading. (Kept the name so call sites don't change; no per-letter animation, no accent word.) */
+export function RiseTitle({ text, as = "h2", className = "" }: { text: string; as?: "h1" | "h2"; className?: string; accent?: string }) {
   const Tag = as;
-  let n = 0;
-  return (
-    <Tag ref={ref} aria-label={text} className={className}>
-      {words.map((w, wi) => (
-        <span key={`${text}-${wi}`} aria-hidden="true" style={accent && w.replace(/[.,]/g, "") === accent ? { color: "var(--cb-primary)" } : undefined}>
-          <span className="inline-block overflow-hidden pb-[.12em] align-top -mb-[.12em]">
-            {[...w].map((c, ci) => {
-              const d = Math.min(n++ * 0.016, 0.5);
-              return (
-                <motion.span key={ci} className="inline-block" initial={reduce ? false : { y: "110%" }} animate={seen || reduce ? { y: 0 } : { y: "110%" }} transition={{ duration: 0.8, ease: EXPO, delay: d }}>
-                  {c}
-                </motion.span>
-              );
-            })}
-          </span>
-          {wi < words.length - 1 ? " " : null}
-        </span>
-      ))}
-    </Tag>
-  );
+  return <Tag className={className}>{text}</Tag>;
 }
 
-/** A card landing in reading order as it enters the viewport: up, a touch of scale, settle. */
-export function Land({ i = 0, className = "", children, as = "div", label, id }: { i?: number; className?: string; children: ReactNode; as?: "section" | "div"; label?: string; id?: string }) {
-  const Comp = as === "section" ? motion.section : motion.div;
-  const reduce = useReducedMotion();
-  return (
-    <Comp
-      id={id}
-      aria-label={label}
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 26, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.9, ease: EXPO, delay: 0.05 + i * 0.07 }}
-    >
-      {children}
-    </Comp>
-  );
+/** A plain block. Sections no longer fade and slide in on scroll. */
+export function Land({ className = "", children, as = "div", label, id }: { i?: number; className?: string; children: ReactNode; as?: "section" | "div"; label?: string; id?: string }) {
+  const Comp = as;
+  return <Comp id={id} aria-label={label} className={className}>{children}</Comp>;
 }
 
 export interface SegItem<T extends string> { id: T; label: string; interest?: string }
@@ -103,10 +56,7 @@ export function Segmented<T extends string>({ items, value, onChange, label, sma
     e.currentTarget.querySelectorAll("button")[n]?.focus();
   };
   return (
-    <div role="group" aria-label={label} onKeyDown={onKey} className={`cb-well relative ${block ? "grid w-full" : "inline-grid"} auto-cols-fr grid-flow-col rounded-full p-[3px]`}>
-      <span className="pointer-events-none absolute inset-y-[3px] left-[3px]" style={{ width: `calc((100% - 6px) / ${items.length})` }} aria-hidden="true">
-        <motion.span className="block h-full rounded-full bg-[var(--cb-glass-3)] shadow-[0_2px_8px_rgba(18,30,70,.12)]" initial={false} animate={{ x: `${i * 100}%` }} transition={{ duration: 0.5, ease: EXPO }} />
-      </span>
+    <div role="group" aria-label={label} onKeyDown={onKey} className={`relative ${block ? "grid w-full" : "inline-grid"} auto-cols-fr grid-flow-col gap-px overflow-hidden rounded-[var(--r)] bg-[var(--cb-line-2)] p-px`}>
       {items.map((it) => {
         const on = it.id === value;
         return (
@@ -116,7 +66,7 @@ export function Segmented<T extends string>({ items, value, onChange, label, sma
             aria-pressed={on}
             data-interest={it.interest}
             onClick={() => onChange(it.id)}
-            className={`relative z-[1] inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full font-semibold transition-colors ${small ? "px-2.5 text-[13px]" : "px-4 text-sm"} ${on ? "" : "cb-muted hover:text-[var(--cb-text)]"}`}
+            className={`relative z-[1] inline-flex min-h-11 items-center justify-center whitespace-nowrap font-semibold transition-colors ${small ? "px-2.5 text-[13px]" : "px-4 text-sm"} ${on ? "bg-[var(--cb-pill)] text-[var(--cb-on-pill)]" : "cb-muted bg-[var(--cb-surface)] hover:text-[var(--cb-text)]"}`}
           >
             {it.label}
           </button>
@@ -128,76 +78,31 @@ export function Segmented<T extends string>({ items, value, onChange, label, sma
 
 export interface PillItem<T extends string> { id: T; label: string; interest?: string }
 
-/** Tabs with a pill whose two edges travel on their own: it stretches toward
-    the new tab, never scales, and the label turns light exactly at its edge. */
+/** Tabs: plain labels; the chosen one carries a 2px rule underneath. */
 export function PillTabs<T extends string>({ items, value, onSelect, label, variant }: {
   items: PillItem<T>[]; value: T | null; onSelect: (v: T) => void; label: string; variant: "ink" | "glass";
 }) {
-  const track = useRef<HTMLDivElement>(null);
-  const l = useMotionValue(0);
-  const r = useMotionValue(0);
-  const t = useMotionValue(0);
-  const b = useMotionValue(0);
-  const op = useMotionValue(0);
-  const clip = useTransform([l, r, t, b], ([a, c, d, e]) => `inset(${d}px ${c}px ${e}px ${a}px round 999px)`);
-  const prev = useRef<[number, number] | null>(null);
-  const reduce = useReducedMotion();
-  const place = useCallback((animated: boolean) => {
-    const box = track.current;
-    if (!box) return;
-    const el = value ? box.querySelector<HTMLElement>(`[data-tab="${value}"]`) : null;
-    if (!el || !el.offsetWidth) { animate(op, 0, { duration: 0.2 }); prev.current = null; return; }
-    const W = box.scrollWidth, H = box.offsetHeight;
-    const L0 = el.offsetLeft, R0 = W - (el.offsetLeft + el.offsetWidth);
-    t.set(el.offsetTop); b.set(H - (el.offsetTop + el.offsetHeight));
-    const p = prev.current;
-    prev.current = [L0, R0];
-    if (!animated || reduce || !p) { l.set(L0); r.set(R0); animate(op, 1, { duration: p || !animated ? 0 : 0.25 }); return; }
-    animate(op, 1, { duration: 0.2 });
-    const right = L0 > p[0];
-    animate(l, L0, { duration: right ? 0.55 : 0.36, ease: right ? IN_OUT : BACK });
-    animate(r, R0, { duration: right ? 0.36 : 0.55, ease: right ? BACK : IN_OUT });
-  }, [value, reduce, l, r, t, b, op]);
-  useLayoutEffect(() => { place(true); }, [place]);
-  useEffect(() => {
-    const box = track.current;
-    if (!box) return;
-    const ro = new ResizeObserver(() => place(false));
-    ro.observe(box);
-    return () => ro.disconnect();
-  }, [place]);
-  const ink = variant === "ink";
-  const cls = `inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-semibold`;
-  const row = (copy: boolean) =>
-    items.map((it) => {
-      const on = it.id === value;
-      return copy ? (
-        <span key={it.id} className={cls}>{it.label}</span>
-      ) : (
-        <button
-          key={it.id}
-          type="button"
-          data-tab={it.id}
-          data-interest={it.interest}
-          aria-pressed={on}
-          onClick={() => onSelect(it.id)}
-          className={`${cls} relative z-[1] transition-colors ${on ? "" : "cb-muted hover:text-[var(--cb-text)]"}`}
-        >
-          {it.label}
-        </button>
-      );
-    });
+  const boxed = variant === "ink";
   return (
-    <nav aria-label={label} className={`cb-noscroll w-fit min-w-0 max-w-full overflow-x-auto rounded-full bg-[var(--cb-glass)] shadow-[inset_0_0_0_1px_var(--cb-rim),var(--cb-shadow)] ${ink ? "" : "backdrop-blur-md"}`}>
-      <div ref={track} className="relative flex w-max gap-0.5 p-1">
-        {row(false)}
-        <motion.span
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 z-[2] flex gap-0.5 p-1 ${ink ? "bg-[var(--cb-pill)] text-[var(--cb-on-pill)]" : "bg-[var(--cb-glass-3)]"}`}
-          style={{ clipPath: clip, opacity: op }}
-        >
-          {row(true)}
-        </motion.span>
+    <nav aria-label={label} className={`cb-noscroll w-fit min-w-0 max-w-full overflow-x-auto ${boxed ? "border-b border-[var(--cb-line-2)]" : ""}`}>
+      <div className="flex w-max gap-5">
+        {items.map((it) => {
+          const on = it.id === value;
+          return (
+            <button
+              key={it.id}
+              type="button"
+              data-tab={it.id}
+              data-interest={it.interest}
+              aria-pressed={on}
+              onClick={() => onSelect(it.id)}
+              className={`relative inline-flex min-h-11 items-center whitespace-nowrap text-[14.5px] font-semibold transition-colors ${on ? "text-[var(--cb-text)]" : "cb-muted hover:text-[var(--cb-text)]"}`}
+            >
+              {it.label}
+              <span aria-hidden="true" className={`absolute inset-x-0 -bottom-px h-[2px] ${on ? "bg-[var(--cb-primary)]" : "bg-transparent"}`} />
+            </button>
+          );
+        })}
       </div>
     </nav>
   );
@@ -315,8 +220,8 @@ export function Gauge({ score, figure, caption, label }: { score: number; figure
             <line key={i} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke="var(--cb-primary)" strokeWidth={2} strokeLinecap="round" style={{ opacity: i <= lit ? 0.85 : 0.16, transition: "opacity .25s" }} />
           ))}
         </g>
-        <path d={GAUGE_ARC} fill="none" stroke="var(--cb-well)" strokeWidth={16} strokeLinecap="round" />
-        <motion.path d={GAUGE_ARC} fill="none" stroke={score >= 100 ? "var(--cb-live)" : "var(--cb-primary)"} strokeWidth={16} strokeLinecap="round" style={{ pathLength: len }} />
+        <path d={GAUGE_ARC} fill="none" stroke="var(--cb-well)" strokeWidth={14} strokeLinecap="butt" />
+        <motion.path d={GAUGE_ARC} fill="none" stroke={score >= 100 ? "var(--cb-live)" : "var(--cb-primary)"} strokeWidth={14} strokeLinecap="butt" style={{ pathLength: len }} />
         <motion.circle r={10} cx={kx} cy={ky} fill="var(--cb-surface)" stroke="var(--cb-primary)" strokeWidth={3} />
         <motion.circle r={4} cx={kx} cy={ky} fill="var(--cb-primary)" />
       </svg>
@@ -344,12 +249,12 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
     <AnimatePresence>
       {open && (
         <div className="cb fixed inset-0 z-[70] !bg-transparent" data-noagent="">
-          <motion.div className="absolute inset-0 bg-[rgba(18,26,48,.34)] backdrop-blur-[6px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={onClose} />
+          <motion.div className="absolute inset-0 bg-[rgba(22,33,59,.4)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={onClose} />
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className="cb-float absolute bottom-3 right-3 top-3 flex w-[min(520px,calc(100vw-24px))] flex-col overflow-hidden rounded-[28px] max-sm:inset-0 max-sm:w-full max-sm:rounded-none"
+            className="cb-float absolute bottom-3 right-3 top-3 flex w-[min(520px,calc(100vw-24px))] flex-col overflow-hidden rounded-[var(--r-sheet)] max-sm:inset-0 max-sm:w-full max-sm:rounded-none"
             initial={{ x: "105%" }}
             animate={{ x: 0 }}
             exit={{ x: "105%" }}
@@ -357,7 +262,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
           >
             <div className="flex items-center gap-2.5 border-b border-[var(--cb-line)] px-[22px] py-4">
               <h2 className="text-[22px] font-bold tracking-[-0.02em]">{title}</h2>
-              <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className="cb-muted ml-auto grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-[var(--cb-well)] hover:text-[var(--cb-text)]"><X size={18} aria-hidden="true" /></button>
+              <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className="cb-muted ml-auto grid h-11 w-11 place-items-center rounded-[var(--r)] transition-colors hover:bg-[var(--cb-well)] hover:text-[var(--cb-text)]"><X size={18} aria-hidden="true" /></button>
             </div>
             <div className="cb-scroll grid flex-1 content-start gap-[18px] overflow-y-auto p-[22px]">{children}</div>
             {footer && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--cb-line)] px-[22px] py-3.5 max-sm:pb-[max(14px,env(safe-area-inset-bottom))]">{footer}</div>}
@@ -379,13 +284,13 @@ export function Toasts({ items }: { items: Toast[] }) {
           <motion.div
             key={t.id}
             layout
-            className="pointer-events-auto flex max-w-[min(440px,calc(100vw-32px))] items-center gap-2.5 rounded-full bg-[var(--cb-pill)] py-2.5 pl-2.5 pr-4 text-sm font-semibold text-[var(--cb-on-pill)] shadow-[var(--cb-shadow-pop)]"
+            className="pointer-events-auto flex max-w-[min(440px,calc(100vw-32px))] items-center gap-2.5 rounded-[var(--r)] bg-[var(--cb-pill)] py-2.5 pl-2.5 pr-4 text-sm font-semibold text-[var(--cb-on-pill)] shadow-[var(--cb-shadow-pop)]"
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98, transition: { duration: 0.2 } }}
             transition={{ duration: 0.45, ease: BACK }}
           >
-            <span className="grid h-[26px] w-[26px] flex-none place-items-center rounded-full bg-[var(--cb-mint)] text-[#1f2328]"><Check size={14} strokeWidth={2.4} aria-hidden="true" /></span>
+            <span className="grid h-[26px] w-[26px] flex-none place-items-center rounded-[3px] bg-[var(--cb-up-soft)] text-[var(--cb-up)]"><Check size={14} strokeWidth={2.4} aria-hidden="true" /></span>
             {t.text}
           </motion.div>
         ))}

@@ -59,7 +59,6 @@ function Page() {
   return (
     <GuideProvider blocked={typing || v.sheet}>
       <div className="cb relative min-h-screen overflow-x-clip" data-root="">
-        <div className="cb-mesh pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true"><i /><i /><i /></div>
         <div className="relative">
           <Nav />
           <main>
@@ -82,7 +81,7 @@ function Page() {
         <AnimatePresence>
           {bar && !typing && !v.sheet && !v.sent && (
             <motion.div className="fixed inset-x-0 bottom-0 z-50 p-3 pb-[max(12px,env(safe-area-inset-bottom))] md:hidden" initial={{ y: '110%' }} animate={{ y: 0 }} exit={{ y: '110%' }} transition={{ duration: 0.5, ease: EXPO }}>
-              <div className="cb-float rounded-full p-1.5"><Cta id="sticky-mobile" className="w-full" /></div>
+              <div className="cb-float rounded-[var(--r-sheet)] p-1.5"><Cta id="sticky-mobile" className="w-full" /></div>
             </motion.div>
           )}
         </AnimatePresence>

@@ -76,10 +76,10 @@ export function GuideSlot({ sec, stack = false }: { sec: string; stack?: boolean
         {on && (
           <motion.div
             data-guide-chip=""
-            className="flex items-start gap-2.5 rounded-[18px] bg-[var(--cb-glass-2)] px-3.5 py-3 text-[13.5px] leading-snug shadow-[inset_0_0_0_1px_var(--cb-rim),var(--cb-shadow-lift)] backdrop-blur-md"
+            className="flex items-start gap-2.5 rounded-[var(--r-sheet)] bg-[var(--cb-glass-2)] px-3.5 py-3 text-[13.5px] leading-snug shadow-[inset_0_0_0_1px_var(--cb-rim),var(--cb-shadow-lift)] backdrop-blur-md"
             initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6, transition: { duration: 0.25 } }} transition={{ duration: 0.6, ease: EXPO }}
           >
-            <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-[var(--cb-pill)] text-[var(--cb-on-pill)]"><MousePointer2 size={12} aria-hidden="true" /></span>
+            <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-[var(--r)] bg-[var(--cb-pill)] text-[var(--cb-on-pill)]"><MousePointer2 size={12} aria-hidden="true" /></span>
             <span>{g!.text}</span>
           </motion.div>
         )}

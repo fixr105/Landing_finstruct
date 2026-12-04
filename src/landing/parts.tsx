@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { RiseTitle } from '@/components/ui/valent-primitives';
 import { CTA } from './data';
 import { GuideSlot } from './guide';
@@ -8,7 +7,7 @@ import { GuideSlot } from './guide';
 export function Cta({ id, quiet = false, className = '', label = CTA }: { id: string; quiet?: boolean; className?: string; label?: string }) {
   return (
     <a href="#book" data-interest={`cta:${id}`} className={`${quiet ? 'cb-btn cb-quiet' : 'cb-cta'} ${className}`}>
-      {label} <ArrowRight size={16} aria-hidden="true" />
+      {label}
     </a>
   );
 }
@@ -21,11 +20,10 @@ export function Section({ id, label, children, className = '' }: { id: string; l
   );
 }
 
-export function Head({ sec, eyebrow, title, accent, lead, stack = false }: { sec: string; eyebrow?: string; title: string; accent?: string; lead?: string; stack?: boolean }) {
+export function Head({ sec, title, accent, lead, stack = false }: { sec: string; eyebrow?: string; title: string; accent?: string; lead?: string; stack?: boolean }) {
   return (
     <div className={stack ? 'grid gap-4' : 'flex items-end justify-between gap-8'}>
       <div className="grid max-w-[760px] gap-3.5">
-        {eyebrow && <span className="cb-eyebrow">{eyebrow}</span>}
         <RiseTitle text={title} accent={accent} className="cb-h2" />
         {lead && <p className="cb-lead">{lead}</p>}
       </div>

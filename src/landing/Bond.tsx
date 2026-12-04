@@ -58,11 +58,11 @@ export function Bond() {
             {rows.map((r, i) => {
               const st = !all ? 'idle' : i < run ? (i === RUN_STEPS - 1 ? 'live' : 'done') : i === run ? 'run' : 'idle';
               return (
-                <li key={i} className="cb-row flex items-center gap-3 rounded-2xl px-2.5 py-2.5">
-                  <span className={`grid h-10 w-10 flex-none place-items-center rounded-xl text-sm font-bold transition-colors duration-300 ${b[r.atom] ? 'bg-[var(--cb-primary-soft)] text-[var(--cb-primary-ink)]' : 'shadow-[inset_0_0_0_1.5px_var(--cb-line-2)]'}`}>{r.sym}</span>
+                <li key={i} className="cb-row flex items-center gap-3 rounded-[var(--r-sheet)] px-2.5 py-2.5">
+                  <span className={`grid h-10 w-10 flex-none place-items-center rounded-[var(--r-sheet)] text-sm font-bold transition-colors duration-300 ${b[r.atom] ? 'bg-[var(--cb-primary-soft)] text-[var(--cb-primary-ink)]' : 'shadow-[inset_0_0_0_1.5px_var(--cb-line-2)]'}`}>{r.sym}</span>
                   <span className="grid min-w-0 leading-tight"><b className="truncate font-semibold">{r.t}</b><small className="cb-muted text-[13px]">{r.s}</small></span>
                   <span className="cb-dot ml-auto" data-s={st} aria-label={st === 'idle' ? 'not run' : st === 'run' ? 'running' : 'done'}>
-                    {st === 'run' && <span className="cb-ping absolute inset-0 rounded-full" aria-hidden="true" />}
+                    {st === 'run' && <span className="cb-ping absolute inset-0 rounded-[var(--r)]" aria-hidden="true" />}
                     {(st === 'done' || st === 'live') && <Check size={13} strokeWidth={2.6} aria-hidden="true" />}
                   </span>
                 </li>
@@ -72,14 +72,14 @@ export function Bond() {
           <AnimatePresence initial={false}>
             {finished && (
               <motion.div className="overflow-hidden" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.5, ease: EXPO }}>
-                <div className="mx-1 mb-1 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[var(--cb-glass-2)] px-3.5 py-2.5">
+                <div className="mx-1 mb-1 flex flex-wrap items-center justify-between gap-3 rounded-[var(--r-sheet)] bg-[var(--cb-glass-2)] px-3.5 py-2.5">
                   <span className="font-semibold">Loan live. Yours can be, in about a week.</span>
                   <Cta id="banner" quiet label="Book the session" className="!min-h-11" />
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
-          <div className="mt-1 grid gap-3 rounded-[18px] bg-[var(--cb-glass-2)] p-3.5">
+          <div className="mt-1 grid gap-3 rounded-[var(--r-sheet)] bg-[var(--cb-glass-2)] p-3.5">
             <div className="flex flex-wrap gap-1.5" aria-label="Rules">
               <AnimatePresence initial={false}>
                 {v.rules.map((r, i) => (
@@ -90,12 +90,12 @@ export function Bond() {
             <form onSubmit={onRule} className="flex gap-2">
               <label className="sr-only" htmlFor="rule">Type a rule in plain words</label>
               <input id="rule" name="rule" maxLength={200} autoComplete="off" value={rule} onChange={(e) => setRule(e.target.value)} placeholder="Type a rule, e.g. cap tickets at ₹50,000" className="cb-input" />
-              <button type="submit" data-interest="prompt:run" aria-label="Add the rule and run" className="grid h-[46px] w-[46px] flex-none place-items-center rounded-full bg-[var(--cb-pill)] text-[var(--cb-on-pill)]"><ArrowUp size={18} aria-hidden="true" /></button>
+              <button type="submit" data-interest="prompt:run" aria-label="Add the rule and run" className="grid h-[46px] w-[46px] flex-none place-items-center rounded-[var(--r)] bg-[var(--cb-pill)] text-[var(--cb-on-pill)]"><ArrowUp size={18} aria-hidden="true" /></button>
             </form>
             <div className="flex flex-wrap gap-1.5">
               {PROMPTS.map((q) => (
                 <button key={q.id} type="button" data-interest={`prompt:${q.id}`} aria-pressed={!!v.pr[q.id]} onClick={() => v.togglePrompt(q.id)}
-                  className={`min-h-11 rounded-full px-3.5 text-left text-[13.5px] font-semibold transition-colors ${v.pr[q.id] ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)]' : 'shadow-[inset_0_0_0_1px_var(--cb-line-2)] hover:bg-[var(--cb-glass-3)]'}`}>
+                  className={`min-h-11 rounded-[var(--r)] px-3.5 text-left text-[13.5px] font-semibold transition-colors ${v.pr[q.id] ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)]' : 'shadow-[inset_0_0_0_1px_var(--cb-line-2)] hover:bg-[var(--cb-glass-3)]'}`}>
                   {q.text}
                 </button>
               ))}
