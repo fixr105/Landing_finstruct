@@ -72,7 +72,7 @@ export function Booking() {
         <Land className="cb-pane p-[clamp(16px,2.4vw,28px)]">
           {v.sent ? (
             <div className="grid justify-items-start gap-4 py-6" role="status">
-              <span className="grid h-12 w-12 place-items-center rounded-[var(--r)] bg-[var(--cb-up-soft)] text-[var(--cb-up)]"><Check size={22} strokeWidth={2.4} aria-hidden="true" /></span>
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-[var(--cb-up-soft)] text-[var(--cb-up)]"><Check size={22} strokeWidth={2.4} aria-hidden="true" /></span>
               <h3 className="text-[28px] font-semibold leading-tight tracking-[-0.03em]">You're booked.</h3>
               <p className="text-[17px] font-semibold">{v.sent}</p>
               <p className="cb-muted">We'll confirm by email. Bring what you want to lend and to whom; you leave with a written draft.</p>
@@ -108,7 +108,7 @@ export function Booking() {
               const on = d.iso === day;
               return (
                 <button key={d.iso} type="button" data-interest={`cal:day:${d.iso}`} aria-pressed={on} onClick={() => { setDay(d.iso); setTime(''); setCalErr(''); }}
-                  className={`grid min-h-[64px] place-items-center rounded-[var(--r-sheet)] py-1.5 leading-tight transition-colors ${on ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)]' : 'shadow-[inset_0_0_0_1px_var(--cb-line-2)] hover:bg-[var(--cb-well)]'}`}>
+                  className={`grid min-h-[64px] place-items-center rounded-2xl py-1.5 leading-tight transition-colors ${on ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)]' : 'shadow-[inset_0_0_0_1px_var(--cb-line-2)] hover:bg-[var(--cb-well)]'}`}>
                   <small className="text-[12.5px] font-semibold">{d.today ? 'Today' : d.wd}</small><b className="text-[19px] font-semibold">{d.day}</b><small className="text-[12.5px]">{d.mon}</small>
                 </button>
               );
@@ -122,7 +122,7 @@ export function Booking() {
               const on = s.label === time && !s.off;
               return (
                 <button key={s.label} type="button" data-interest={`cal:time:${s.label}`} aria-pressed={on} disabled={s.off} onClick={() => { setTime(s.label); setCalErr(''); }}
-                  className={`min-h-11 rounded-[var(--r)] text-sm font-semibold transition-colors ${on ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)]' : s.off ? 'cb-faint cursor-not-allowed bg-[var(--cb-well)] line-through' : 'shadow-[inset_0_0_0_1px_var(--cb-line-2)] hover:bg-[var(--cb-well)]'}`}>
+                  className={`min-h-11 rounded-full text-sm font-semibold transition-colors ${on ? 'bg-[var(--cb-pill)] text-[var(--cb-on-pill)]' : s.off ? 'cb-faint cursor-not-allowed bg-[var(--cb-well)] line-through' : 'shadow-[inset_0_0_0_1px_var(--cb-line-2)] hover:bg-[var(--cb-well)]'}`}>
                   {s.label}
                 </button>
               );
